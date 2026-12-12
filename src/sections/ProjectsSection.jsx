@@ -189,7 +189,7 @@ function StickyProjectCard({ project, index, total, onSelectProject }) {
                   <div className="w-14 h-24 rounded-t-xl bg-gradient-to-t from-[#C92336]/30 to-[#C92336] dark:from-[#D72638]/30 dark:to-[#D72638] border-t-2 border-[#C92336] dark:border-[#D72638] flex items-center justify-center text-white shadow-sm">
                     <Building className="w-6 h-6" />
                   </div>
-                  <div className="w-18 h-32 rounded-t-xl bg-gradient-to-t from-[#7E1C2A]/40 to-[#7E1C2A] dark:from-[#8B1E2D]/40 dark:to-[#8B1E2D] border-t-2 border-[#7E1C2A] dark:border-[#8B1E2D] flex items-center justify-center text-[#201B1C] dark:text-white shadow-md">
+                  <div className="w-20 h-32 rounded-t-xl bg-gradient-to-t from-[#7E1C2A]/40 to-[#7E1C2A] dark:from-[#8B1E2D]/40 dark:to-[#8B1E2D] border-t-2 border-[#7E1C2A] dark:border-[#8B1E2D] flex items-center justify-center text-[#201B1C] dark:text-white shadow-md">
                     <Building className="w-8 h-8" />
                   </div>
                   <div className="w-14 h-28 rounded-t-xl bg-gradient-to-t from-[#C92336]/40 to-[#C92336] dark:from-[#E8DCC6]/30 dark:to-[#E8DCC6] border-t-2 border-[#C92336] dark:border-[#E8DCC6] flex items-center justify-center text-white dark:text-[#0B0B0E] shadow-sm">

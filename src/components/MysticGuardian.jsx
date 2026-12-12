@@ -302,7 +302,7 @@ export default function MysticGuardian({
             title="Inspect Mystic Rune"
             className={`group/rune absolute z-30 ${
               mode === 'museum' ? 'left-[48%] top-[53%]' : 'left-[47%] top-[52%]'
-            } -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer pointer-events-auto opacity-35 hover:opacity-100 focus:opacity-100 focus:outline-none`}
+            } -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer pointer-events-auto opacity-35 hover:opacity-100 focus-visible:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C92336] dark:focus-visible:ring-[#E8DCC6] focus-visible:ring-offset-2`}
           >
             <span
               className={`w-2.5 h-2.5 rotate-45 rounded-[2px] border transition-all duration-300 ${

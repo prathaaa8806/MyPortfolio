@@ -1,15 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { motion } from 'framer-motion';
 import { 
   ArrowRight, Download, Github, Linkedin, Mail, 
-  Terminal, Code2, Brain, Eye, FileText
+  Code2, Brain, Eye, FileText
 } from 'lucide-react';
 import { personalProfile } from '../data/portfolioData';
-import Hero3DOrb from '../components/Hero3DOrb';
 import MysticGuardian from '../components/MysticGuardian';
 import { navigateToSection } from '../utils/sectionNavigation';
 
-export default function HeroSection({ onOpenTerminal, onOpenResume, theme }) {
+const Hero3DOrb = lazy(() => import('../components/Hero3DOrb'));
+
+export default function HeroSection({ onOpenResume, theme }) {
   const [titleIndex, setTitleIndex] = useState(0);
   const [displayText, setDisplayText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
@@ -115,7 +116,7 @@ export default function HeroSection({ onOpenTerminal, onOpenResume, theme }) {
               transition={{ duration: 0.6, delay: 0.45 }}
               className="flex flex-wrap items-center gap-3.5 pt-1"
             >
-              {/* Explore My Work Button */}
+              {/* Primary Action: Explore My Work */}
               <a
                 href="#projects"
                 onClick={(e) => scrollToSection(e, 'projects')}
@@ -125,17 +126,7 @@ export default function HeroSection({ onOpenTerminal, onOpenResume, theme }) {
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
 
-              {/* Let's Connect Button */}
-              <a
-                href="#contact"
-                onClick={(e) => scrollToSection(e, 'contact')}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-[#201B1C] dark:text-[#F8F8F8] hover:text-[#C92336] dark:hover:text-[#E8DCC6] hover:border-[#C92336] dark:hover:border-[#D72638] font-bold text-sm shadow-pantone-sm transition-all duration-200"
-              >
-                <Mail className="w-4 h-4 text-[#C92336] dark:text-[#D72638]" />
-                <span>Let's Connect</span>
-              </a>
-
-              {/* Download / View Resume Button Group */}
+              {/* Secondary Action: Download / View Resume */}
               <div className="inline-flex rounded-xl shadow-pantone-sm">
                 <a
                   href={personalProfile.resumeLink}
@@ -151,20 +142,11 @@ export default function HeroSection({ onOpenTerminal, onOpenResume, theme }) {
                   onClick={onOpenResume}
                   className="inline-flex items-center px-3 py-3.5 rounded-r-xl bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-[#C92336] dark:text-[#D72638] hover:text-[#7E1C2A] dark:hover:text-[#E8DCC6] hover:border-[#C92336] dark:hover:border-[#D72638] transition-all duration-200"
                   title="Preview & Print Resume"
+                  aria-label="Preview Resume"
                 >
                   <FileText className="w-4 h-4" />
                 </button>
               </div>
-
-              {/* Interactive Terminal Quick Trigger */}
-              <button
-                onClick={onOpenTerminal}
-                className="inline-flex items-center gap-2 px-3.5 py-3.5 rounded-xl bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-xs font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8] hover:text-[#C92336] dark:hover:text-[#E8DCC6] hover:border-[#C92336] dark:hover:border-[#D72638] shadow-pantone-sm transition-colors"
-                title="Launch CLI Session"
-              >
-                <Terminal className="w-4 h-4 text-[#7E1C2A] dark:text-[#E8DCC6]" />
-                <span className="hidden sm:inline">CLI</span>
-              </button>
             </motion.div>
 
             {/* Social Media Links & Tech Badges */}
@@ -225,7 +207,9 @@ export default function HeroSection({ onOpenTerminal, onOpenResume, theme }) {
           <div className="lg:col-span-5 relative flex items-center justify-center min-h-[340px] sm:min-h-[410px] lg:min-h-[460px]">
             {/* Existing Interactive 3D Neural Sphere anchored softly as backdrop */}
             <div className="absolute inset-0 flex items-center justify-center opacity-75 lg:opacity-85 lg:-translate-x-4 pointer-events-auto">
-              <Hero3DOrb theme={theme} />
+              <Suspense fallback={null}>
+                <Hero3DOrb theme={theme} />
+              </Suspense>
             </div>
 
             {/* Mystic Guardian Full-Body Character Showcase */}

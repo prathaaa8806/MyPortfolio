@@ -123,25 +123,35 @@ html.dark ::-webkit-scrollbar-thumb:hover,
     linear-gradient(to bottom, rgba(215, 38, 56, 0.06) 1px, transparent 1px);
 }
 
-/* Gradients */
+/* Accessible Keyboard Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Gradients (DESIGN.md aliases + backward-compatible classes) */
+.text-crimson-gradient,
 .text-teal-gradient {
   background: linear-gradient(135deg, #201B1C 0%, #C92336 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
+.dark .text-crimson-gradient,
 .dark .text-teal-gradient {
   background: linear-gradient(135deg, #F8F8F8 0%, #D72638 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
+.text-crimson-champagne,
 .text-brown-gradient {
   background: linear-gradient(135deg, #C92336 0%, #D8C7AD 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
+.dark .text-crimson-champagne,
 .dark .text-brown-gradient {
   background: linear-gradient(135deg, #D72638 0%, #E8DCC6 100%);
   -webkit-background-clip: text;

@@ -65,6 +65,9 @@ export default {
         display: ['Kanit', 'Space Grotesk', 'Plus Jakarta Sans', 'sans-serif'],
       },
       boxShadow: {
+        'brand-sm': '0 2px 8px -1px rgba(32, 27, 28, 0.05), 0 1px 4px -1px rgba(201, 35, 54, 0.08)',
+        'brand-md': '0 8px 24px -4px rgba(32, 27, 28, 0.06), 0 4px 12px -2px rgba(201, 35, 54, 0.1)',
+        'brand-lg': '0 16px 36px -6px rgba(32, 27, 28, 0.08), 0 8px 18px -4px rgba(201, 35, 54, 0.14)',
         'pantone-sm': '0 2px 8px -1px rgba(32, 27, 28, 0.05), 0 1px 4px -1px rgba(201, 35, 54, 0.08)',
         'pantone-md': '0 8px 24px -4px rgba(32, 27, 28, 0.06), 0 4px 12px -2px rgba(201, 35, 54, 0.1)',
         'pantone-lg': '0 16px 36px -6px rgba(32, 27, 28, 0.08), 0 8px 18px -4px rgba(201, 35, 54, 0.14)',

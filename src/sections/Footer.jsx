@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Linkedin, Mail, Terminal } from 'lucide-react';
+import { Github, Linkedin, Mail, Terminal, Zap } from 'lucide-react';
 import { personalProfile } from '../data/portfolioData';
 import SignatureCoreLogo from '../components/SignatureCoreLogo';
 import { navigateToSection } from '../utils/sectionNavigation';
@@ -77,7 +77,8 @@ export default function Footer({ onOpenTerminal, onOpenResume, onTriggerIntro })
                     onClick={onTriggerIntro}
                     className="hover:text-[#C92336] dark:hover:text-[#E8DCC6] text-[#C92336] dark:text-[#E8DCC6] font-bold transition-colors cursor-pointer flex items-center gap-1.5"
                   >
-                    <span>⚡ Replay 3D Intro (Genesis)</span>
+                    <Zap className="w-3.5 h-3.5" />
+                    <span>Replay 3D Intro (Genesis)</span>
                   </button>
                 </li>
               )}
