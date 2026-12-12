@@ -7,7 +7,7 @@ if (!fs.existsSync(outDir)) {
   fs.mkdirSync(outDir, { recursive: true });
 }
 
-// 1. Copy the source PDFs
+// 1. Copy canonical certificate PDFs (only if source files exist)
 const uploadedDir = 'C:\\Users\\PRATHA MORE\\.gemini\\antigravity\\brain\\d0e93512-d2a7-4b62-8bbd-c0687706c684\\.user_uploaded';
 const files = {
   msbte: path.join(uploadedDir, 'media_1794925474745_901a9614.pdf'),
@@ -15,13 +15,17 @@ const files = {
   csism: path.join(uploadedDir, 'media_1794925494611_0d68ed05.pdf')
 };
 
-fs.copyFileSync(files.msbte, path.join(outDir, 'MSBTE.pdf'));
+const missingSources = Object.entries(files)
+  .filter(([, filePath]) => !fs.existsSync(filePath))
+  .map(([, filePath]) => filePath);
+
+if (missingSources.length > 0) {
+  console.error('Missing source certificate PDFs:', missingSources.join(', '));
+  process.exit(1);
+}
+
 fs.copyFileSync(files.msbte, path.join(outDir, 'msbte-competition-certificate.pdf'));
-
-fs.copyFileSync(files.research, path.join(outDir, 'research-paper-certificate-2.pdf'));
 fs.copyFileSync(files.research, path.join(outDir, 'research-paper-certificate.pdf'));
-
-fs.copyFileSync(files.csism, path.join(outDir, 'Csism.pdf'));
 fs.copyFileSync(files.csism, path.join(outDir, 'csism-internship-certificate.pdf'));
 
 console.log('PDFs successfully copied to public/certificates/');
@@ -56,7 +60,7 @@ Add-Type -AssemblyName System.Drawing
 $in = "${rawMsbte.replace(/\\/g, '\\\\')}"
 $out = "${path.join(outDir, 'msbte-competition-certificate.jpg').replace(/\\/g, '\\\\')}"
 $img = [System.Drawing.Image]::FromFile($in)
-$img.RotateFlip([System.Drawing.RotateFlipType]::Rotate90FlipNone)
+$img.RotateFlip([System.Drawing.RotateFlipType]::Rotate270FlipNone)
 $img.Save($out, [System.Drawing.Imaging.ImageFormat]::Jpeg)
 $img.Dispose()
 Write-Output "Successfully rotated MSBTE"

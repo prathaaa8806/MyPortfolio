@@ -141,8 +141,8 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
     referenceNumber: "Ref: Int/100/2025",
     date: "1st September 2025",
     previewImage: "/certificates/csism-internship-certificate.jpg",
-    pdfUrl: "/certificates/CSISM_Technologies_Internship_Certificate.pdf",
-    downloadFilename: "CSISM_Technologies_Internship_Certificate.pdf"
+    pdfUrl: "/certificates/csism-internship-certificate.pdf",
+    downloadFilename: "csism-internship-certificate.pdf"
   };
 
   // Open the floating window when train or Station 01 is clicked
@@ -896,7 +896,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                                 {/* Preview & Download Buttons */}
                                 <div className="flex flex-wrap items-center gap-2 pt-1.5">
                                   <a
-                                    href={certificate.pdfUrl || "/certificates/CSISM_Technologies_Internship_Certificate.pdf"}
+                                    href={certificate.pdfUrl || "/certificates/csism-internship-certificate.pdf"}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-xs font-mono font-bold shadow-sm transition-all"
@@ -911,8 +911,8 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                                   </a>
 
                                   <a
-                                    href={certificate.pdfUrl || "/certificates/CSISM_Technologies_Internship_Certificate.pdf"}
-                                    download={certificate.downloadFilename || "CSISM_Technologies_Internship_Certificate.pdf"}
+                                    href={certificate.pdfUrl || "/certificates/csism-internship-certificate.pdf"}
+                                    download={certificate.downloadFilename || "csism-internship-certificate.pdf"}
                                     className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-white text-xs font-mono font-bold shadow-sm transition-all"
                                     style={{ backgroundColor: primaryRed }}
                                   >

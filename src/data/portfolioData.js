@@ -596,8 +596,8 @@ export const experienceData = [
       referenceNumber: "Ref: Int/100/2025",
       date: "1st September 2025",
       previewImage: "/certificates/csism-internship-certificate.jpg",
-      pdfUrl: "/certificates/CSISM_Technologies_Internship_Certificate.pdf",
-      downloadFilename: "CSISM_Technologies_Internship_Certificate.pdf"
+      pdfUrl: "/certificates/csism-internship-certificate.pdf",
+      downloadFilename: "csism-internship-certificate.pdf"
     }
   }
 ];
@@ -640,7 +640,7 @@ export const certificatesData = [
     statusBadge: "State Level Project Competition",
     description: "Certificate of Participation awarded to Pratha More of St. John College of Engineering and Management for participating in the 'State Level Project Competition 2025–26', sponsored by MSBTE and hosted at Vidyavardhini's Bhausaheb Vartak Polytechnic, Vasai (West).",
     previewImage: "/certificates/msbte-competition-certificate.jpg",
-    fileUrl: "/certificates/MSBTE.pdf",
+    fileUrl: "/certificates/msbte-competition-certificate.pdf",
     fileType: "pdf",
     dimensions: "Landscape",
     keyHighlights: [
@@ -661,7 +661,7 @@ export const certificatesData = [
     statusBadge: "Published & Peer-Reviewed",
     description: "Certificate of Publication certifying that Pratha More contributed as author to the research paper titled 'AUREVIX: A SMART GESTURE-CONTROLLED CENTER WITH MULTI-MODE RECOGNITION AND VOICE INPUT FOR HUMAN-COMPUTER INTERACTION', published in Vol 14, Issue 3, March 2026 (Impact Factor: 7.08, DOI: 10.21474/IJAR01).",
     previewImage: "/certificates/research-paper-certificate.jpg",
-    fileUrl: "/certificates/research-paper-certificate-2.pdf",
+    fileUrl: "/certificates/research-paper-certificate.pdf",
     fileType: "pdf",
     dimensions: "Landscape",
     keyHighlights: [
@@ -682,7 +682,7 @@ export const certificatesData = [
     statusBadge: "Internship Completed",
     description: "Official internship completion certificate awarded to Ms. Pratha Vaibhav More for successfully completing the Web Development Internship at CSISM Technologies from 2nd June 2025 to 2nd September 2025, contributing to HTML5, CSS3, and PHP development (Ref: Int/100/2025).",
     previewImage: "/certificates/csism-internship-certificate.jpg",
-    fileUrl: "/certificates/Csism.pdf",
+    fileUrl: "/certificates/csism-internship-certificate.pdf",
     fileType: "pdf",
     dimensions: "Portrait",
     keyHighlights: [
