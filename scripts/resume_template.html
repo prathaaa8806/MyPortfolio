@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pratha Vaibhav More - Curriculum Vitae</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 10mm 14mm 10mm 14mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #172723;
+      background: #FFFFFF;
+      font-size: 11px;
+      line-height: 1.45;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .top-accent {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(to right, #007F73, #A66A3F, #D5CB9F);
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    .header {
+      border-bottom: 2px solid #DEDCCF;
+      padding-bottom: 10px;
+      margin-bottom: 11px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .name {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #172723;
+      line-height: 1.1;
+    }
+    .sub-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #007F73;
+      margin-top: 3px;
+      letter-spacing: 0.2px;
+    }
+    .contact-info {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: #59675E;
+      line-height: 1.45;
+    }
+    .contact-info svg {
+      vertical-align: middle;
+      margin-right: 3px;
+    }
+    .links-row {
+      margin-top: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      color: #007F73;
+      display: flex;
+      gap: 12px;
+    }
+    .links-row a {
+      color: #007F73;
+      text-decoration: none;
+    }
+    .section {
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #172723;
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid #DEDCCF;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-teal { background: #007F73; }
+    .dot-brown { background: #A66A3F; }
+    .dot-gold { background: #D5CB9F; }
+
+    .summary-text {
+      font-size: 10.5px;
+      color: #4A5750;
+      line-height: 1.45;
+      text-align: justify;
+    }
+
+    .edu-item {
+      margin-bottom: 6px;
+    }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 11px;
+      font-weight: 700;
+      color: #172723;
+    }
+    .item-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+    .badge-teal { color: #007F73; }
+    .badge-brown { color: #A66A3F; }
+
+    .institution {
+      font-size: 10px;
+      font-weight: 600;
+      color: #007F73;
+      margin-top: 1px;
+    }
+    .item-desc {
+      font-size: 9.5px;
+      color: #718078;
+      margin-top: 1px;
+    }
+
+    .school-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 5px;
+    }
+    .school-card {
+      background: #F8F6F0;
+      border: 1px solid #DEDCCF;
+      border-radius: 6px;
+      padding: 5px 8px;
+    }
+    .school-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      color: #172723;
+    }
+    .school-sub {
+      font-size: 8.5px;
+      color: #718078;
+      margin-top: 1px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 12px;
+      font-size: 10px;
+    }
+    .skill-label {
+      font-weight: 700;
+      color: #172723;
+    }
+    .skill-val {
+      color: #4A5750;
+    }
+
+    .project-item {
+      margin-bottom: 6px;
+    }
+    .project-item:last-child {
+      margin-bottom: 0;
+    }
+    .project-bullets {
+      list-style-type: disc;
+      padding-left: 14px;
+      margin-top: 2px;
+      font-size: 9.8px;
+      color: #4A5750;
+      line-height: 1.38;
+    }
+    .project-bullets li {
+      margin-bottom: 1.5px;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .mini-section-title {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #172723;
+      padding-bottom: 2px;
+      border-bottom: 1px solid #DEDCCF;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Accent Bar -->
+  <div class="top-accent"></div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <h1 class="name">PRATHA VAIBHAV MORE</h1>
+        <div class="sub-title">AI & ML Student | Aspiring AI Engineer | Full Stack Developer</div>
+      </div>
+      <div class="contact-info">
+        <div>+91 9423470792 / +91 8830872371</div>
+        <div>prathamore8806@gmail.com</div>
+        <div>Palghar, Maharashtra - 401502</div>
+      </div>
+    </div>
+    <div class="links-row">
+      <a href="https://github.com/prathaaa8806">GitHub: <strong>github.com/prathaaa8806</strong></a>
+      <span>•</span>
+      <a href="https://www.linkedin.com/in/pratha-more-9598a931a/">LinkedIn: <strong>linkedin.com/in/pratha-more-9598a931a</strong></a>
+    </div>
+  </div>
+
+  <!-- 1. Professional Summary -->
+  <div class="section">
+    <div class="section-title">
+      <span class="dot dot-teal"></span>
+      Professional Summary
+    </div>
+    <p class="summary-text">
+      Dedicated and forward-thinking Artificial Intelligence & Machine Learning student with a completed Diploma in Computer Engineering. Experienced in full-stack development, Python programming, intelligent applications, and computer vision systems. Passionate about solving real-world challenges through machine learning, intuitive UI/UX design, and scalable software solutions. Proven track record in rapid prototyping, system troubleshooting, and collaborative technical leadership.
+    </p>
+  </div>
+
+  <!-- 2. Education -->
+  <div class="section">
+    <div class="section-title">
+      <span class="dot dot-brown"></span>
+      Education
+    </div>
+    <div class="edu-item">
+      <div class="item-header">
+        <span>B.Tech in Artificial Intelligence and Machine Learning</span>
+        <span class="item-badge badge-teal">Currently Second Year</span>
+      </div>
+      <div class="institution">S.T. John College of Engineering and Management, Palghar</div>
+      <div class="item-desc">Focus: Machine Learning Fundamentals, Neural Reasoning, Algorithms, Intelligent Systems</div>
+    </div>
+
+    <div class="edu-item">
+      <div class="item-header">
+        <span>Diploma in Computer Engineering</span>
+        <span class="item-badge badge-brown">Completed (2024–2026)</span>
+      </div>
+      <div class="institution">S.T. John College of Engineering and Management, Palghar</div>
+      <div class="item-desc">Coursework: Software Engineering, Computer Graphics, Operating Systems, Database Management (MySQL)</div>
+    </div>
+
+    <div class="school-grid">
+      <div class="school-card">
+        <div class="school-header">
+          <span>12th CBSE Board (Science)</span>
+          <span class="item-badge badge-teal">Completed</span>
+        </div>
+        <div class="school-sub">S.T. John International School, Palghar (2024)</div>
+      </div>
+      <div class="school-card">
+        <div class="school-header">
+          <span>10th CBSE Board</span>
+          <span class="item-badge badge-brown">Completed</span>
+        </div>
+        <div class="school-sub">S.T. John International School, Palghar (2022)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Technical Skills -->
+  <div class="section">
+    <div class="section-title">
+      <span class="dot dot-gold"></span>
+      Technical Skills & Competencies
+    </div>
+    <div class="skills-grid">
+      <div>
+        <div><span class="skill-label">Programming:</span> <span class="skill-val">Python, JavaScript (ES6+), SQL, C, C++, HTML5, CSS3</span></div>
+        <div style="margin-top: 2px;"><span class="skill-label">Frameworks:</span> <span class="skill-val">React.js, Tailwind CSS, Node.js, Express, Three.js</span></div>
+      </div>
+      <div>
+        <div><span class="skill-label">AI / ML & Vision:</span> <span class="skill-val">Machine Learning, OpenCV, MediaPipe, NumPy, Pandas</span></div>
+        <div style="margin-top: 2px;"><span class="skill-label">Tools & Methods:</span> <span class="skill-val">Git, GitHub, VS Code, Postman, Vite, UI/UX Wireframing</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Key Projects -->
+  <div class="section">
+    <div class="section-title">
+      <span class="dot dot-teal"></span>
+      Key Projects
+    </div>
+
+    <div class="project-item">
+      <div class="item-header">
+        <span>Aurevix – Real-Time AI Gesture Recognition Interface</span>
+        <span class="item-badge badge-teal">Python, OpenCV, MediaPipe, PySide6</span>
+      </div>
+      <ul class="project-bullets">
+        <li>Developed a touchless computer vision interface utilizing 21-point hand landmark tracking for contactless Human-Computer Interaction.</li>
+        <li>Optimized video frame processing pipelines for low-latency gesture detection under varying ambient lighting conditions.</li>
+      </ul>
+    </div>
+
+    <div class="project-item">
+      <div class="item-header">
+        <span>EDITH – AI-Powered Queue & Crowd Prediction System</span>
+        <span class="item-badge badge-teal">Python, Machine Learning, Streamlit</span>
+      </div>
+      <ul class="project-bullets">
+        <li>Engineered predictive queue forecasting models analyzing temporal arrival patterns to optimize service point staffing.</li>
+        <li>Built an interactive Streamlit telemetry dashboard featuring dynamic wait-time estimation, bottleneck alerts, and density heatmaps.</li>
+      </ul>
+    </div>
+
+    <div class="project-item">
+      <div class="item-header">
+        <span>AcreMatrix – AI-Powered Real Estate Valuation System</span>
+        <span class="item-badge badge-teal">React, Node.js, Express, MongoDB, Ollama</span>
+      </div>
+      <ul class="project-bullets">
+        <li>Architected full-stack MERN real estate intelligence platform with regression pricing pipelines and localized geographic analytics.</li>
+        <li>Integrated local Ollama LLMs to generate automated, transparent natural-language valuation rationales for property buyers.</li>
+      </ul>
+    </div>
+
+    <div class="project-item">
+      <div class="item-header">
+        <span>Loop of Legends – RPG Web Game Platform</span>
+        <span class="item-badge badge-teal">JavaScript, Canvas, CSS3, LocalStorage</span>
+      </div>
+      <ul class="project-bullets">
+        <li>Architected an interactive browser RPG featuring turn-based combat mechanics, hero state progression, and custom sound design.</li>
+        <li>Engineered high-performance 2D canvas rendering and persistent client-side game state using LocalStorage.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. Industrial Exposure & Soft Skills -->
+  <div class="bottom-grid">
+    <div>
+      <div class="mini-section-title">Industrial Exposure</div>
+      <div class="item-header" style="font-size: 10.5px;">
+        <span>CSISM Technologies</span>
+        <span class="item-badge badge-teal" style="font-size: 9px;">2 June 2025 – 2 Sept 2025</span>
+      </div>
+      <div style="font-size: 10px; font-weight: 600; color: #007F73; margin-top: 1px;">Web Development Intern</div>
+      <div style="font-size: 9.5px; color: #4A5750; margin-top: 1px;"><span style="font-weight: 600; color: #172723;">Technologies:</span> HTML, CSS, JavaScript, SQL, PHP</div>
+      <div style="font-size: 8.5px; color: #718078; margin-top: 1px; line-height: 1.25;"><span style="font-weight: 600; color: #172723;">Location:</span> Tirupati Nagar Phase-I, Virar West, Mumbai, Maharashtra 401303</div>
+    </div>
+
+    <div>
+      <div class="mini-section-title">Soft Skills & Languages</div>
+      <div style="font-size: 9.5px; color: #4A5750; line-height: 1.45;">
+        <div><strong style="color: #172723;">Key Strengths:</strong> Problem Solving, Leadership, Teamwork, Adaptability.</div>
+        <div style="margin-top: 2px;"><strong style="color: #172723;">Languages:</strong> English (Fluent), Marathi (Native), Hindi (Fluent).</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

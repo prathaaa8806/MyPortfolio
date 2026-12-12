@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="fav-bg" x1="8%" y1="8%" x2="92%" y2="92%">
+      <stop offset="0%" stop-color="#1E1B1E"/>
+      <stop offset="55%" stop-color="#121216"/>
+      <stop offset="100%" stop-color="#09090C"/>
+    </linearGradient>
+    <linearGradient id="fav-champ" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7E8"/>
+      <stop offset="45%" stop-color="#E8DCC6"/>
+      <stop offset="100%" stop-color="#B09064"/>
+    </linearGradient>
+    <linearGradient id="fav-crimson" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FF3B4E"/>
+      <stop offset="48%" stop-color="#D72638"/>
+      <stop offset="100%" stop-color="#7E1C2A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp Rounded Medallion Base optimized for 16x16 / 32x32 / 48x48 tab contrast -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#fav-bg)" stroke="url(#fav-champ)" stroke-width="2.4"/>
+  <circle cx="32" cy="33" r="23" stroke="url(#fav-crimson)" stroke-width="2.2" stroke-opacity="0.88"/>
+
+  <!-- Top Axis Crimson Crest Star -->
+  <path d="M 32 7.5 L 35.2 14 L 32 19 L 28.8 14 Z" fill="url(#fav-crimson)" stroke="#FFF7E8" stroke-width="0.9"/>
+
+  <!-- Bold Simplified P & M Monogram for Small-Pixel Legibility -->
+  <path d="M 12 18 L 29 16.5 C 39.5 16, 43 22, 41.5 29 C 40 34.5, 34 37.5, 25.5 37.8 L 21.5 43.5 L 16 53.5 L 15.5 39 L 20.5 27.5 L 28 27.5 C 33 27.5, 35 25.5, 35 23 C 35 20.5, 32 19.8, 26.5 19.8 L 15.5 20.2 Z"
+        fill="url(#fav-champ)"/>
+  <path d="M 24.5 20 L 29.5 20 C 35 20, 37.2 22.4, 36.2 25.8 C 35.2 29, 31 30.8, 25 30.8 L 23.2 30.8 L 24.2 27.6 L 28 27.6 C 31.8 27.6, 33.4 25.8, 33 23.4 C 32.7 21.5, 30.2 21, 24.5 21 Z"
+        fill="url(#fav-crimson)"/>
+
+  <path d="M 24 39.5 L 32 34 L 39 40.5 L 51.5 26.5 L 48.2 52.8 L 42.5 46 L 44.8 36.8 L 38.5 44.5 L 32 39 L 24.8 44.5 Z"
+        fill="url(#fav-champ)"/>
+  <path d="M 51.5 26.5 L 48.2 52.8 L 43 46.2 L 45.8 34.5 Z" fill="url(#fav-crimson)"/>
+
+  <!-- Bottom Anchor Diamond -->
+  <path d="M 32 49.5 L 34.5 54 L 32 58.5 L 29.5 54 Z" fill="url(#fav-crimson)" stroke="#E8DCC6" stroke-width="0.7"/>
+</svg>

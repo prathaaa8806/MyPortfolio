@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  /* Premium Light Theme (Warm Off-White + Crimson Red + Beige) */
+  --color-background: #F5F2ED;
+  --color-background-secondary: #ECE7E0;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #ECE7E0;
+  --color-text-primary: #201B1C;
+  --color-text-secondary: #6E6665;
+  --color-text-muted: #8E8685;
+  --color-primary: #C92336; /* Primary Red */
+  --color-primary-hover: #7E1C2A; /* Deep Crimson */
+  --color-secondary: #7E1C2A; /* Deep Crimson */
+  --color-neutral: #ECE7E0;
+  --color-accent: #D8C7AD; /* Beige Accent */
+  --color-border: #DED6CE;
+  --color-shadow: rgba(32, 27, 28, 0.06);
+}
+
+html.dark, .dark {
+  color-scheme: dark;
+  /* Professional Dark Theme (Black + Crimson Red + Beige) */
+  --color-background: #0B0B0E;
+  --color-background-secondary: #16161B;
+  --color-surface: #1E1E24;
+  --color-surface-elevated: #26262E;
+  --color-text-primary: #F8F8F8;
+  --color-text-secondary: #A0A0A8;
+  --color-text-muted: #737380;
+  --color-primary: #D72638; /* Primary Accent Red */
+  --color-primary-hover: #8B1E2D; /* Deep Crimson */
+  --color-secondary: #8B1E2D; /* Deep Crimson */
+  --color-neutral: #1E1E24;
+  --color-accent: #E8DCC6; /* Beige Accent */
+  --color-border: #2A2A34;
+  --color-shadow: rgba(0, 0, 0, 0.65);
+}
+
+/* Custom Scrollbar for Themes */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8C7AD;
+  border-radius: 9999px;
+  border: 2px solid var(--color-background);
+}
+
+html.dark ::-webkit-scrollbar-thumb,
+.dark ::-webkit-scrollbar-thumb {
+  background: #26262E;
+  border: 2px solid #0B0B0E;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C92336;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover,
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #D72638;
+}
+
+/* Glass & Surface Styling */
+.pantone-glass-panel {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid #DED6CE;
+  box-shadow: 0 4px 20px -2px rgba(32, 27, 28, 0.05);
+}
+
+.dark .pantone-glass-panel {
+  background: rgba(22, 22, 27, 0.88);
+  border: 1px solid #2A2A34;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.65);
+}
+
+.pantone-card {
+  background: #FFFFFF;
+  border: 1px solid #DED6CE;
+  box-shadow: 0 4px 16px -2px rgba(32, 27, 28, 0.05);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .pantone-card {
+  background: #1E1E24;
+  border: 1px solid #2A2A34;
+  box-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.6);
+}
+
+.pantone-card:hover {
+  transform: translateY(-4px);
+  border-color: #C92336;
+  box-shadow: 0 16px 36px -6px rgba(32, 27, 28, 0.1), 0 4px 12px -2px rgba(201, 35, 54, 0.18);
+}
+
+.dark .pantone-card:hover {
+  border-color: #D72638;
+  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.8), 0 4px 14px -2px rgba(215, 38, 56, 0.3);
+}
+
+/* Fine Geometric Grid Pattern */
+.bg-pantone-grid {
+  background-size: 38px 38px;
+  background-image: 
+    linear-gradient(to right, rgba(201, 35, 54, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 35, 54, 0.05) 1px, transparent 1px);
+}
+
+.dark .bg-pantone-grid {
+  background-image: 
+    linear-gradient(to right, rgba(215, 38, 56, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(215, 38, 56, 0.06) 1px, transparent 1px);
+}
+
+/* Gradients */
+.text-teal-gradient {
+  background: linear-gradient(135deg, #201B1C 0%, #C92336 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .text-teal-gradient {
+  background: linear-gradient(135deg, #F8F8F8 0%, #D72638 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-brown-gradient {
+  background: linear-gradient(135deg, #C92336 0%, #D8C7AD 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .text-brown-gradient {
+  background: linear-gradient(135deg, #D72638 0%, #E8DCC6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom Crimson Arc Reactor Cursor (Fine-Pointer Desktop Only) */
+@media (hover: hover) and (pointer: fine) {
+  html.crimson-cursor-active,
+  html.crimson-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.crimson-cursor-active,
+  html.crimson-cursor-active * {
+    cursor: auto !important;
+  }
+}

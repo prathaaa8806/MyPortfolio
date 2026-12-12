@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDFBF7" />
+      <stop offset="50%" stop-color="#F4EFE6" />
+      <stop offset="100%" stop-color="#EBE3D5" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D6B875" />
+      <stop offset="50%" stop-color="#E8D5A5" />
+      <stop offset="100%" stop-color="#B99A59" />
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#183C32" />
+      <stop offset="100%" stop-color="#286B53" />
+    </linearGradient>
+    <pattern id="guilloche" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 0,20 Q 10,0 20,20 T 40,20" fill="none" stroke="#D6B875" stroke-width="0.5" opacity="0.15" />
+    </pattern>
+  </defs>
+
+  <!-- Background Paper -->
+  <rect width="1200" height="850" fill="url(#bgGrad)" />
+  <rect width="1200" height="850" fill="url(#guilloche)" />
+
+  <!-- Outer Border -->
+  <rect x="35" y="35" width="1130" height="780" fill="none" stroke="url(#goldGrad)" stroke-width="3.5" rx="12" />
+  <rect x="45" y="45" width="1110" height="760" fill="none" stroke="#183C32" stroke-width="1.5" rx="8" />
+  <rect x="52" y="52" width="1096" height="746" fill="none" stroke="url(#goldGrad)" stroke-dasharray="6,4" stroke-width="1" rx="6" />
+
+  <!-- Corner Ornaments -->
+  <g fill="url(#goldGrad)">
+    <path d="M 45,45 L 85,45 L 85,50 L 50,50 L 50,85 L 45,85 Z" />
+    <path d="M 1155,45 L 1115,45 L 1115,50 L 1150,50 L 1150,85 L 1155,85 Z" />
+    <path d="M 45,805 L 85,805 L 85,800 L 50,800 L 50,765 L 45,765 Z" />
+    <path d="M 1155,805 L 1115,805 L 1115,800 L 1150,800 L 1150,765 L 1155,765 Z" />
+  </g>
+
+  <!-- Header Section -->
+  <text x="600" y="130" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" letter-spacing="6" font-weight="800" fill="#286B53">
+    CSISM TECHNOLOGIES
+  </text>
+  <text x="600" y="155" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" letter-spacing="3" font-weight="600" fill="#718078">
+    SOFTWARE SOLUTIONS &amp; CLOUD ARCHITECTURES
+  </text>
+
+  <text x="600" y="210" text-anchor="middle" font-family="'Plus Jakarta Sans', serif" font-size="40" font-weight="900" letter-spacing="2" fill="#183C32">
+    CERTIFICATE OF INTERNSHIP
+  </text>
+  <line x1="420" y1="230" x2="780" y2="230" stroke="url(#goldGrad)" stroke-width="3" />
+  
+  <text x="600" y="280" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" fill="#52635A" letter-spacing="1">
+    THIS CERTIFICATE OF COMPLETION IS PROUDLY GRANTED TO
+  </text>
+
+  <!-- Candidate Name -->
+  <text x="600" y="350" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="44" font-weight="900" letter-spacing="1.5" fill="#183C32">
+    PRATHA VAIBHAV MORE
+  </text>
+  <line x1="300" y1="375" x2="900" y2="375" stroke="url(#goldGrad)" stroke-width="1.5" />
+
+  <!-- Description Body -->
+  <text x="600" y="425" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" fill="#183C32" font-weight="500">
+    in appreciation for their active performance and dedication during their internship tenure as a
+  </text>
+  <text x="600" y="465" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="800" fill="#286B53">
+    Web Development Intern
+  </text>
+  <text x="600" y="505" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="15" fill="#52635A">
+    from <tspan font-weight="700">2 June 2025</tspan> to <tspan font-weight="700">2 September 2025</tspan> at CSISM Technologies.
+  </text>
+  <text x="600" y="540" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" fill="#718078">
+    CORE DOMAIN: FULL-STACK DEVELOPMENT · SQL SCHEMAS · RESPONSIVE WEB ARCHITECTURE
+  </text>
+
+  <!-- Gold Seal -->
+  <g transform="translate(600, 655)">
+    <circle r="52" fill="url(#goldGrad)" stroke="#183C32" stroke-width="2" />
+    <circle r="44" fill="none" stroke="#FFFFFF" stroke-dasharray="4,2" stroke-width="1.5" />
+    <text y="-8" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="800" fill="#183C32" letter-spacing="1">OFFICIAL</text>
+    <text y="8" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="800" fill="#183C32">INTERNSHIP</text>
+    <text y="24" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" fill="#183C32">SEAL</text>
+  </g>
+
+  <!-- Signatures & Authority -->
+  <g transform="translate(240, 720)">
+    <line x1="-120" y1="0" x2="120" y2="0" stroke="#183C32" stroke-width="1" />
+    <text y="-10" text-anchor="middle" font-family="'Plus Jakarta Sans', cursive, sans-serif" font-size="22" font-style="italic" fill="#286B53">S. K. Verma</text>
+    <text y="20" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="700" fill="#183C32">MANAGING DIRECTOR</text>
+    <text y="36" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" fill="#718078">CSISM Technologies</text>
+  </g>
+
+  <g transform="translate(960, 720)">
+    <line x1="-120" y1="0" x2="120" y2="0" stroke="#183C32" stroke-width="1" />
+    <text y="-10" text-anchor="middle" font-family="'Plus Jakarta Sans', cursive, sans-serif" font-size="22" font-style="italic" fill="#286B53">P. R. Deshmukh</text>
+    <text y="20" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="700" fill="#183C32">HR &amp; TALENT LEAD</text>
+    <text y="36" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" fill="#718078">Human Resources Division</text>
+  </g>
+
+  <!-- Footer Issue Info -->
+  <text x="600" y="790" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" fill="#718078">
+    CREDENTIAL ID: CSISM-INT-2025-08806 · ISSUED AT: PALGHAR, MAHARASHTRA
+  </text>
+</svg>
