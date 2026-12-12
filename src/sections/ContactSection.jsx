@@ -608,11 +608,11 @@ export default function ContactSection({ onOpenResume }) {
                       {/* Honeypot field for automated spam bots (hidden visually, not display:none) */}
                       <input
                         type="text"
-                        name="website"
+                        name="contact_ref_id"
                         value={website}
                         onChange={(e) => setWebsite(e.target.value)}
                         tabIndex={-1}
-                        autoComplete="off"
+                        autoComplete="new-password"
                         aria-hidden="true"
                         className="!mt-0"
                         style={{
