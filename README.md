@@ -1,48 +1,85 @@
-# Pratha Vaibhav More — Portfolio
+# Pratha Vaibhav More — Interactive 3D Developer Portfolio
 
-An interactive 3D developer portfolio showcasing my AI/ML and full-stack work, built with React, Three.js and Framer Motion.
+An immersive, interactive 3D developer portfolio showcasing my work in Artificial Intelligence, Machine Learning, intelligent systems, automation, and full-stack development.
 
-**🔗 Live demo:** [pratha.runs-on.dev](https://pratha.runs-on.dev)
+🌐 **Live Portfolio:** [pratha.runs-on.dev](https://pratha.runs-on.dev/)
 
+---
 
-## Features
+## ✨ Overview
 
-- **Cinematic 3D intro** — Three.js intro sequence, replayable from the terminal or footer.
-- **Technical Museum** — a 3D museum whose five zones present my skills: AI & Intelligence, Programming Lab, Digital Architecture, Vision & Perception, Data & Infrastructure.
-- **Projects & experience** — detail modals for each project, plus my internship at CSISM Technologies.
-- **3D certificates viewer** — certificates on an interactive 3D trolley with PDF/image preview.
-- **3D contact form** — an envelope-style form powered by EmailJS, with direct email and copy-to-clipboard options.
-- **ATS-friendly resume** — in-site preview and an auto-generated PDF.
-- **Developer terminal & custom cursor** — built-in command terminal, GPU-accelerated cursor, dark/light theme.
+This portfolio is designed as an interactive digital experience rather than a conventional developer website. It combines immersive 3D environments, holographic visuals, smooth animations, and functional interactive components to showcase my technical journey, projects, and experience.
 
-## Featured Projects
+## 🚀 Features
 
-| Project | Description | Links |
-| --- | --- | --- |
-| **Aurevix** | <one-line description> | [Repo](#) |
-| **QAdapt** | <one-line description> | [Repo](#) |
-| **AcreMatrix** | <one-line description> | [Repo](#) |
-| **Loop of Legends** | <one-line description> | [Repo](#) |
+- **Cinematic 3D Introduction** — An immersive Three.js intro sequence with replay functionality through the developer terminal and footer.
+- **Interactive Technical Museum** — A 3D museum featuring five technical zones: AI & Intelligence, Programming Lab, Digital Architecture, Vision & Perception, and Data & Infrastructure.
+- **Projects & Experience** — Interactive project showcases with detailed information and professional experience.
+- **3D Credentials Showcase** — An interactive 3D trolley displaying certificates with PDF and image previews.
+- **Interactive Contact System** — A 3D envelope-inspired contact form powered by EmailJS, with direct email and clipboard options.
+- **Resume Integration** — ATS-friendly resume preview and automatically generated PDF.
+- **Developer Terminal** — A built-in command terminal for exploring portfolio interactions.
+- **Custom Interactive Cursor** — GPU-accelerated cursor effects and responsive interactions.
+- **Dynamic Themes** — Seamless dark and light theme switching.
 
-## Tech Stack
+## 💻 Featured Projects
 
-- **Frontend:** React 18, Vite 6, Tailwind CSS 3, Framer Motion, Three.js, Lucide React
-- **Email:** `@emailjs/browser`
-- **Tooling:** Node.js, PostCSS, Autoprefixer
+| Project | Description | Repository |
+|---|---|---|
+| **Aurevix** | AI-powered multimodal gesture and voice-controlled human-computer interaction system. | [GitHub](https://github.com/prathaaa8806/Aurevix) |
+| **QAdapt** | An adaptive learning-focused project. | [GitHub](https://github.com/prathaaa8806/QAdapt) |
+| **AcreMatrix** | AI-powered real estate property valuation platform combining rule-based calculations and machine learning. | [GitHub](https://github.com/prathaaa8806/AcreMatrix) |
+| **Loop of Legends** | An interactive RPG-inspired gaming website developed using web technologies. | [GitHub](https://github.com/prathaaa8806/loop-of-legends) |
 
-## Getting Started
+## 🛠️ Tech Stack
 
-**Prerequisites:** Node.js 18+ and npm
+**Frontend & UI**
+- React 18
+- Vite 6
+- Tailwind CSS 3
+- Framer Motion
+- Three.js
+- Lucide React
+
+**Integrations & Functionality**
+- EmailJS
+- Clipboard API
+- PDF generation
+
+**Development Tools**
+- Node.js
+- npm
+- PostCSS
+- Autoprefixer
+- Git & GitHub
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- npm
+- Git
+
+### Installation
 
 ```bash
+# Clone the repository
 git clone https://github.com/prathaaa8806/MyPortfolio.git
+
+# Navigate into the project
 cd MyPortfolio
+
+# Install dependencies
 npm install
+
+# Start the development server
+npm run dev
 ```
 
-### Environment variables
+### Environment Variables
 
-The contact form needs EmailJS credentials. Create a `.env` file in the root:
+The contact form uses EmailJS. Create a `.env` file in the project root and configure the following variables:
 
 ```env
 VITE_EMAILJS_SERVICE_ID=your_service_id
@@ -50,37 +87,71 @@ VITE_EMAILJS_TEMPLATE_ID=your_template_id
 VITE_EMAILJS_PUBLIC_KEY=your_public_key
 ```
 
-### Scripts
+**Note:** Never commit your actual credentials or `.env` file to GitHub.
+
+### Available Scripts
 
 ```bash
-npm run dev           # start dev server
-npm run build         # production build
-npm run build:resume  # regenerate the ATS PDF resume
+# Start development server
+npm run dev
+
+# Create production build
+npm run build
+
+# Generate ATS-friendly resume PDF
+npm run build:resume
 ```
 
-## Project Structure
+## 📁 Project Structure
 
-```
-├── public/        # Static assets, certificates, brand SVGs, resume PDF
-├── scripts/       # Resume PDF generator and utility scripts
+```text
+MyPortfolio/
+├── public/
+│   ├── assets/          # Static assets and visual resources
+│   ├── certificates/    # Certificate documents and images
+│   └── resume/          # Resume resources
+├── scripts/
+│   ├── resume generator
+│   └── utility scripts
 ├── src/
-│   ├── components/  # Modals, 3D scene engines (TechMuseumEngine, TrolleySceneEngine), navbar, cursor, terminal
-│   ├── data/        # Portfolio content (portfolioData.js)
-│   ├── hooks/       # Theme and active-section hooks
-│   ├── sections/    # Hero, About, Education, Skills, Projects, Experience, Certificates, Contact
-│   ├── styles/      # Global CSS and theme tokens
+│   ├── components/      # Reusable UI and 3D components
+│   ├── data/            # Portfolio content and configuration
+│   ├── hooks/           # Custom React hooks
+│   ├── sections/        # Portfolio sections
+│   ├── styles/          # Global styles and theme tokens
 │   ├── App.jsx
 │   └── main.jsx
 ├── index.html
 └── vite.config.js
 ```
 
-## Contact
+## 👩‍💻 About Me
 
-- Email: prathamore8806@gmail.com
-- GitHub: [github.com/prathaaa8806](https://github.com/prathaaa8806)
-- LinkedIn: [linkedin.com/in/pratha-more-9598a931a](https://www.linkedin.com/in/pratha-more-9598a931a/)
+I'm a second-year B.Tech student specializing in Artificial Intelligence and Machine Learning, passionate about building intelligent applications, AI-powered systems, automation solutions, and interactive full-stack experiences.
 
-## License
+My interests include:
+- Artificial Intelligence & Machine Learning
+- Computer Vision and Gesture Recognition
+- Intelligent Systems and Automation
+- Full-Stack Web Development
+- Human-Computer Interaction
+- Research and Emerging Technologies
 
-MIT (add a `LICENSE` file)
+## 📬 Connect With Me
+
+- **Portfolio:** [pratha.runs-on.dev](https://pratha.runs-on.dev/)
+- **GitHub:** [@prathaaa8806](https://github.com/prathaaa8806)
+- **LinkedIn:** [Pratha More](https://www.linkedin.com/in/pratha-more-9598a931a/)
+- **Email:** [prathamore8806@gmail.com](mailto:prathamore8806@gmail.com)
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License. See the `LICENSE` file for details.
+
+---
+
+<p align="center">
+  Designed & Developed by <strong>Pratha Vaibhav More</strong>
+</p>
