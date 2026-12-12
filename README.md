@@ -1,61 +1,88 @@
 # Pratha Vaibhav More — Portfolio
 
-Personal AI/ML Developer & Full-Stack Developer portfolio built with React, Vite, Tailwind CSS, Framer Motion, Three.js, and EmailJS.
+An interactive 3D developer portfolio showcasing my AI/ML and full-stack work, built with React, Three.js and Framer Motion.
 
-## Highlights
+**🔗 Live demo:** [pratha.runs-on.dev](https://pratha.runs-on.dev)
 
-- **Project Genesis 3D Intro (`GenesisIntro`)** — Interactive Three.js cinematic intro sequence with toggleable replay from the terminal or footer.
-- **Hero & Identity Showcase (`HeroSection`, `AboutSection`)** — Personal introduction, Mystic Guardian presence, and holographic Cognitive Harmony identity capsule.
-- **Interactive Technical Museum (`SkillsSection`, `TechMuseumEngine`)** — 3D museum entrance opening into five technical exhibition zones (AI & Intelligence, Programming Lab, Digital Architecture, Vision & Perception, Data & Infrastructure).
-- **Projects & Experience (`ProjectsSection`, `ExperienceSection`)** — Interactive detail modal for flagship projects (`Aurevix`, `QAdapt`, `AcreMatrix`, `Loop of Legends`) and internship experience at CSISM Technologies.
-- **Credentials & Recognition (`CertificatesSection`, `TrolleySceneEngine`, `CertificateViewerModal`)** — Interactive 3D royal walnut-and-champagne-gold artifact trolley holding parchment certificate plaques with crimson wax seals and full PDF/image preview controls.
-- **Enchanted Letter Contact & Direct Channels (`ContactSection`)** — Interactive 3D crimson envelope contact form powered by `@emailjs/browser`, plus direct Gmail compose links and copy-to-clipboard email support.
-- **ATS Resume Preview & PDF Generator (`ResumeModal`, `scripts/generateResumePdf.cjs`)** — Printable single-column ATS resume modal paired with an automated PDF generator outputting `public/Pratha_Vaibhav_More_Resume.pdf`.
-- **Developer Terminal & Custom Cursor (`DeveloperTerminal`, `CrimsonCursor`)** — Built-in command terminal and GPU-accelerated crimson cursor effect with dark/light theme support.
+![Portfolio preview](./public/preview.png)
+<!-- Add a screenshot or short GIF here -->
+
+## Features
+
+- **Cinematic 3D intro** — Three.js intro sequence, replayable from the terminal or footer.
+- **Technical Museum** — a 3D museum whose five zones present my skills: AI & Intelligence, Programming Lab, Digital Architecture, Vision & Perception, Data & Infrastructure.
+- **Projects & experience** — detail modals for each project, plus my internship at CSISM Technologies.
+- **3D certificates viewer** — certificates on an interactive 3D trolley with PDF/image preview.
+- **3D contact form** — an envelope-style form powered by EmailJS, with direct email and copy-to-clipboard options.
+- **ATS-friendly resume** — in-site preview and an auto-generated PDF.
+- **Developer terminal & custom cursor** — built-in command terminal, GPU-accelerated cursor, dark/light theme.
+
+## Featured Projects
+
+| Project | Description | Links |
+| --- | --- | --- |
+| **Aurevix** | <one-line description> | [Repo](#) |
+| **QAdapt** | <one-line description> | [Repo](#) |
+| **AcreMatrix** | <one-line description> | [Repo](#) |
+| **Loop of Legends** | <one-line description> | [Repo](#) |
 
 ## Tech Stack
 
 - **Frontend:** React 18, Vite 6, Tailwind CSS 3, Framer Motion, Three.js, Lucide React
-- **Email Delivery:** `@emailjs/browser`
-- **Build & Tooling:** Node.js, PostCSS, Autoprefixer
+- **Email:** `@emailjs/browser`
+- **Tooling:** Node.js, PostCSS, Autoprefixer
 
 ## Getting Started
 
+**Prerequisites:** Node.js 18+ and npm
+
 ```bash
-# Install dependencies
+git clone https://github.com/prathaaa8806/MyPortfolio.git
+cd MyPortfolio
 npm install
+```
 
-# Start the development server
-npm run dev
+### Environment variables
 
-# Build for production
-npm run build
+The contact form needs EmailJS credentials. Create a `.env` file in the root:
 
-# Regenerate the ATS PDF resume
-npm run build:resume
+```env
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+```
+
+### Scripts
+
+```bash
+npm run dev           # start dev server
+npm run build         # production build
+npm run build:resume  # regenerate the ATS PDF resume
 ```
 
 ## Project Structure
 
-```text
-├── public/                 # Static assets, certificates, brand SVGs, resume PDF
-├── scripts/                # PDF generator and asset/utility scripts
+```
+├── public/        # Static assets, certificates, brand SVGs, resume PDF
+├── scripts/       # Resume PDF generator and utility scripts
 ├── src/
-│   ├── components/         # Modals, 3D scene engines, navbar, cursor, terminal
-│   ├── data/               # Portfolio content and metadata (portfolioData.js)
-│   ├── hooks/              # Theme and active section hooks
-│   ├── sections/           # Page sections (Hero, About, Education, Skills, etc.)
-│   ├── styles/             # Global CSS and theme tokens
-│   ├── App.jsx             # Root application layout
-│   └── main.jsx            # React entry point
+│   ├── components/  # Modals, 3D scene engines (TechMuseumEngine, TrolleySceneEngine), navbar, cursor, terminal
+│   ├── data/        # Portfolio content (portfolioData.js)
+│   ├── hooks/       # Theme and active-section hooks
+│   ├── sections/    # Hero, About, Education, Skills, Projects, Experience, Certificates, Contact
+│   ├── styles/      # Global CSS and theme tokens
+│   ├── App.jsx
+│   └── main.jsx
 ├── index.html
-├── package.json
-├── tailwind.config.js
 └── vite.config.js
 ```
 
 ## Contact
 
-- **Email:** [prathamore8806@gmail.com](https://mail.google.com/mail/?view=cm&fs=1&to=prathamore8806@gmail.com)
-- **GitHub:** [github.com/prathaaa8806](https://github.com/prathaaa8806)
-- **LinkedIn:** [linkedin.com/in/pratha-more-9598a931a](https://www.linkedin.com/in/pratha-more-9598a931a/)
+- Email: prathamore8806@gmail.com
+- GitHub: [github.com/prathaaa8806](https://github.com/prathaaa8806)
+- LinkedIn: [linkedin.com/in/pratha-more-9598a931a](https://www.linkedin.com/in/pratha-more-9598a931a/)
+
+## License
+
+MIT (add a `LICENSE` file)
