@@ -4,8 +4,6 @@ An interactive 3D developer portfolio showcasing my AI/ML and full-stack work, b
 
 **🔗 Live demo:** [pratha.runs-on.dev](https://pratha.runs-on.dev)
 
-![Portfolio preview](./public/preview.png)
-<!-- Add a screenshot or short GIF here -->
 
 ## Features
 
