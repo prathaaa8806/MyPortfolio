@@ -178,6 +178,7 @@ export default function SkillsSection({ onSelectProject }) {
   const prefersReducedMotion = useReducedMotion();
   const mountRef = useRef(null);
   const engineRef = useRef(null);
+  const pendingEnterRef = useRef(false);
 
   const [museumMode, setMuseumMode] = useState('entrance'); // 'entrance' | 'opening' | 'atrium' | 'zone'
   const [activeZoneId, setActiveZoneId] = useState(null);
@@ -186,6 +187,7 @@ export default function SkillsSection({ onSelectProject }) {
   const [isProjectsDrawerOpen, setIsProjectsDrawerOpen] = useState(false);
   const [isEntranceHovered, setIsEntranceHovered] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
+  const [isNearViewport, setIsNearViewport] = useState(false);
 
   const activeZone = EXHIBITION_ZONES.find((z) => z.id === activeZoneId) || null;
   const hoveredZone = EXHIBITION_ZONES.find((z) => z.id === hoveredZoneId) || null;
@@ -194,9 +196,59 @@ export default function SkillsSection({ onSelectProject }) {
     activeZone?.technologies[0] ||
     null;
 
+  // Defer constructing the 3D museum scene until the container approaches the viewport (~300px)
   useEffect(() => {
     const container = mountRef.current;
-    if (!container) return undefined;
+    if (!container || isNearViewport) return undefined;
+
+    const checkBoundsNear = () => {
+      const el = mountRef.current;
+      if (!el) return false;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      if (rect.top <= vh + 320 && rect.bottom >= -320) {
+        setIsNearViewport(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (checkBoundsNear() || typeof IntersectionObserver === 'undefined') {
+      setIsNearViewport(true);
+      return undefined;
+    }
+
+    const nearObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting) || checkBoundsNear()) {
+          setIsNearViewport(true);
+          nearObserver.disconnect();
+        }
+      },
+      { rootMargin: '300px 0px', threshold: 0 }
+    );
+    nearObserver.observe(container);
+
+    const onViewportChange = () => {
+      if (checkBoundsNear()) {
+        nearObserver.disconnect();
+        window.removeEventListener('scroll', onViewportChange);
+        window.removeEventListener('resize', onViewportChange);
+      }
+    };
+    window.addEventListener('scroll', onViewportChange, { passive: true });
+    window.addEventListener('resize', onViewportChange, { passive: true });
+
+    return () => {
+      nearObserver.disconnect();
+      window.removeEventListener('scroll', onViewportChange);
+      window.removeEventListener('resize', onViewportChange);
+    };
+  }, [isNearViewport]);
+
+  useEffect(() => {
+    const container = mountRef.current;
+    if (!isNearViewport || !container) return undefined;
 
     const isDarkMode = () => document.documentElement.classList.contains('dark');
 
@@ -223,6 +275,10 @@ export default function SkillsSection({ onSelectProject }) {
       onWebGLError: () => setWebglFailed(true)
     });
     engineRef.current = engine;
+    if (pendingEnterRef.current) {
+      pendingEnterRef.current = false;
+      engine.enterMuseum();
+    }
 
     const themeObserver = new MutationObserver(() => {
       engine.setTheme(isDarkMode());
@@ -233,26 +289,44 @@ export default function SkillsSection({ onSelectProject }) {
     });
 
     const intersectionObserver = new IntersectionObserver(
-      ([entry]) => {
-        engine.setInView(entry.isIntersecting);
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        if (entry) engine.setInView(entry.isIntersecting);
       },
-      { threshold: 0.06 }
+      { threshold: 0.01 }
     );
     intersectionObserver.observe(container);
 
+    let lastWidth = container.clientWidth;
+    let lastHeight = container.clientHeight;
+    let resizeTimer = null;
+
     const resizeObserver = new ResizeObserver(() => {
-      engine.handleResize();
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (!mountRef.current || !engineRef.current) return;
+        const nextWidth = mountRef.current.clientWidth;
+        const nextHeight = mountRef.current.clientHeight;
+        // Ignore small height-only shifts (e.g. mobile browser address bar show/hide)
+        if (nextWidth === lastWidth && Math.abs(nextHeight - lastHeight) < 120) {
+          return;
+        }
+        lastWidth = nextWidth;
+        lastHeight = nextHeight;
+        engineRef.current.handleResize();
+      }, 150);
     });
     resizeObserver.observe(container);
 
     return () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
       themeObserver.disconnect();
       intersectionObserver.disconnect();
       resizeObserver.disconnect();
       engine.dispose();
       engineRef.current = null;
     };
-  }, [prefersReducedMotion]);
+  }, [isNearViewport, prefersReducedMotion]);
 
   // Esc key navigation inside the museum
   useEffect(() => {
@@ -273,7 +347,12 @@ export default function SkillsSection({ onSelectProject }) {
       setMuseumMode('atrium');
       return;
     }
-    engineRef.current?.enterMuseum();
+    if (engineRef.current) {
+      engineRef.current.enterMuseum();
+      return;
+    }
+    pendingEnterRef.current = true;
+    setIsNearViewport(true);
   };
 
   const handleReturnEntrance = () => {
@@ -481,7 +560,7 @@ export default function SkillsSection({ onSelectProject }) {
                   className="absolute inset-0 z-20 flex flex-col items-center justify-end pb-10 sm:pb-14 px-4 pointer-events-none"
                 >
                   <div className="pointer-events-auto flex flex-col items-center text-center gap-3">
-                    <span className="text-xs font-mono font-bold tracking-[0.26em] text-[#E8DCC6] uppercase bg-[#0B0B0E]/65 backdrop-blur-md px-3.5 py-1 rounded-full border border-[#D8C7AD]/30">
+                    <span className="text-xs font-mono font-bold tracking-[0.26em] text-[#E8DCC6] uppercase bg-[#111116]/95 sm:bg-[#0B0B0E]/65 sm:backdrop-blur-md px-3.5 py-1 rounded-full border border-[#D8C7AD]/30">
                       ARCHITECTURAL GALLERY ENTRANCE
                     </span>
 
@@ -511,7 +590,7 @@ export default function SkillsSection({ onSelectProject }) {
                   exit={{ opacity: 0 }}
                   className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 pointer-events-none"
                 >
-                  <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0B0B0E]/75 backdrop-blur-md border border-[#E8DCC6]/30 text-xs font-mono font-bold tracking-[0.2em] text-[#E8DCC6] uppercase whitespace-nowrap">
+                  <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#111116]/95 sm:bg-[#0B0B0E]/75 sm:backdrop-blur-md border border-[#E8DCC6]/30 text-xs font-mono font-bold tracking-[0.2em] text-[#E8DCC6] uppercase whitespace-nowrap">
                     <Sparkles className="w-3.5 h-3.5 text-[#D72638] animate-pulse" />
                     <span>ENTERING EXHIBITION HALL...</span>
                   </div>
@@ -524,7 +603,7 @@ export default function SkillsSection({ onSelectProject }) {
             {/* -------------------------------------------------------- */}
             {isInsideMuseum && (
               <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-3 pointer-events-none">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0B0B0E]/75 backdrop-blur-md border border-[#E8DCC6]/20 text-xs font-mono text-[#E8DCC6]">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#111116]/95 sm:bg-[#0B0B0E]/75 sm:backdrop-blur-md border border-[#E8DCC6]/20 text-xs font-mono text-[#E8DCC6]">
                   <span className="w-2 h-2 rounded-full bg-[#D72638] animate-pulse" />
                   <span className="font-bold tracking-wider">
                     {activeZone
@@ -534,7 +613,7 @@ export default function SkillsSection({ onSelectProject }) {
                 </div>
 
                 {hoveredZone && hoveredZone.id !== activeZoneId && (
-                  <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#C92336]/90 backdrop-blur-md border border-[#E8DCC6]/35 text-xs font-mono font-bold text-white shadow-lg">
+                  <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#C92336]/90 sm:backdrop-blur-md border border-[#E8DCC6]/35 text-xs font-mono font-bold text-white shadow-lg">
                     <span>ZONE {hoveredZone.number}: {hoveredZone.title}</span>
                     <span className="opacity-80">• Click to Inspect</span>
                   </div>
@@ -553,7 +632,7 @@ export default function SkillsSection({ onSelectProject }) {
                   animate={{ opacity: 1, x: 0, scale: 1 }}
                   exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 16, scale: 0.97 }}
                   transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute top-14 right-3 left-3 sm:left-auto sm:right-5 sm:w-[360px] z-30 rounded-2xl bg-[#111116]/90 backdrop-blur-xl border border-[#E8DCC6]/25 shadow-[0_20px_50px_rgba(0,0,0,0.7)] overflow-hidden"
+                  className="absolute top-14 right-3 left-3 sm:left-auto sm:right-5 sm:w-[360px] z-30 rounded-2xl bg-[#111116]/95 sm:bg-[#111116]/90 sm:backdrop-blur-xl border border-[#E8DCC6]/25 shadow-[0_20px_50px_rgba(0,0,0,0.7)] overflow-hidden"
                 >
                   {/* Top Crimson/Champagne Accent Hairline */}
                   <div className="h-[2px] w-full bg-gradient-to-r from-[#D72638] via-[#8B1E2D] to-[#E8DCC6]" />
@@ -669,7 +748,7 @@ export default function SkillsSection({ onSelectProject }) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 12 }}
                   transition={{ duration: 0.25 }}
-                  className="absolute inset-x-3 sm:inset-x-6 top-14 bottom-20 z-30 rounded-2xl bg-[#111116]/92 backdrop-blur-xl border border-[#E8DCC6]/25 p-4 sm:p-6 flex flex-col justify-between overflow-y-auto shadow-2xl"
+                  className="absolute inset-x-3 sm:inset-x-6 top-14 bottom-20 z-30 rounded-2xl bg-[#111116]/95 sm:bg-[#111116]/92 sm:backdrop-blur-xl border border-[#E8DCC6]/25 p-4 sm:p-6 flex flex-col justify-between overflow-y-auto shadow-2xl"
                 >
                   <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/10">
                     <div>
@@ -757,10 +836,10 @@ export default function SkillsSection({ onSelectProject }) {
                       key={zone.id}
                       type="button"
                       onClick={() => handleSelectZone(zone.id)}
-                      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-bold shrink-0 backdrop-blur-md border transition-all cursor-pointer ${
+                      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-bold shrink-0 sm:backdrop-blur-md border transition-all cursor-pointer ${
                         isActive
                           ? 'bg-gradient-to-r from-[#C92336] to-[#7E1C2A] text-white border-[#E8DCC6]/50 shadow-lg'
-                          : 'bg-[#121218]/80 text-[#E8DCC6] border-white/15 hover:border-[#D72638]/70 hover:bg-[#1B1B24]/90'
+                          : 'bg-[#121218]/95 sm:bg-[#121218]/80 text-[#E8DCC6] border-white/15 hover:border-[#D72638]/70 hover:bg-[#1B1B24]/90'
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5 text-[#D8C7AD]" />

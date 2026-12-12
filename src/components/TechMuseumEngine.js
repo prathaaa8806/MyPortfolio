@@ -79,11 +79,28 @@ export class TechMuseumEngine {
     this.width = container.clientWidth || 800;
     this.height = container.clientHeight || 600;
 
+    // Detect phones / coarse-pointer / low-core or low-memory devices for smooth low-power rendering
+    const isNarrowViewport = typeof window !== 'undefined' && window.innerWidth < 768;
+    const isCoarsePointer =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(pointer: coarse)').matches;
+    const lowCores =
+      typeof navigator !== 'undefined' &&
+      typeof navigator.hardwareConcurrency === 'number' &&
+      navigator.hardwareConcurrency <= 4;
+    const lowMemory =
+      typeof navigator !== 'undefined' &&
+      typeof navigator.deviceMemory === 'number' &&
+      navigator.deviceMemory <= 4;
+    this.isLowPower = Boolean(isNarrowViewport || isCoarsePointer || lowCores || lowMemory);
+
     this.scene = null;
     this.camera = null;
     this.renderer = null;
     this.envRT = null;
     this.animId = null;
+    this.lastRenderTime = 0;
     this.isDisposed = false;
     this.isInView = true;
 
@@ -99,7 +116,7 @@ export class TechMuseumEngine {
     this.doorOpenProgress = 0; // 0 = closed, 1 = fully swung open
     this.doorAnimActive = false;
     this.doorAnimElapsed = 0;
-    this.doorAnimDuration = this.isReducedMotion ? 0.05 : 2.35;
+    this.doorAnimDuration = this.isReducedMotion ? 0.05 : this.isLowPower ? 1.4 : 2.35;
 
     // Camera interpolation
     this.camPos = CAMERA_STATES.entrance.pos.clone();
@@ -159,16 +176,18 @@ export class TechMuseumEngine {
     this.camera.lookAt(this.camLook);
 
     this.renderer = new THREE.WebGLRenderer({
-      antialias: true,
+      antialias: !this.isLowPower,
       alpha: false,
       powerPreference: 'high-performance'
     });
     this.renderer.setSize(this.width, this.height);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.isLowPower ? 1.25 : 2));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.18;
-    this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.enabled = !this.isLowPower;
+    if (!this.isLowPower) {
+      this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    }
 
     const canvas = this.renderer.domElement;
     canvas.style.width = '100%';
@@ -231,26 +250,28 @@ export class TechMuseumEngine {
   }
 
   buildLighting() {
-    const hemi = new THREE.HemisphereLight('#E8DCC6', '#16161B', 0.65);
+    const hemi = new THREE.HemisphereLight('#E8DCC6', '#16161B', this.isLowPower ? 0.85 : 0.65);
     this.scene.add(hemi);
 
-    // Exterior architectural downlights grazing the double doors
-    const doorSpotLeft = new THREE.SpotLight('#E8DCC6', 38, 22, Math.PI / 4, 0.55, 1.4);
-    doorSpotLeft.position.set(-3.2, 6.5, 5.5);
-    doorSpotLeft.target.position.set(-1.1, 2.0, 0);
-    doorSpotLeft.castShadow = true;
-    doorSpotLeft.shadow.mapSize.set(1024, 1024);
-    this.scene.add(doorSpotLeft, doorSpotLeft.target);
+    if (!this.isLowPower) {
+      // Exterior architectural downlights grazing the double doors
+      const doorSpotLeft = new THREE.SpotLight('#E8DCC6', 38, 22, Math.PI / 4, 0.55, 1.4);
+      doorSpotLeft.position.set(-3.2, 6.5, 5.5);
+      doorSpotLeft.target.position.set(-1.1, 2.0, 0);
+      doorSpotLeft.castShadow = true;
+      doorSpotLeft.shadow.mapSize.set(1024, 1024);
+      this.scene.add(doorSpotLeft, doorSpotLeft.target);
 
-    const doorSpotRight = new THREE.SpotLight('#E8DCC6', 38, 22, Math.PI / 4, 0.55, 1.4);
-    doorSpotRight.position.set(3.2, 6.5, 5.5);
-    doorSpotRight.target.position.set(1.1, 2.0, 0);
-    this.scene.add(doorSpotRight, doorSpotRight.target);
+      const doorSpotRight = new THREE.SpotLight('#E8DCC6', 38, 22, Math.PI / 4, 0.55, 1.4);
+      doorSpotRight.position.set(3.2, 6.5, 5.5);
+      doorSpotRight.target.position.set(1.1, 2.0, 0);
+      this.scene.add(doorSpotRight, doorSpotRight.target);
 
-    // Exterior subtle crimson accent uplight
-    const doorRimRed = new THREE.PointLight('#D72638', 9, 14, 1.5);
-    doorRimRed.position.set(0, 0.6, 3.2);
-    this.scene.add(doorRimRed);
+      // Exterior subtle crimson accent uplight
+      const doorRimRed = new THREE.PointLight('#D72638', 9, 14, 1.5);
+      doorRimRed.position.set(0, 0.6, 3.2);
+      this.scene.add(doorRimRed);
+    }
 
     // Interior warm champagne portal light emerging as doors swing open
     this.interiorPortalLight = new THREE.PointLight('#F5E6CF', 2, 24, 1.3);
@@ -262,9 +283,11 @@ export class TechMuseumEngine {
     atriumKey.position.set(0, 6.4, -8.5);
     this.scene.add(atriumKey);
 
-    const atriumCrimson = new THREE.PointLight('#C92336', 12, 24, 1.4);
-    atriumCrimson.position.set(0, 3.8, -14.5);
-    this.scene.add(atriumCrimson);
+    if (!this.isLowPower) {
+      const atriumCrimson = new THREE.PointLight('#C92336', 12, 24, 1.4);
+      atriumCrimson.position.set(0, 3.8, -14.5);
+      this.scene.add(atriumCrimson);
+    }
   }
 
   createFloorTileTexture() {
@@ -318,7 +341,7 @@ export class TechMuseumEngine {
     const floor = new THREE.Mesh(this.trackGeo(new THREE.PlaneGeometry(34, 38)), floorMat);
     floor.rotation.x = -Math.PI / 2;
     floor.position.set(0, 0, -4);
-    floor.receiveShadow = true;
+    if (!this.isLowPower) floor.receiveShadow = true;
     this.scene.add(floor);
 
     // Subtle inlaid crimson & champagne threshold runner leading to doors & into gallery
@@ -370,12 +393,12 @@ export class TechMuseumEngine {
     // Left & Right facade wings at z = 0
     const leftWall = new THREE.Mesh(this.trackGeo(new THREE.BoxGeometry(10, 7.2, 0.9)), wallMat);
     leftWall.position.set(-7.3, 3.6, 0);
-    leftWall.receiveShadow = true;
+    if (!this.isLowPower) leftWall.receiveShadow = true;
     this.scene.add(leftWall);
 
     const rightWall = new THREE.Mesh(this.trackGeo(new THREE.BoxGeometry(10, 7.2, 0.9)), wallMat);
     rightWall.position.set(7.3, 3.6, 0);
-    rightWall.receiveShadow = true;
+    if (!this.isLowPower) rightWall.receiveShadow = true;
     this.scene.add(rightWall);
 
     // Upper portal transom & champagne lintel above the 4.6m tall doors
@@ -391,8 +414,10 @@ export class TechMuseumEngine {
     [-2.42, 2.42].forEach((x) => {
       const col = new THREE.Mesh(this.trackGeo(new THREE.BoxGeometry(0.45, 5.2, 1.15)), pillarMat);
       col.position.set(x, 2.6, 0.05);
-      col.castShadow = true;
-      col.receiveShadow = true;
+      if (!this.isLowPower) {
+        col.castShadow = true;
+        col.receiveShadow = true;
+      }
       this.scene.add(col);
 
       const ledStrip = new THREE.Mesh(
@@ -492,15 +517,23 @@ export class TechMuseumEngine {
     this.thresholdGlowMat = crimsonLineMat;
 
     const smokedGlassMat = this.trackMat(
-      new THREE.MeshPhysicalMaterial({
-        color: '#1B181C',
-        metalness: 0.1,
-        roughness: 0.08,
-        transmission: 0.45,
-        transparent: true,
-        opacity: 0.78,
-        ior: 1.5
-      })
+      this.isLowPower
+        ? new THREE.MeshStandardMaterial({
+            color: '#1B181C',
+            metalness: 0.1,
+            roughness: 0.08,
+            transparent: true,
+            opacity: 0.78
+          })
+        : new THREE.MeshPhysicalMaterial({
+            color: '#1B181C',
+            metalness: 0.1,
+            roughness: 0.08,
+            transmission: 0.45,
+            transparent: true,
+            opacity: 0.78,
+            ior: 1.5
+          })
     );
 
     const buildDoorLeaf = (isLeft) => {
@@ -514,8 +547,10 @@ export class TechMuseumEngine {
       // Primary brushed-metal monolithic slab
       const slab = new THREE.Mesh(this.trackGeo(new THREE.BoxGeometry(2.18, 4.62, 0.18)), doorMetalMat);
       slab.position.y = 2.31;
-      slab.castShadow = true;
-      slab.receiveShadow = true;
+      if (!this.isLowPower) {
+        slab.castShadow = true;
+        slab.receiveShadow = true;
+      }
       leaf.add(slab);
 
       // Recessed architectural bevel panels
@@ -621,7 +656,7 @@ export class TechMuseumEngine {
       obsidianMat
     );
     lowerBase.position.y = 0.09;
-    lowerBase.receiveShadow = true;
+    if (!this.isLowPower) lowerBase.receiveShadow = true;
     group.add(lowerBase);
 
     const plinth = new THREE.Mesh(
@@ -629,8 +664,10 @@ export class TechMuseumEngine {
       obsidianMat
     );
     plinth.position.y = 0.64;
-    plinth.castShadow = true;
-    plinth.receiveShadow = true;
+    if (!this.isLowPower) {
+      plinth.castShadow = true;
+      plinth.receiveShadow = true;
+    }
     group.add(plinth);
 
     const trimRing = new THREE.Mesh(
@@ -660,12 +697,14 @@ export class TechMuseumEngine {
     group.add(hitMesh);
     this.hitMeshes.push(hitMesh);
 
-    // Dedicated gallery ceiling spotlight for this exhibit
-    const spot = new THREE.SpotLight(spotlightColor, 16, 11, Math.PI / 5, 0.65, 1.5);
-    spot.position.set(zone.anchor[0], 5.8, zone.anchor[2] + 1.2);
-    spot.target.position.set(zone.anchor[0], 1.75, zone.anchor[2]);
-    this.scene.add(spot, spot.target);
-    this.zoneSpotlights.set(zone.id, spot);
+    if (!this.isLowPower) {
+      // Dedicated gallery ceiling spotlight for this exhibit
+      const spot = new THREE.SpotLight(spotlightColor, 16, 11, Math.PI / 5, 0.65, 1.5);
+      spot.position.set(zone.anchor[0], 5.8, zone.anchor[2] + 1.2);
+      spot.target.position.set(zone.anchor[0], 1.75, zone.anchor[2]);
+      this.scene.add(spot, spot.target);
+      this.zoneSpotlights.set(zone.id, spot);
+    }
 
     this.scene.add(group);
     this.zoneGroups.set(zone.id, group);
@@ -692,15 +731,23 @@ export class TechMuseumEngine {
       })
     );
     const glassMat = this.trackMat(
-      new THREE.MeshPhysicalMaterial({
-        color: '#232026',
-        metalness: 0.1,
-        roughness: 0.1,
-        transmission: 0.55,
-        transparent: true,
-        opacity: 0.68,
-        ior: 1.48
-      })
+      this.isLowPower
+        ? new THREE.MeshStandardMaterial({
+            color: '#232026',
+            metalness: 0.1,
+            roughness: 0.1,
+            transparent: true,
+            opacity: 0.68
+          })
+        : new THREE.MeshPhysicalMaterial({
+            color: '#232026',
+            metalness: 0.1,
+            roughness: 0.1,
+            transmission: 0.55,
+            transparent: true,
+            opacity: 0.68,
+            ior: 1.48
+          })
     );
     const metalFrameMat = this.trackMat(
       new THREE.MeshStandardMaterial({
@@ -904,7 +951,7 @@ export class TechMuseumEngine {
 
   buildDustParticles() {
     // Restrained floating architectural light motes inside the gallery
-    const count = 90;
+    const count = this.isLowPower ? 30 : 90;
     const positions = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
       positions[i * 3] = (Math.random() - 0.5) * 16;
@@ -925,6 +972,15 @@ export class TechMuseumEngine {
     this.scene.add(this.dustParticles);
   }
 
+  ensureRunning() {
+    this.isInView = true;
+    if (!this.isDisposed && this.animId === null) {
+      this.clock.getDelta();
+      this.lastRenderTime = 0;
+      this.animate();
+    }
+  }
+
   enterMuseum() {
     if (this.mode === 'opening') return;
     if (this.isReducedMotion) {
@@ -938,6 +994,7 @@ export class TechMuseumEngine {
       this.camLook.copy(CAMERA_STATES.atrium.lookAt);
       this.camTargetLook.copy(CAMERA_STATES.atrium.lookAt);
       this.onStateChange('atrium', null);
+      this.ensureRunning();
       return;
     }
 
@@ -946,6 +1003,7 @@ export class TechMuseumEngine {
     this.doorAnimActive = true;
     this.doorAnimElapsed = 0;
     this.onStateChange('opening', null);
+    this.ensureRunning();
   }
 
   returnToEntrance() {
@@ -994,7 +1052,14 @@ export class TechMuseumEngine {
   }
 
   setInView(inView) {
+    if (this.isInView === inView) return;
     this.isInView = inView;
+    if (inView) {
+      this.ensureRunning();
+    } else if (this.animId !== null) {
+      window.cancelAnimationFrame(this.animId);
+      this.animId = null;
+    }
   }
 
   setTheme(isDark) {
@@ -1068,12 +1133,19 @@ export class TechMuseumEngine {
   }
 
   animate() {
-    if (this.isDisposed) return;
+    if (this.isDisposed || !this.isInView) {
+      this.animId = null;
+      return;
+    }
     this.animId = window.requestAnimationFrame(() => this.animate());
 
-    if (!this.isInView) return;
+    if (this.isLowPower) {
+      const now = performance.now();
+      if (now - this.lastRenderTime < 32.5) return;
+      this.lastRenderTime = now;
+    }
 
-    const dt = Math.min(this.clock.getDelta(), 0.05);
+    const dt = Math.min(this.clock.getDelta(), this.isLowPower ? 0.06 : 0.05);
     const elapsed = this.clock.elapsedTime;
 
     // 1. Monumental Door Swing + Camera Entry Sequence
@@ -1105,7 +1177,8 @@ export class TechMuseumEngine {
       }
     } else {
       // Smooth camera glide between entrance / atrium / zone views
-      const camEase = this.isReducedMotion ? 1 : 1 - Math.exp(-4.5 * dt);
+      const camFactor = this.isLowPower ? 7 : 4.5;
+      const camEase = this.isReducedMotion ? 1 : 1 - Math.exp(-camFactor * dt);
       this.camPos.lerp(this.camTargetPos, camEase);
       this.camLook.lerp(this.camTargetLook, camEase);
     }
