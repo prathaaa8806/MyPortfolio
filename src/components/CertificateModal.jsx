@@ -90,7 +90,7 @@ export default function CertificateModal({ item, isOpen, onClose }) {
               href={item.credentialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#C92336] to-[#7E1C2A] dark:from-[#D72638] dark:to-[#8B1E2D] text-white text-xs font-bold shadow-pantone-sm hover:opacity-95 transition-opacity"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#C92336] to-[#7E1C2A] dark:from-[#D72638] dark:to-[#8B1E2D] text-white text-xs font-bold shadow-brand-sm hover:opacity-95 transition-opacity"
             >
               <span>View Credential</span>
               <ExternalLink className="w-3.5 h-3.5" />

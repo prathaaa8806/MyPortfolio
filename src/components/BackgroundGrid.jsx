@@ -4,7 +4,7 @@ export default function BackgroundGrid() {
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#F5F2ED] dark:bg-[#0B0B0E] transition-colors duration-300">
       {/* Dynamic Geometric Architectural Grid */}
-      <div className="absolute inset-0 bg-pantone-grid opacity-85 dark:opacity-35" />
+      <div className="absolute inset-0 bg-brand-grid opacity-85 dark:opacity-35" />
 
       {/* Ambient Radial Color Blurs */}
       <div className="absolute -top-[15%] left-1/4 w-[650px] h-[650px] bg-[#C92336]/[0.05] dark:bg-[#D72638]/[0.08] rounded-full blur-[140px] animate-pulse-slow" />

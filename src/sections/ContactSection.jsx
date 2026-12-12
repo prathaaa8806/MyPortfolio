@@ -235,7 +235,7 @@ export default function ContactSection({ onOpenResume }) {
           transition={{ duration: 0.45 }}
           className="flex flex-col items-center text-center mb-10 sm:mb-12"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-[#C92336] dark:text-[#E8DCC6] font-mono text-xs font-bold mb-3 shadow-pantone-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-[#C92336] dark:text-[#E8DCC6] font-mono text-xs font-bold mb-3 shadow-brand-sm">
             <Feather className="w-3.5 h-3.5 text-[#7E1C2A] dark:text-[#E8DCC6]" />
             <span>07 // THE ENCHANTED LETTER</span>
           </div>
@@ -409,8 +409,8 @@ export default function ContactSection({ onOpenResume }) {
                             className={`w-full px-4 py-3 rounded-xl bg-white/90 dark:bg-[#12080B]/75 border ${
                               errors.name
                                 ? 'border-[#C92336]'
-                                : 'border-[#DED6CE] dark:border-[#D8C7AD]/25 focus:border-[#C92336] dark:focus:border-[#C92336] focus:ring-2 focus:ring-[#C92336]/20 dark:focus:ring-[#C92336]/30'
-                            } outline-none text-sm text-[#201B1C] dark:text-[#F5EFE6] placeholder:text-[#6E6665]/60 dark:placeholder:text-[#D8C7AD]/40 transition-all duration-300 shadow-inner`}
+                                : 'border-[#DED6CE] dark:border-[#D8C7AD]/25 focus:border-[#C92336] dark:focus:border-[#C92336]'
+                            } outline-none focus:ring-2 focus:ring-[#C92336]/30 dark:focus:ring-[#D8C7AD]/40 focus-visible:ring-2 focus-visible:ring-[#C92336] dark:focus-visible:ring-[#E8DCC6] text-sm text-[#201B1C] dark:text-[#F5EFE6] placeholder:text-[#6E6665]/60 dark:placeholder:text-[#D8C7AD]/40 transition-all duration-300 shadow-inner`}
                           />
                           {errors.name && (
                             <p className="text-[11px] text-[#C92336] dark:text-[#FF7887] font-bold mt-1">{errors.name}</p>
@@ -433,8 +433,8 @@ export default function ContactSection({ onOpenResume }) {
                             className={`w-full px-4 py-3 rounded-xl bg-white/90 dark:bg-[#12080B]/75 border ${
                               errors.email
                                 ? 'border-[#C92336]'
-                                : 'border-[#DED6CE] dark:border-[#D8C7AD]/25 focus:border-[#C92336] dark:focus:border-[#C92336] focus:ring-2 focus:ring-[#C92336]/20 dark:focus:ring-[#C92336]/30'
-                            } outline-none text-sm text-[#201B1C] dark:text-[#F5EFE6] placeholder:text-[#6E6665]/60 dark:placeholder:text-[#D8C7AD]/40 transition-all duration-300 shadow-inner`}
+                                : 'border-[#DED6CE] dark:border-[#D8C7AD]/25 focus:border-[#C92336] dark:focus:border-[#C92336]'
+                            } outline-none focus:ring-2 focus:ring-[#C92336]/30 dark:focus:ring-[#D8C7AD]/40 focus-visible:ring-2 focus-visible:ring-[#C92336] dark:focus-visible:ring-[#E8DCC6] text-sm text-[#201B1C] dark:text-[#F5EFE6] placeholder:text-[#6E6665]/60 dark:placeholder:text-[#D8C7AD]/40 transition-all duration-300 shadow-inner`}
                           />
                           {errors.email && (
                             <p className="text-[11px] text-[#C92336] dark:text-[#FF7887] font-bold mt-1">{errors.email}</p>
@@ -458,8 +458,8 @@ export default function ContactSection({ onOpenResume }) {
                           className={`w-full px-4 py-3 rounded-xl bg-white/90 dark:bg-[#12080B]/75 border ${
                             errors.subject
                               ? 'border-[#C92336]'
-                              : 'border-[#DED6CE] dark:border-[#D8C7AD]/25 focus:border-[#C92336] dark:focus:border-[#C92336] focus:ring-2 focus:ring-[#C92336]/20 dark:focus:ring-[#C92336]/30'
-                          } outline-none text-sm text-[#201B1C] dark:text-[#F5EFE6] placeholder:text-[#6E6665]/60 dark:placeholder:text-[#D8C7AD]/40 transition-all duration-300 shadow-inner`}
+                              : 'border-[#DED6CE] dark:border-[#D8C7AD]/25 focus:border-[#C92336] dark:focus:border-[#C92336]'
+                          } outline-none focus:ring-2 focus:ring-[#C92336]/30 dark:focus:ring-[#D8C7AD]/40 focus-visible:ring-2 focus-visible:ring-[#C92336] dark:focus-visible:ring-[#E8DCC6] text-sm text-[#201B1C] dark:text-[#F5EFE6] placeholder:text-[#6E6665]/60 dark:placeholder:text-[#D8C7AD]/40 transition-all duration-300 shadow-inner`}
                         />
                         {errors.subject && (
                           <p className="text-[11px] text-[#C92336] dark:text-[#FF7887] font-bold mt-1">{errors.subject}</p>
@@ -482,8 +482,8 @@ export default function ContactSection({ onOpenResume }) {
                           className={`w-full px-4 py-3 rounded-xl bg-white/90 dark:bg-[#12080B]/75 border ${
                             errors.message
                               ? 'border-[#C92336]'
-                              : 'border-[#DED6CE] dark:border-[#D8C7AD]/25 focus:border-[#C92336] dark:focus:border-[#C92336] focus:ring-2 focus:ring-[#C92336]/20 dark:focus:ring-[#C92336]/30'
-                          } outline-none text-sm text-[#201B1C] dark:text-[#F5EFE6] placeholder:text-[#6E6665]/60 dark:placeholder:text-[#D8C7AD]/40 transition-all duration-300 resize-none shadow-inner`}
+                              : 'border-[#DED6CE] dark:border-[#D8C7AD]/25 focus:border-[#C92336] dark:focus:border-[#C92336]'
+                          } outline-none focus:ring-2 focus:ring-[#C92336]/30 dark:focus:ring-[#D8C7AD]/40 focus-visible:ring-2 focus-visible:ring-[#C92336] dark:focus-visible:ring-[#E8DCC6] text-sm text-[#201B1C] dark:text-[#F5EFE6] placeholder:text-[#6E6665]/60 dark:placeholder:text-[#D8C7AD]/40 transition-all duration-300 resize-none shadow-inner`}
                         />
                         {errors.message && (
                           <p className="text-[11px] text-[#C92336] dark:text-[#FF7887] font-bold mt-1">{errors.message}</p>
@@ -898,7 +898,7 @@ export default function ContactSection({ onOpenResume }) {
                 onClick={handleOpenEnvelope}
                 onMouseEnter={() => setIsWitchHovered(true)}
                 onMouseLeave={() => setIsWitchHovered(false)}
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#1E1E24] border border-[#D8C7AD] dark:border-[#D8C7AD]/35 text-[11px] font-mono font-bold tracking-[0.2em] text-[#C92336] dark:text-[#E8DCC6] shadow-pantone-sm hover:border-[#C92336] transition-colors cursor-pointer uppercase"
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#1E1E24] border border-[#D8C7AD] dark:border-[#D8C7AD]/35 text-[11px] font-mono font-bold tracking-[0.2em] text-[#C92336] dark:text-[#E8DCC6] shadow-brand-sm hover:border-[#C92336] transition-colors cursor-pointer uppercase"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#C92336] dark:text-[#D72638]" />
                 <span>CLICK THE GUARDIAN TO OPEN</span>
@@ -920,7 +920,7 @@ export default function ContactSection({ onOpenResume }) {
               <motion.div
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="max-w-md mx-auto rounded-2xl p-4 bg-white dark:bg-[#1E1E24] border border-[#C92336]/50 dark:border-[#D72638]/55 shadow-pantone-md space-y-2"
+                className="max-w-md mx-auto rounded-2xl p-4 bg-white dark:bg-[#1E1E24] border border-[#C92336]/50 dark:border-[#D72638]/55 shadow-brand-md space-y-2"
               >
                 <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#C92336] dark:text-[#E8DCC6]">
                   <CheckCircle className="w-4 h-4 text-[#C92336] dark:text-[#D72638]" />
@@ -957,7 +957,7 @@ export default function ContactSection({ onOpenResume }) {
 
           <div className="flex flex-wrap items-center gap-4">
             {/* 1. Long Capsule — Primary Email + Copy */}
-            <div className="flex-1 min-w-[270px] rounded-full p-1.5 pl-4 pr-2 bg-white/90 dark:bg-[#16161B]/90 backdrop-blur-md border border-[#DED6CE] dark:border-[#D8C7AD]/25 hover:border-[#C92336] dark:hover:border-[#D72638] transition-all shadow-pantone-sm flex items-center justify-between gap-3 group">
+            <div className="flex-1 min-w-[270px] rounded-full p-1.5 pl-4 pr-2 bg-white/90 dark:bg-[#16161B]/90 backdrop-blur-md border border-[#DED6CE] dark:border-[#D8C7AD]/25 hover:border-[#C92336] dark:hover:border-[#D72638] transition-all shadow-brand-sm flex items-center justify-between gap-3 group">
               <a
                 href={`https://mail.google.com/mail/?view=cm&fs=1&to=${personalProfile.email}`}
                 target="_blank"
@@ -1002,7 +1002,7 @@ export default function ContactSection({ onOpenResume }) {
                   clipPath:
                     'polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%)'
                 }}
-                className="group relative p-[1.5px] bg-gradient-to-r from-[#D8C7AD]/70 via-[#C92336]/55 to-[#D8C7AD]/70 hover:from-[#C92336] hover:via-[#D8C7AD] hover:to-[#C92336] transition-all shadow-pantone-sm"
+                className="group relative p-[1.5px] bg-gradient-to-r from-[#D8C7AD]/70 via-[#C92336]/55 to-[#D8C7AD]/70 hover:from-[#C92336] hover:via-[#D8C7AD] hover:to-[#C92336] transition-all shadow-brand-sm"
                 title="Visit GitHub Profile"
               >
                 <div
@@ -1028,7 +1028,7 @@ export default function ContactSection({ onOpenResume }) {
                   clipPath:
                     'polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%)'
                 }}
-                className="group relative p-[1.5px] bg-gradient-to-r from-[#D8C7AD]/70 via-[#C92336]/55 to-[#D8C7AD]/70 hover:from-[#C92336] hover:via-[#D8C7AD] hover:to-[#C92336] transition-all shadow-pantone-sm"
+                className="group relative p-[1.5px] bg-gradient-to-r from-[#D8C7AD]/70 via-[#C92336]/55 to-[#D8C7AD]/70 hover:from-[#C92336] hover:via-[#D8C7AD] hover:to-[#C92336] transition-all shadow-brand-sm"
                 title="Visit LinkedIn Profile"
               >
                 <div
@@ -1053,7 +1053,7 @@ export default function ContactSection({ onOpenResume }) {
                 clipPath:
                   'polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px))'
               }}
-              className="p-[1.5px] bg-gradient-to-r from-[#D8C7AD]/80 via-[#C92336]/50 to-[#D8C7AD]/80 shadow-pantone-sm"
+              className="p-[1.5px] bg-gradient-to-r from-[#D8C7AD]/80 via-[#C92336]/50 to-[#D8C7AD]/80 shadow-brand-sm"
             >
               <div
                 style={{

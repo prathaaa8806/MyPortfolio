@@ -71,7 +71,7 @@ html.dark ::-webkit-scrollbar-thumb:hover,
 }
 
 /* Glass & Surface Styling */
-.pantone-glass-panel {
+.brand-glass-panel {
   background: rgba(255, 255, 255, 0.90);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -79,45 +79,45 @@ html.dark ::-webkit-scrollbar-thumb:hover,
   box-shadow: 0 4px 20px -2px rgba(32, 27, 28, 0.05);
 }
 
-.dark .pantone-glass-panel {
+.dark .brand-glass-panel {
   background: rgba(22, 22, 27, 0.88);
   border: 1px solid #2A2A34;
   box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.65);
 }
 
-.pantone-card {
+.brand-card {
   background: #FFFFFF;
   border: 1px solid #DED6CE;
   box-shadow: 0 4px 16px -2px rgba(32, 27, 28, 0.05);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.dark .pantone-card {
+.dark .brand-card {
   background: #1E1E24;
   border: 1px solid #2A2A34;
   box-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.6);
 }
 
-.pantone-card:hover {
+.brand-card:hover {
   transform: translateY(-4px);
   border-color: #C92336;
   box-shadow: 0 16px 36px -6px rgba(32, 27, 28, 0.1), 0 4px 12px -2px rgba(201, 35, 54, 0.18);
 }
 
-.dark .pantone-card:hover {
+.dark .brand-card:hover {
   border-color: #D72638;
   box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.8), 0 4px 14px -2px rgba(215, 38, 56, 0.3);
 }
 
 /* Fine Geometric Grid Pattern */
-.bg-pantone-grid {
+.bg-brand-grid {
   background-size: 38px 38px;
   background-image: 
     linear-gradient(to right, rgba(201, 35, 54, 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(201, 35, 54, 0.05) 1px, transparent 1px);
 }
 
-.dark .bg-pantone-grid {
+.dark .bg-brand-grid {
   background-image: 
     linear-gradient(to right, rgba(215, 38, 56, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(215, 38, 56, 0.06) 1px, transparent 1px);
@@ -129,30 +129,26 @@ html.dark ::-webkit-scrollbar-thumb:hover,
   outline-offset: 2px;
 }
 
-/* Gradients (DESIGN.md aliases + backward-compatible classes) */
-.text-crimson-gradient,
-.text-teal-gradient {
+/* Gradients (DESIGN.md role names) */
+.text-crimson-gradient {
   background: linear-gradient(135deg, #201B1C 0%, #C92336 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.dark .text-crimson-gradient,
-.dark .text-teal-gradient {
+.dark .text-crimson-gradient {
   background: linear-gradient(135deg, #F8F8F8 0%, #D72638 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.text-crimson-champagne,
-.text-brown-gradient {
+.text-crimson-champagne {
   background: linear-gradient(135deg, #C92336 0%, #D8C7AD 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.dark .text-crimson-champagne,
-.dark .text-brown-gradient {
+.dark .text-crimson-champagne {
   background: linear-gradient(135deg, #D72638 0%, #E8DCC6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

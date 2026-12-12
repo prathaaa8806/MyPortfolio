@@ -33,7 +33,7 @@ function StickyProjectCard({ project, index, total, onSelectProject }) {
       <motion.div
         style={{ scale }}
         whileHover={{ y: -4, transition: { duration: 0.2 } }}
-        className="relative rounded-3xl overflow-hidden bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] border border-[#DED6CE] dark:border-[#2A2A34] shadow-pantone-lg transition-all duration-300"
+        className="relative rounded-3xl overflow-hidden bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] border border-[#DED6CE] dark:border-[#2A2A34] shadow-brand-lg transition-all duration-300"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           
@@ -91,7 +91,7 @@ function StickyProjectCard({ project, index, total, onSelectProject }) {
                 <button
                   type="button"
                   onClick={() => onSelectProject(project)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-[#C92336] to-[#7E1C2A] dark:from-[#D72638] dark:to-[#8B1E2D] text-white hover:opacity-95 shadow-pantone-sm transition-all duration-200 group"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-[#C92336] to-[#7E1C2A] dark:from-[#D72638] dark:to-[#8B1E2D] text-white hover:opacity-95 shadow-brand-sm transition-all duration-200 group"
                 >
                   <span>View Details</span>
                   <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -127,12 +127,12 @@ function StickyProjectCard({ project, index, total, onSelectProject }) {
 
           {/* Right Column: Visual Preview Canvas */}
           <div className="lg:col-span-5 h-72 sm:h-96 lg:h-auto min-h-[300px] relative overflow-hidden flex items-center justify-center p-6 select-none bg-gradient-to-br from-[#ECE7E0] via-[#F5F2ED] to-[#ECE7E0] dark:from-[#16161B] dark:via-[#1E1E24] dark:to-[#16161B] border-b lg:border-b-0 lg:border-l border-[#DED6CE] dark:border-[#2A2A34] order-1 lg:order-2">
-            <div className="absolute inset-0 bg-pantone-grid opacity-60 dark:opacity-20 pointer-events-none" />
+            <div className="absolute inset-0 bg-brand-grid opacity-60 dark:opacity-20 pointer-events-none" />
 
             {/* PROJECT 01: AUREVIX */}
             {project.id === 'aurevix' && (
               <div className="relative w-full h-full flex flex-col items-center justify-center">
-                <div className="relative w-44 h-44 rounded-full border-2 border-[#C92336]/40 dark:border-[#D72638]/40 flex items-center justify-center bg-white/70 dark:bg-[#1E1E24]/70 backdrop-blur-sm shadow-pantone-sm">
+                <div className="relative w-44 h-44 rounded-full border-2 border-[#C92336]/40 dark:border-[#D72638]/40 flex items-center justify-center bg-white/70 dark:bg-[#1E1E24]/70 backdrop-blur-sm shadow-brand-sm">
                   <div className="absolute inset-0 rounded-full border border-[#7E1C2A]/30 dark:border-[#8B1E2D]/40 animate-ping" />
                   <div className="w-32 h-32 rounded-full border-2 border-dashed border-[#C92336] dark:border-[#D72638] animate-spin-slow flex items-center justify-center">
                     <Eye className="w-12 h-12 text-[#C92336] dark:text-[#D72638]" />
@@ -157,7 +157,7 @@ function StickyProjectCard({ project, index, total, onSelectProject }) {
             {/* PROJECT 02: QADAPT */}
             {project.id === 'qadapt' && (
               <div className="relative w-full h-full flex flex-col items-center justify-center">
-                <div className="w-full max-w-sm h-36 rounded-2xl bg-white/90 dark:bg-[#1E1E24]/90 border border-[#DED6CE] dark:border-[#2A2A34] p-4 flex flex-col justify-between shadow-pantone-sm">
+                <div className="w-full max-w-sm h-36 rounded-2xl bg-white/90 dark:bg-[#1E1E24]/90 border border-[#DED6CE] dark:border-[#2A2A34] p-4 flex flex-col justify-between shadow-brand-sm">
                   <div className="flex items-center justify-between text-[11px] font-mono font-bold">
                     <span className="flex items-center gap-1.5 text-[#C92336] dark:text-[#D72638]">
                       <Radio className="w-3.5 h-3.5 text-[#C92336] dark:text-[#D72638] animate-pulse" />
@@ -206,7 +206,7 @@ function StickyProjectCard({ project, index, total, onSelectProject }) {
             {/* PROJECT 04: LOOP OF LEGENDS */}
             {project.id === 'loop-of-legends' && (
               <div className="relative w-full h-full flex flex-col items-center justify-center">
-                <div className="relative w-full max-w-sm h-40 rounded-2xl bg-white/95 dark:bg-[#1E1E24]/95 border border-[#7E1C2A]/50 dark:border-[#8B1E2D]/50 p-4 flex flex-col justify-between shadow-pantone-md">
+                <div className="relative w-full max-w-sm h-40 rounded-2xl bg-white/95 dark:bg-[#1E1E24]/95 border border-[#7E1C2A]/50 dark:border-[#8B1E2D]/50 p-4 flex flex-col justify-between shadow-brand-md">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Swords className="w-4 h-4 text-[#7E1C2A] dark:text-[#E8DCC6]" />
@@ -261,7 +261,7 @@ export default function ProjectsSection({ onSelectProject }) {
         
         {/* Section Header */}
         <div className="flex flex-col items-start mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-[#C92336] dark:text-[#E8DCC6] font-mono text-xs font-bold mb-2.5 shadow-pantone-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-[#C92336] dark:text-[#E8DCC6] font-mono text-xs font-bold mb-2.5 shadow-brand-sm">
             <Layers className="w-3.5 h-3.5 text-[#7E1C2A] dark:text-[#E8DCC6]" />
             <span>04 // FEATURED WORKS</span>
           </div>

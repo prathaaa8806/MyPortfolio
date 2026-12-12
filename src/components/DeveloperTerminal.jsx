@@ -210,7 +210,7 @@ export default function DeveloperTerminal({ isOpen, onClose, onTriggerIntro }) {
                   value={inputVal}
                   onChange={(e) => setInputVal(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  className="flex-1 bg-transparent border-none outline-none text-[#F8F8F8] font-mono text-xs sm:text-sm"
+                  className="flex-1 bg-transparent border-none outline-none focus-visible:ring-1 focus-visible:ring-[#D72638] rounded px-1 text-[#F8F8F8] font-mono text-xs sm:text-sm"
                   placeholder="Type 'help' and press Enter..."
                   autoFocus
                 />

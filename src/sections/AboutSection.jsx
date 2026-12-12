@@ -100,7 +100,7 @@ export default function AboutSection() {
           transition={{ duration: 0.4 }}
           className="flex flex-col items-start mb-8 sm:mb-10"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-[#C92336] dark:text-[#E8DCC6] font-mono text-xs font-bold mb-2.5 shadow-pantone-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-[#C92336] dark:text-[#E8DCC6] font-mono text-xs font-bold mb-2.5 shadow-brand-sm">
             <Compass className="w-3.5 h-3.5 text-[#7E1C2A] dark:text-[#E8DCC6]" />
             <span>01 // PERSONAL IDENTITY</span>
           </div>
@@ -645,7 +645,7 @@ export default function AboutSection() {
                 <span>HOW I THINK // COGNITIVE BLUEPRINT</span>
               </div>
 
-              <div className="relative rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] shadow-pantone-sm overflow-hidden">
+              <div className="relative rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] shadow-brand-sm overflow-hidden">
                 {/* Flowing Connecting Energy Conduit Line */}
                 <div className="hidden sm:block absolute left-8 right-8 top-1/2 -translate-y-5 h-[2px] bg-gradient-to-r from-[#C92336] via-[#7E1C2A] to-[#D8C7AD] dark:from-[#D72638] dark:via-[#8B1E2D] dark:to-[#E8DCC6] opacity-30 pointer-events-none" />
 

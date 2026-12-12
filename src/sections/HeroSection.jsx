@@ -56,7 +56,7 @@ export default function HeroSection({ onOpenResume, theme }) {
               initial={{ opacity: 0, y: -15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] w-fit shadow-pantone-sm"
+              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] w-fit shadow-brand-sm"
             >
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C92336] dark:bg-[#D72638] opacity-75" />
@@ -90,7 +90,7 @@ export default function HeroSection({ onOpenResume, theme }) {
               className="space-y-2.5 max-w-2xl"
             >
               <h2 className="text-lg sm:text-xl md:text-2xl font-display font-extrabold text-[#C92336] dark:text-[#D72638] leading-snug">
-                Building Intelligent Systems. Exploring AI. Engineering Ideas Into Reality.
+                I build computer vision tools, ML predictors, and full-stack web apps for real-world teams.
               </h2>
               <p className="text-sm sm:text-base text-[#6E6665] dark:text-[#A0A0A8] font-medium leading-relaxed">
                 An AI & Machine Learning engineering student passionate about intelligent applications, machine learning, LLMs and full-stack development.
@@ -120,14 +120,14 @@ export default function HeroSection({ onOpenResume, theme }) {
               <a
                 href="#projects"
                 onClick={(e) => scrollToSection(e, 'projects')}
-                className="group relative inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#C92336] to-[#7E1C2A] dark:from-[#D72638] dark:to-[#8B1E2D] text-white dark:text-[#F8F8F8] font-bold text-sm shadow-pantone-md dark:shadow-[#D72638]/25 hover:shadow-pantone-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+                className="group relative inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#C92336] to-[#7E1C2A] dark:from-[#D72638] dark:to-[#8B1E2D] text-white dark:text-[#F8F8F8] font-bold text-sm shadow-brand-md dark:shadow-[#D72638]/25 hover:shadow-brand-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
               >
                 <span>Explore My Work</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
 
               {/* Secondary Action: Download / View Resume */}
-              <div className="inline-flex rounded-xl shadow-pantone-sm">
+              <div className="inline-flex rounded-xl shadow-brand-sm">
                 <a
                   href={personalProfile.resumeLink}
                   download="Pratha_Vaibhav_More_Resume.pdf"
@@ -161,7 +161,7 @@ export default function HeroSection({ onOpenResume, theme }) {
                   href={personalProfile.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] hover:text-white hover:bg-[#C92336] dark:hover:bg-[#D72638] border border-[#DED6CE] dark:border-[#2A2A34] shadow-pantone-sm transition-all"
+                  className="p-2.5 rounded-xl bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] hover:text-white hover:bg-[#C92336] dark:hover:bg-[#D72638] border border-[#DED6CE] dark:border-[#2A2A34] shadow-brand-sm transition-all"
                   aria-label="GitHub Profile"
                 >
                   <Github className="w-4 h-4" />
@@ -170,7 +170,7 @@ export default function HeroSection({ onOpenResume, theme }) {
                   href={personalProfile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] hover:text-white hover:bg-[#C92336] dark:hover:bg-[#D72638] border border-[#DED6CE] dark:border-[#2A2A34] shadow-pantone-sm transition-all"
+                  className="p-2.5 rounded-xl bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] hover:text-white hover:bg-[#C92336] dark:hover:bg-[#D72638] border border-[#DED6CE] dark:border-[#2A2A34] shadow-brand-sm transition-all"
                   aria-label="LinkedIn Profile"
                 >
                   <Linkedin className="w-4 h-4" />
@@ -179,7 +179,7 @@ export default function HeroSection({ onOpenResume, theme }) {
                   href={`https://mail.google.com/mail/?view=cm&fs=1&to=${personalProfile.email}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] hover:text-white hover:bg-[#C92336] dark:hover:bg-[#D72638] border border-[#DED6CE] dark:border-[#2A2A34] shadow-pantone-sm transition-all"
+                  className="p-2.5 rounded-xl bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] hover:text-white hover:bg-[#C92336] dark:hover:bg-[#D72638] border border-[#DED6CE] dark:border-[#2A2A34] shadow-brand-sm transition-all"
                   aria-label="Send Email"
                 >
                   <Mail className="w-4 h-4" />

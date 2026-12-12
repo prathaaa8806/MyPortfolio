@@ -310,7 +310,7 @@ export default function Hero3DOrb({ theme }) {
           className={`absolute ${badge.positionClasses} z-10 pointer-events-none`}
         >
           <div
-            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border shadow-pantone-sm backdrop-blur-md font-mono text-xs font-bold tracking-wider bg-white/95 dark:bg-[#1E1E24]/95 ${badge.borderClass} text-[#201B1C] dark:text-[#F8F8F8] ${badge.animationClass}`}
+            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border shadow-brand-sm backdrop-blur-md font-mono text-xs font-bold tracking-wider bg-white/95 dark:bg-[#1E1E24]/95 ${badge.borderClass} text-[#201B1C] dark:text-[#F8F8F8] ${badge.animationClass}`}
           >
             <span className={`w-2 h-2 rounded-full ${badge.dotColor} shadow-sm animate-pulse`} />
             <span>{badge.name}</span>

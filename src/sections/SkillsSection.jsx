@@ -339,7 +339,7 @@ export default function SkillsSection({ onSelectProject }) {
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7 sm:mb-9">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-[#C92336] dark:text-[#E8DCC6] font-mono text-xs font-bold mb-2.5 shadow-pantone-sm">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-[#C92336] dark:text-[#E8DCC6] font-mono text-xs font-bold mb-2.5 shadow-brand-sm">
               <Cpu className="w-3.5 h-3.5 text-[#7E1C2A] dark:text-[#E8DCC6]" />
               <span>03 // 3D TECHNOLOGY MUSEUM</span>
             </div>
@@ -358,7 +358,7 @@ export default function SkillsSection({ onSelectProject }) {
                 <button
                   type="button"
                   onClick={handleBackToAtrium}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold border transition-all shadow-pantone-sm ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold border transition-all shadow-brand-sm ${
                     museumMode === 'atrium' && !isProjectsDrawerOpen
                       ? 'bg-gradient-to-r from-[#C92336] to-[#7E1C2A] dark:from-[#D72638] dark:to-[#8B1E2D] text-white border-transparent'
                       : 'bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] border-[#DED6CE] dark:border-[#2A2A34] hover:border-[#C92336] dark:hover:border-[#D72638]'
@@ -371,7 +371,7 @@ export default function SkillsSection({ onSelectProject }) {
                 <button
                   type="button"
                   onClick={() => setIsProjectsDrawerOpen((prev) => !prev)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold border transition-all shadow-pantone-sm ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold border transition-all shadow-brand-sm ${
                     isProjectsDrawerOpen
                       ? 'bg-gradient-to-r from-[#C92336] to-[#7E1C2A] dark:from-[#D72638] dark:to-[#8B1E2D] text-white border-transparent'
                       : 'bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] border-[#DED6CE] dark:border-[#2A2A34] hover:border-[#C92336] dark:hover:border-[#D72638]'
@@ -384,7 +384,7 @@ export default function SkillsSection({ onSelectProject }) {
                 <button
                   type="button"
                   onClick={handleReturnEntrance}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-white dark:bg-[#1E1E24] text-[#6E6665] dark:text-[#A0A0A8] hover:text-[#C92336] dark:hover:text-[#E8DCC6] border border-[#DED6CE] dark:border-[#2A2A34] transition-colors shadow-pantone-sm"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-white dark:bg-[#1E1E24] text-[#6E6665] dark:text-[#A0A0A8] hover:text-[#C92336] dark:hover:text-[#E8DCC6] border border-[#DED6CE] dark:border-[#2A2A34] transition-colors shadow-brand-sm"
                   title="Exit to Museum Entrance"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -394,7 +394,7 @@ export default function SkillsSection({ onSelectProject }) {
             )}
 
             {museumMode === 'entrance' && (
-              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-xs font-mono font-bold text-[#6E6665] dark:text-[#A0A0A8] shadow-pantone-sm">
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-xs font-mono font-bold text-[#6E6665] dark:text-[#A0A0A8] shadow-brand-sm">
                 <span className="w-2 h-2 rounded-full bg-[#C92336] dark:bg-[#D72638] animate-pulse" />
                 <span>5 EXHIBITION ZONES READY</span>
               </div>
@@ -411,7 +411,7 @@ export default function SkillsSection({ onSelectProject }) {
               if (museumMode === 'entrance') setIsEntranceHovered(true);
             }}
             onMouseLeave={() => setIsEntranceHovered(false)}
-            className="relative w-full h-[540px] sm:h-[620px] lg:h-[690px] rounded-3xl overflow-hidden border border-[#DED6CE] dark:border-[#2A2A34] bg-[#0E0E13] shadow-pantone-lg"
+            className="relative w-full h-[540px] sm:h-[620px] lg:h-[690px] rounded-3xl overflow-hidden border border-[#DED6CE] dark:border-[#2A2A34] bg-[#0E0E13] shadow-brand-lg"
           >
             {/* Three.js Architectural Scene Canvas */}
             <div ref={mountRef} className="absolute inset-0 w-full h-full" />
@@ -776,7 +776,7 @@ export default function SkillsSection({ onSelectProject }) {
           /* ============================================================ */
           /* GRACEFUL WEBGL FALLBACK: ARCHITECTURAL ENTRANCE & 5 ZONES    */
           /* ============================================================ */
-          <div className="rounded-3xl border border-[#DED6CE] dark:border-[#2A2A34] bg-[#14141A] p-6 sm:p-10 text-white space-y-6 shadow-pantone-lg">
+          <div className="rounded-3xl border border-[#DED6CE] dark:border-[#2A2A34] bg-[#14141A] p-6 sm:p-10 text-white space-y-6 shadow-brand-lg">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
               <div>
                 <div className="text-xs font-mono font-bold tracking-widest text-[#D8C7AD]">

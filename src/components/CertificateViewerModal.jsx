@@ -198,7 +198,7 @@ export default function CertificateViewerModal({ certificate, certificates, isOp
 
             {/* Certificate Presentation Stage */}
             <div className="w-full max-w-4xl flex flex-col items-center">
-              <div className="relative w-full overflow-hidden rounded-2xl bg-white dark:bg-[#16161B] border-2 border-[#DED6CE] dark:border-[#2A2A34] shadow-pantone-lg flex items-center justify-center p-2 sm:p-4">
+              <div className="relative w-full overflow-hidden rounded-2xl bg-white dark:bg-[#16161B] border-2 border-[#DED6CE] dark:border-[#2A2A34] shadow-brand-lg flex items-center justify-center p-2 sm:p-4">
                 {viewMode === 'pdf' ? (
                   <div className="w-full h-[60vh] flex flex-col items-center justify-center">
                     <iframe
@@ -221,7 +221,7 @@ export default function CertificateViewerModal({ certificate, certificates, isOp
               </div>
 
               {/* Metadata Details Card Below Viewer */}
-              <div className="w-full mt-5 p-5 rounded-2xl bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] shadow-pantone-sm">
+              <div className="w-full mt-5 p-5 rounded-2xl bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] shadow-brand-sm">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div>
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#D8C7AD]/20 dark:bg-[#2A2A34] text-[#201B1C] dark:text-[#E8DCC6] border border-[#D8C7AD]/40 dark:border-[#2A2A34] mb-2">
@@ -250,7 +250,7 @@ export default function CertificateViewerModal({ certificate, certificates, isOp
                   <a
                     href={certificate.fileUrl}
                     download
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#C92336] to-[#7E1C2A] dark:from-[#D72638] dark:to-[#8B1E2D] text-white text-xs font-bold shadow-pantone-sm hover:opacity-95 transition-opacity shrink-0"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#C92336] to-[#7E1C2A] dark:from-[#D72638] dark:to-[#8B1E2D] text-white text-xs font-bold shadow-brand-sm hover:opacity-95 transition-opacity shrink-0"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download Certificate</span>

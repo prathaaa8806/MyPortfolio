@@ -10,7 +10,7 @@ export default function EducationSection() {
         
         {/* Section Header */}
         <div className="flex flex-col items-start mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-[#C92336] dark:text-[#E8DCC6] font-mono text-xs font-bold mb-2.5 shadow-pantone-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-[#C92336] dark:text-[#E8DCC6] font-mono text-xs font-bold mb-2.5 shadow-brand-sm">
             <GraduationCap className="w-3.5 h-3.5 text-[#7E1C2A] dark:text-[#E8DCC6]" />
             <span>02 // FORMAL ACADEMICS</span>
           </div>
@@ -39,7 +39,7 @@ export default function EducationSection() {
                 >
                   {/* Timeline Node Dot */}
                   <div className="absolute left-4 md:left-1/2 -translate-x-1/2 z-10 flex items-center justify-center">
-                    <div className="w-9 h-9 rounded-full bg-white dark:bg-[#1E1E24] border-2 border-[#C92336] dark:border-[#D72638] flex items-center justify-center shadow-pantone-sm dark:shadow-[#D72638]/20">
+                    <div className="w-9 h-9 rounded-full bg-white dark:bg-[#1E1E24] border-2 border-[#C92336] dark:border-[#D72638] flex items-center justify-center shadow-brand-sm dark:shadow-[#D72638]/20">
                       {item.active ? (
                         <div className="w-3 h-3 rounded-full bg-[#7E1C2A] dark:bg-[#D72638] animate-ping" />
                       ) : (
@@ -54,8 +54,8 @@ export default function EducationSection() {
                       whileHover={{ y: -4, transition: { duration: 0.2 } }}
                       className={`rounded-2xl p-6 sm:p-7 bg-white dark:bg-[#1E1E24] border transition-all ${
                         item.active
-                          ? 'border-[#7E1C2A]/70 dark:border-[#D72638]/70 shadow-pantone-md bg-gradient-to-b from-white to-[#ECE7E0] dark:from-[#1E1E24] dark:to-[#16161B]'
-                          : 'border-[#DED6CE] dark:border-[#2A2A34] hover:border-[#C92336] dark:hover:border-[#D72638] shadow-pantone-sm'
+                          ? 'border-[#7E1C2A]/70 dark:border-[#D72638]/70 shadow-brand-md bg-gradient-to-b from-white to-[#ECE7E0] dark:from-[#1E1E24] dark:to-[#16161B]'
+                          : 'border-[#DED6CE] dark:border-[#2A2A34] hover:border-[#C92336] dark:hover:border-[#D72638] shadow-brand-sm'
                       }`}
                     >
                       {/* Status Tag */}

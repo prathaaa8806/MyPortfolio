@@ -73,7 +73,7 @@ export default function ResumeModal({ isOpen, onClose }) {
               <a
                 href="/Pratha_Vaibhav_More_Resume.pdf"
                 download="Pratha_Vaibhav_More_Resume.pdf"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#C92336] to-[#7E1C2A] dark:from-[#D72638] dark:to-[#8B1E2D] text-white text-xs font-mono font-bold shadow-pantone-sm hover:opacity-95 transition-opacity"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#C92336] to-[#7E1C2A] dark:from-[#D72638] dark:to-[#8B1E2D] text-white text-xs font-mono font-bold shadow-brand-sm hover:opacity-95 transition-opacity"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download PDF</span>

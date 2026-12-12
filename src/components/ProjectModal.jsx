@@ -81,7 +81,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
           <div className="p-6 sm:p-8 overflow-y-auto space-y-7 bg-[#F5F2ED] dark:bg-[#16161B]">
             
             {/* Visual Interactive Architecture Preview / Mockup HUD */}
-            <div className="p-5 rounded-2xl bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] shadow-pantone-sm">
+            <div className="p-5 rounded-2xl bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] shadow-brand-sm">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-mono uppercase tracking-wider font-bold text-[#C92336] dark:text-[#D72638] flex items-center gap-2">
                   <Shield className="w-4 h-4 text-[#7E1C2A] dark:text-[#E8DCC6]" />
