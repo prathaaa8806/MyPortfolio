@@ -22,6 +22,18 @@ const EMAILJS_SERVICE_ID = 'service_m95rbq4';
 const EMAILJS_TEMPLATE_ID = 'template_ye8xqo5';
 const EMAILJS_PUBLIC_KEY = 'jA_udNERdk08prqT4';
 
+const CONTACT_COOLDOWN_KEY = 'contactLastSent';
+const MIN_FILL_TIME_MS = 3000;
+const COOLDOWN_MS = 60000;
+const FIELD_LIMITS = {
+  name: 80,
+  email: 120,
+  subject: 150,
+  message: 1000
+};
+const MAX_MESSAGE_LINKS = 2;
+const LINK_PATTERN = /(?:https?:\/\/|www\.)/gi;
+
 const GUARDIAN_SPARKS = [
   { id: 'gs1', x: '16%', y: '34%', dx: -10, dy: -14, delay: 0, dur: 2.6, color: '#FF263F' },
   { id: 'gs2', x: '78%', y: '36%', dx: 10, dy: -16, delay: 0.4, dur: 2.9, color: '#E8DCC6' },
@@ -54,10 +66,12 @@ export default function ContactSection({ onOpenResume }) {
     subject: '',
     message: ''
   });
+  const [website, setWebsite] = useState('');
   const [errors, setErrors] = useState({});
   const [formFeedback, setFormFeedback] = useState(null);
   const [isSending, setIsSending] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const formMountedAtRef = useRef(Date.now());
 
   const timersRef = useRef([]);
   const schedule = (fn, ms) => {
@@ -71,6 +85,12 @@ export default function ContactSection({ onOpenResume }) {
       timersRef.current.forEach((id) => clearTimeout(id));
     };
   }, []);
+
+  useEffect(() => {
+    if (stage === 'open') {
+      formMountedAtRef.current = Date.now();
+    }
+  }, [stage]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -116,23 +136,74 @@ export default function ContactSection({ onOpenResume }) {
   const handleReturnToSealed = () => {
     setFormFeedback(null);
     setErrors({});
+    setWebsite('');
     setStage('sealed');
+  };
+
+  const triggerSuccessSequence = () => {
+    setFormData({
+      name: '',
+      email: '',
+      subject: '',
+      message: ''
+    });
+    setWebsite('');
+
+    if (prefersReducedMotion) {
+      setStage('confirmed');
+      return;
+    }
+
+    // 1. Fold letter back into envelope -> 2. Close flap & emit outward energy -> 3. Confirmation
+    setStage('folding');
+    schedule(() => {
+      setStage('transmitting');
+    }, 520);
+    schedule(() => {
+      setStage('confirmed');
+    }, 1450);
   };
 
   const validate = () => {
     const errs = {};
-    if (!formData.name.trim()) errs.name = 'Please enter your name.';
-    if (!formData.email.trim()) {
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedSubject = formData.subject.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (!trimmedName) {
+      errs.name = 'Please enter your name.';
+    } else if (formData.name.length > FIELD_LIMITS.name) {
+      errs.name = `Name must be ${FIELD_LIMITS.name} characters or fewer.`;
+    }
+
+    if (!trimmedEmail) {
       errs.email = 'Please enter your email address.';
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+    } else if (formData.email.length > FIELD_LIMITS.email) {
+      errs.email = `Email must be ${FIELD_LIMITS.email} characters or fewer.`;
+    } else if (!/\S+@\S+\.\S+/.test(trimmedEmail)) {
       errs.email = 'Please enter a valid email address.';
     }
-    if (!formData.subject.trim()) errs.subject = 'Please specify a subject.';
-    if (!formData.message.trim()) {
-      errs.message = 'Please write your message.';
-    } else if (formData.message.trim().length < 10) {
-      errs.message = 'Message should be at least 10 characters.';
+
+    if (!trimmedSubject) {
+      errs.subject = 'Please specify a subject.';
+    } else if (formData.subject.length > FIELD_LIMITS.subject) {
+      errs.subject = `Subject must be ${FIELD_LIMITS.subject} characters or fewer.`;
     }
+
+    if (!trimmedMessage) {
+      errs.message = 'Please write your message.';
+    } else if (trimmedMessage.length < 10) {
+      errs.message = 'Message should be at least 10 characters.';
+    } else if (formData.message.length > FIELD_LIMITS.message) {
+      errs.message = `Message must be ${FIELD_LIMITS.message} characters or fewer.`;
+    } else {
+      const linkMatches = formData.message.match(LINK_PATTERN) || [];
+      if (linkMatches.length > MAX_MESSAGE_LINKS) {
+        errs.message = 'Please remove extra links from your message.';
+      }
+    }
+
     return errs;
   };
 
@@ -140,15 +211,53 @@ export default function ContactSection({ onOpenResume }) {
     e.preventDefault();
     if (isSending) return;
 
+    // Silent honeypot check: discard spam without calling EmailJS
+    if (website.length > 0) {
+      setErrors({});
+      setFormFeedback(null);
+      triggerSuccessSequence();
+      return;
+    }
+
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      const isOnlyExtraLinksError =
+        Object.keys(validationErrors).length === 1 &&
+        validationErrors.message === 'Please remove extra links from your message.';
       setFormFeedback({
         type: 'error',
-        headline: 'MISSING DETAILS',
-        message: 'Please complete the highlighted fields on the parchment before sending.'
+        headline: isOnlyExtraLinksError ? 'TOO MANY LINKS' : 'MISSING DETAILS',
+        message: isOnlyExtraLinksError
+          ? 'Please remove extra links from your message.'
+          : 'Please complete the highlighted fields on the parchment before sending.'
       });
       return;
+    }
+
+    // Silent minimum fill time guard (< 3s after form mount)
+    if (Date.now() - formMountedAtRef.current < MIN_FILL_TIME_MS) {
+      setErrors({});
+      setFormFeedback(null);
+      triggerSuccessSequence();
+      return;
+    }
+
+    // Cooldown guard (60s between real transmissions)
+    try {
+      const lastSentRaw = window.localStorage.getItem(CONTACT_COOLDOWN_KEY);
+      const lastSent = lastSentRaw ? Number(lastSentRaw) : 0;
+      if (Number.isFinite(lastSent) && lastSent > 0 && Date.now() - lastSent < COOLDOWN_MS) {
+        setErrors({});
+        setFormFeedback({
+          type: 'error',
+          headline: 'PLEASE WAIT',
+          message: 'Please wait a minute before sending another message.'
+        });
+        return;
+      }
+    } catch {
+      // Ignore storage access errors
     }
 
     setErrors({});
@@ -174,29 +283,16 @@ export default function ContactSection({ onOpenResume }) {
         { publicKey: EMAILJS_PUBLIC_KEY }
       );
 
-      // Clear the form only after successful EmailJS delivery
-      setFormData({
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
-      });
-
-      if (prefersReducedMotion) {
-        setStage('confirmed');
-        return;
+      try {
+        window.localStorage.setItem(CONTACT_COOLDOWN_KEY, String(Date.now()));
+      } catch {
+        // Ignore storage access errors
       }
 
-      // 1. Fold letter back into envelope -> 2. Close flap & emit outward energy -> 3. Confirmation
-      setStage('folding');
-      schedule(() => {
-        setStage('transmitting');
-      }, 520);
-      schedule(() => {
-        setStage('confirmed');
-      }, 1450);
-    } catch (error) {
-      console.error('EmailJS delivery failed:', error);
+      // Clear the form only after successful EmailJS delivery
+      triggerSuccessSequence();
+    } catch {
+      console.error('EmailJS delivery failed.');
       setFormFeedback({
         type: 'error',
         headline: 'DELIVERY FAILED',
@@ -403,6 +499,7 @@ export default function ContactSection({ onOpenResume }) {
                           <input
                             id="letter-name"
                             type="text"
+                            maxLength={FIELD_LIMITS.name}
                             value={formData.name}
                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                             placeholder="e.g. Alex Mercer"
@@ -427,6 +524,7 @@ export default function ContactSection({ onOpenResume }) {
                           <input
                             id="letter-email"
                             type="email"
+                            maxLength={FIELD_LIMITS.email}
                             value={formData.email}
                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                             placeholder="e.g. alex@company.com"
@@ -452,6 +550,7 @@ export default function ContactSection({ onOpenResume }) {
                         <input
                           id="letter-subject"
                           type="text"
+                          maxLength={FIELD_LIMITS.subject}
                           value={formData.subject}
                           onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                           placeholder="Collaboration on AI Project / Opportunity"
@@ -476,6 +575,7 @@ export default function ContactSection({ onOpenResume }) {
                         <textarea
                           id="letter-message"
                           rows={4}
+                          maxLength={FIELD_LIMITS.message}
                           value={formData.message}
                           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                           placeholder="Write your message here..."
@@ -504,6 +604,26 @@ export default function ContactSection({ onOpenResume }) {
                           Validates fields and delivers your letter directly to {personalProfile.email}.
                         </p>
                       </div>
+
+                      {/* Honeypot field for automated spam bots (hidden visually, not display:none) */}
+                      <input
+                        type="text"
+                        name="website"
+                        value={website}
+                        onChange={(e) => setWebsite(e.target.value)}
+                        tabIndex={-1}
+                        autoComplete="off"
+                        aria-hidden="true"
+                        className="!mt-0"
+                        style={{
+                          position: 'absolute',
+                          left: '-9999px',
+                          width: '1px',
+                          height: '1px',
+                          opacity: 0,
+                          pointerEvents: 'none'
+                        }}
+                      />
                     </form>
                   </div>
                 </div>
