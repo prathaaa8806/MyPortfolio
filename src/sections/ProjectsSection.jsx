@@ -147,7 +147,7 @@ function StickyProjectCard({ project, index, total, onSelectProject }) {
                     />
                   ))}
                 </div>
-                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8] bg-white/95 dark:bg-[#1E1E24]/95 backdrop-blur px-3.5 py-1.5 rounded-xl border border-[#DED6CE] dark:border-[#2A2A34] shadow-sm">
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8] bg-white/95 dark:bg-[#1E1E24]/95 backdrop-blur px-3.5 py-1.5 rounded-xl border border-[#DED6CE] dark:border-[#2A2A34] shadow-sm">
                   <span className="text-[#C92336] dark:text-[#D72638]">MEDIAPIPE: 21 3D LANDMARKS</span>
                   <span className="text-[#7E1C2A] dark:text-[#E8DCC6]">LATENCY: 24ms</span>
                 </div>
@@ -158,7 +158,7 @@ function StickyProjectCard({ project, index, total, onSelectProject }) {
             {project.id === 'qadapt' && (
               <div className="relative w-full h-full flex flex-col items-center justify-center">
                 <div className="w-full max-w-sm h-36 rounded-2xl bg-white/90 dark:bg-[#1E1E24]/90 border border-[#DED6CE] dark:border-[#2A2A34] p-4 flex flex-col justify-between shadow-brand-sm">
-                  <div className="flex items-center justify-between text-[11px] font-mono font-bold">
+                  <div className="flex items-center justify-between text-xs font-mono font-bold">
                     <span className="flex items-center gap-1.5 text-[#C92336] dark:text-[#D72638]">
                       <Radio className="w-3.5 h-3.5 text-[#C92336] dark:text-[#D72638] animate-pulse" />
                       PREDICTIVE CROWD STREAM
@@ -175,7 +175,7 @@ function StickyProjectCard({ project, index, total, onSelectProject }) {
                     ))}
                   </div>
                 </div>
-                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8] bg-white/95 dark:bg-[#1E1E24]/95 backdrop-blur px-3.5 py-1.5 rounded-xl border border-[#DED6CE] dark:border-[#2A2A34] shadow-sm">
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8] bg-white/95 dark:bg-[#1E1E24]/95 backdrop-blur px-3.5 py-1.5 rounded-xl border border-[#DED6CE] dark:border-[#2A2A34] shadow-sm">
                   <span className="text-[#C92336] dark:text-[#D72638]">QUEUE SURGE PREDICTOR</span>
                   <span className="text-[#7E1C2A] dark:text-[#E8DCC6]">AI ML ENGINE</span>
                 </div>
@@ -196,7 +196,7 @@ function StickyProjectCard({ project, index, total, onSelectProject }) {
                     <Building className="w-6 h-6" />
                   </div>
                 </div>
-                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8] bg-white/95 dark:bg-[#1E1E24]/95 backdrop-blur px-3.5 py-1.5 rounded-xl border border-[#DED6CE] dark:border-[#2A2A34] shadow-sm">
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8] bg-white/95 dark:bg-[#1E1E24]/95 backdrop-blur px-3.5 py-1.5 rounded-xl border border-[#DED6CE] dark:border-[#2A2A34] shadow-sm">
                   <span className="text-[#C92336] dark:text-[#D72638]">OLLAMA EXPLAINABILITY</span>
                   <span className="text-[#7E1C2A] dark:text-[#E8DCC6]">PRICE PREDICTOR</span>
                 </div>
@@ -214,23 +214,23 @@ function StickyProjectCard({ project, index, total, onSelectProject }) {
                         THE RIFT CHRONICLES
                       </span>
                     </div>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#7E1C2A]/20 dark:bg-[#8B1E2D]/30 text-[#201B1C] dark:text-[#E8DCC6] border border-[#D8C7AD]/40 dark:border-[#8B1E2D]/40">
+                    <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-[#7E1C2A]/20 dark:bg-[#8B1E2D]/30 text-[#201B1C] dark:text-[#E8DCC6] border border-[#D8C7AD]/40 dark:border-[#8B1E2D]/40">
                       JS · Canvas · CSS3
                     </span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2.5 my-1">
                     <div className="p-2 rounded-xl bg-[#ECE7E0] dark:bg-[#26262E] border border-[#DED6CE] dark:border-[#2A2A34] text-center">
-                      <div className="text-[10px] font-mono font-bold text-[#C92336] dark:text-[#D72638]">HEROES CODEX</div>
+                      <div className="text-xs font-mono font-bold text-[#C92336] dark:text-[#D72638]">HEROES CODEX</div>
                       <div className="text-xs font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-0.5">3D Flip Cards</div>
                     </div>
                     <div className="p-2 rounded-xl bg-[#ECE7E0] dark:bg-[#26262E] border border-[#DED6CE] dark:border-[#2A2A34] text-center">
-                      <div className="text-[10px] font-mono font-bold text-[#7E1C2A] dark:text-[#E8DCC6]">REALM MAP</div>
+                      <div className="text-xs font-mono font-bold text-[#7E1C2A] dark:text-[#E8DCC6]">REALM MAP</div>
                       <div className="text-xs font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-0.5">Rift Coordinates</div>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-[10px] font-mono text-[#6E6665] dark:text-[#A0A0A8]">
+                  <div className="flex items-center justify-between text-xs font-mono text-[#6E6665] dark:text-[#A0A0A8]">
                     <span className="flex items-center gap-1">
                       <Gamepad2 className="w-3.5 h-3.5 text-[#C92336] dark:text-[#D72638]" /> Turn-Based Combat
                     </span>
@@ -240,7 +240,7 @@ function StickyProjectCard({ project, index, total, onSelectProject }) {
                   </div>
                 </div>
 
-                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8] bg-white/95 dark:bg-[#1E1E24]/95 backdrop-blur px-3.5 py-1.5 rounded-xl border border-[#DED6CE] dark:border-[#2A2A34] shadow-sm">
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8] bg-white/95 dark:bg-[#1E1E24]/95 backdrop-blur px-3.5 py-1.5 rounded-xl border border-[#DED6CE] dark:border-[#2A2A34] shadow-sm">
                   <span className="text-[#C92336] dark:text-[#D72638]">FANTASY RPG GAMING</span>
                   <span className="text-[#7E1C2A] dark:text-[#E8DCC6]">CANVAS · LOCALSTORAGE</span>
                 </div>

@@ -160,7 +160,7 @@ export default function DeveloperTerminal({ isOpen, onClose, onTriggerIntro }) {
 
             {/* Quick Command Pills Bar */}
             <div className="flex items-center gap-2 px-5 py-2.5 bg-[#0B0B0E]/90 border-b border-[#2A2A34]/50 overflow-x-auto text-xs font-mono">
-              <span className="text-[#E8DCC6] font-bold text-[11px] shrink-0">Run:</span>
+              <span className="text-[#E8DCC6] font-bold text-xs shrink-0">Run:</span>
               {['genesis', 'help', 'about', 'skills', 'projects', 'education', 'experience', 'certificates', 'contact', 'clear'].map((cmd) => (
                 <button
                   key={cmd}

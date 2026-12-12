@@ -18,7 +18,7 @@ const files = {
 fs.copyFileSync(files.msbte, path.join(outDir, 'MSBTE.pdf'));
 fs.copyFileSync(files.msbte, path.join(outDir, 'msbte-competition-certificate.pdf'));
 
-fs.copyFileSync(files.research, path.join(outDir, 'certificate (1).pdf'));
+fs.copyFileSync(files.research, path.join(outDir, 'research-paper-certificate-2.pdf'));
 fs.copyFileSync(files.research, path.join(outDir, 'research-paper-certificate.pdf'));
 
 fs.copyFileSync(files.csism, path.join(outDir, 'Csism.pdf'));

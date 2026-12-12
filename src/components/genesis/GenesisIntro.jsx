@@ -223,7 +223,7 @@ export default function GenesisIntro({ onComplete }) {
             <span className="text-xs font-bold tracking-widest text-[#D72638]">PROJECT GENESIS</span>
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#D72638] animate-ping" />
           </div>
-          <div className="text-[11px] text-[#A0A0A8] tracking-wider uppercase">
+          <div className="text-xs text-[#A0A0A8] tracking-wider uppercase">
             3D ARC REACTOR TIME CAPSULE
           </div>
         </div>
@@ -252,7 +252,7 @@ export default function GenesisIntro({ onComplete }) {
             ) : (
               <Volume2 className="w-4 h-4 text-[#D72638]" />
             )}
-            <span className="hidden sm:inline-block font-mono text-[11px]">
+            <span className="hidden sm:inline-block font-mono text-xs">
               {isAudioMuted ? 'MUTED' : `${Math.round(volume * 100)}%`}
             </span>
           </button>
@@ -281,7 +281,7 @@ export default function GenesisIntro({ onComplete }) {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, delay: 0.5 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E1E24]/85 border border-[#D72638]/30 backdrop-blur-sm text-[11px] tracking-widest text-[#E8DCC6] shadow-lg"
+          className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E1E24]/85 border border-[#D72638]/30 backdrop-blur-sm text-xs tracking-widest text-[#E8DCC6] shadow-lg"
         >
           <Sparkles className="w-3 h-3 text-[#D72638]" />
           <span>THE SYSTEM DOESN'T LOAD. IT AWAKENS.</span>
@@ -297,7 +297,7 @@ export default function GenesisIntro({ onComplete }) {
             exit={{ opacity: 0, y: -10 }}
             className="absolute top-28 inset-x-0 mx-auto w-fit z-10 pointer-events-none text-center px-4"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#1E1E24]/90 border border-[#D72638]/50 text-[10px] text-[#E8DCC6] tracking-wider animate-pulse shadow-md">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#1E1E24]/90 border border-[#D72638]/50 text-xs text-[#E8DCC6] tracking-wider animate-pulse shadow-md">
               <Radio className="w-3 h-3 text-[#D72638]" />
               <span>CLICK ANYWHERE TO ENGAGE CINEMATIC AUDIO</span>
             </div>
@@ -315,7 +315,7 @@ export default function GenesisIntro({ onComplete }) {
           </div>
 
           {/* 5-Step Phase Micro-Indicators */}
-          <div className="grid grid-cols-5 gap-1.5 text-[8.5px] font-mono text-[#A0A0A8]">
+          <div className="grid grid-cols-5 gap-1.5 text-xs font-mono text-[#A0A0A8]">
             <span className={telemetryPercent >= 0 ? "text-[#E8DCC6] font-bold" : "opacity-40"}>
               DORMANT
             </span>
@@ -342,7 +342,7 @@ export default function GenesisIntro({ onComplete }) {
             />
           </div>
 
-          <div className="flex items-center justify-between text-[10px] text-[#A0A0A8] tracking-widest">
+          <div className="flex items-center justify-between text-xs text-[#A0A0A8] tracking-widest">
             <span>SYS: PRATHA MORE // v5.0</span>
             <span className="text-[#E8DCC6] font-bold">{telemetryPercent}% SYNCHRONIZED</span>
           </div>
@@ -361,7 +361,7 @@ export default function GenesisIntro({ onComplete }) {
         >
           <span className="tracking-wider">SKIP INTRO</span>
           <FastForward className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-          <kbd className="hidden sm:inline-block text-[9px] px-1.5 py-0.5 rounded bg-black/40 text-[#A0A0A8] border border-[#2A2A34]">
+          <kbd className="hidden sm:inline-block text-xs px-1.5 py-0.5 rounded bg-black/40 text-[#A0A0A8] border border-[#2A2A34]">
             ESC
           </kbd>
         </button>

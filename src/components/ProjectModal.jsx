@@ -87,7 +87,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                   <Shield className="w-4 h-4 text-[#7E1C2A] dark:text-[#E8DCC6]" />
                   System Architecture & Interactive Telemetry
                 </span>
-                <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-[#D8C7AD]/20 dark:bg-[#2A2A34] text-[#201B1C] dark:text-[#E8DCC6] font-bold border border-[#D8C7AD]/40 dark:border-[#2A2A34]">
+                <span className="text-xs font-mono px-2.5 py-0.5 rounded bg-[#D8C7AD]/20 dark:bg-[#2A2A34] text-[#201B1C] dark:text-[#E8DCC6] font-bold border border-[#D8C7AD]/40 dark:border-[#2A2A34]">
                   SYSTEM OVERVIEW
                 </span>
               </div>
@@ -97,17 +97,17 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                 <div className="bg-[#E8EDE7] dark:bg-[#1E1E24] rounded-xl p-5 border border-[#DCE5DE] dark:border-[#2A2A34] relative overflow-hidden shadow-inner">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-center">
                     <div className="p-3 bg-white dark:bg-[#16161B] rounded-lg border border-[#DCE5DE] dark:border-[#2A2A34]">
-                      <div className="text-[11px] font-mono text-[#286B53] dark:text-[#D72638] font-bold">OPTICAL STREAM</div>
+                      <div className="text-xs font-mono text-[#286B53] dark:text-[#D72638] font-bold">OPTICAL STREAM</div>
                       <div className="text-base font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-1">60 FPS Video Feed</div>
                       <div className="text-xs text-[#6E6665] dark:text-[#A0A0A8] mt-1 font-mono">OpenCV Buffer</div>
                     </div>
                     <div className="p-3 bg-white dark:bg-[#16161B] rounded-lg border border-[#286B53]/40 dark:border-[#D72638]/40">
-                      <div className="text-[11px] font-mono text-[#286B53] dark:text-[#D72638] font-bold">LANDMARK TRACKING</div>
+                      <div className="text-xs font-mono text-[#286B53] dark:text-[#D72638] font-bold">LANDMARK TRACKING</div>
                       <div className="text-base font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-1">21 3D Coordinates</div>
                       <div className="text-xs text-[#6E6665] dark:text-[#A0A0A8] mt-1 font-mono">MediaPipe Neural Graph</div>
                     </div>
                     <div className="p-3 bg-white dark:bg-[#16161B] rounded-lg border border-[#D6B875]/40 dark:border-[#E8DCC6]/40">
-                      <div className="text-[11px] font-mono text-[#D6B875] dark:text-[#E8DCC6] font-bold">SYSTEM DISPATCH</div>
+                      <div className="text-xs font-mono text-[#D6B875] dark:text-[#E8DCC6] font-bold">SYSTEM DISPATCH</div>
                       <div className="text-base font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-1">OS Action & HUD</div>
                       <div className="text-xs text-[#6E6665] dark:text-[#A0A0A8] mt-1 font-mono">PySide6 Controller</div>
                     </div>
@@ -122,17 +122,17 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                 <div className="bg-[#E8EDE7] dark:bg-[#1E1E24] rounded-xl p-5 border border-[#DCE5DE] dark:border-[#2A2A34] relative overflow-hidden shadow-inner">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-center">
                     <div className="p-3 bg-white dark:bg-[#16161B] rounded-lg border border-[#DCE5DE] dark:border-[#2A2A34]">
-                      <div className="text-[11px] font-mono text-[#286B53] dark:text-[#D72638] font-bold">FLOW INGESTION</div>
+                      <div className="text-xs font-mono text-[#286B53] dark:text-[#D72638] font-bold">FLOW INGESTION</div>
                       <div className="text-base font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-1">Time-Series Sensors</div>
                       <div className="text-xs text-[#6E6665] dark:text-[#A0A0A8] mt-1 font-mono">Pandas Aggregations</div>
                     </div>
                     <div className="p-3 bg-white dark:bg-[#16161B] rounded-lg border border-[#286B53]/40 dark:border-[#D72638]/40">
-                      <div className="text-[11px] font-mono text-[#286B53] dark:text-[#D72638] font-bold">AI FORECASTING</div>
+                      <div className="text-xs font-mono text-[#286B53] dark:text-[#D72638] font-bold">AI FORECASTING</div>
                       <div className="text-base font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-1">Surge Regression</div>
                       <div className="text-xs text-[#6E6665] dark:text-[#A0A0A8] mt-1 font-mono">Wait Time Estimations</div>
                     </div>
                     <div className="p-3 bg-white dark:bg-[#16161B] rounded-lg border border-[#D6B875]/40 dark:border-[#E8DCC6]/40">
-                      <div className="text-[11px] font-mono text-[#D6B875] dark:text-[#E8DCC6] font-bold">OPTIMIZATION</div>
+                      <div className="text-xs font-mono text-[#D6B875] dark:text-[#E8DCC6] font-bold">OPTIMIZATION</div>
                       <div className="text-base font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-1">Streamlit Hub</div>
                       <div className="text-xs text-[#6E6665] dark:text-[#A0A0A8] mt-1 font-mono">Capacity Dispatch</div>
                     </div>
@@ -147,17 +147,17 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                 <div className="bg-[#E8EDE7] dark:bg-[#1E1E24] rounded-xl p-5 border border-[#DCE5DE] dark:border-[#2A2A34] relative overflow-hidden shadow-inner">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-center">
                     <div className="p-3 bg-white dark:bg-[#16161B] rounded-lg border border-[#DCE5DE] dark:border-[#2A2A34]">
-                      <div className="text-[11px] font-mono text-[#286B53] dark:text-[#D72638] font-bold">SPATIAL DATA</div>
+                      <div className="text-xs font-mono text-[#286B53] dark:text-[#D72638] font-bold">SPATIAL DATA</div>
                       <div className="text-base font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-1">Geographic Metrics</div>
                       <div className="text-xs text-[#6E6665] dark:text-[#A0A0A8] mt-1 font-mono">MongoDB Store</div>
                     </div>
                     <div className="p-3 bg-white dark:bg-[#16161B] rounded-lg border border-[#286B53]/40 dark:border-[#D72638]/40">
-                      <div className="text-[11px] font-mono text-[#286B53] dark:text-[#D72638] font-bold">VALUATION MODEL</div>
+                      <div className="text-xs font-mono text-[#286B53] dark:text-[#D72638] font-bold">VALUATION MODEL</div>
                       <div className="text-base font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-1">Regression Ensemble</div>
                       <div className="text-xs text-[#6E6665] dark:text-[#A0A0A8] mt-1 font-mono">Property Price Index</div>
                     </div>
                     <div className="p-3 bg-white dark:bg-[#16161B] rounded-lg border border-[#D6B875]/40 dark:border-[#E8DCC6]/40">
-                      <div className="text-[11px] font-mono text-[#D6B875] dark:text-[#E8DCC6] font-bold">EXPLAINABILITY</div>
+                      <div className="text-xs font-mono text-[#D6B875] dark:text-[#E8DCC6] font-bold">EXPLAINABILITY</div>
                       <div className="text-base font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-1">Ollama LLM Reasoning</div>
                       <div className="text-xs text-[#6E6665] dark:text-[#A0A0A8] mt-1 font-mono">Automated Justification</div>
                     </div>
@@ -172,21 +172,21 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                 <div className="bg-[#E8EDE7] dark:bg-[#1E1E24] rounded-xl p-5 border border-[#D6B875]/40 dark:border-[#2A2A34] relative overflow-hidden shadow-inner">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-center">
                     <div className="p-3 bg-white dark:bg-[#16161B] rounded-lg border border-[#D6B875]/30 dark:border-[#2A2A34]">
-                      <div className="text-[11px] font-mono text-[#D6B875] dark:text-[#E8DCC6] font-bold flex items-center justify-center gap-1">
+                      <div className="text-xs font-mono text-[#D6B875] dark:text-[#E8DCC6] font-bold flex items-center justify-center gap-1">
                         <MapPin className="w-3 h-3" /> REALM RIFT MAP
                       </div>
                       <div className="text-base font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-1">Interactive Territories</div>
                       <div className="text-xs text-[#6E6665] dark:text-[#A0A0A8] mt-1 font-mono">SVG Coordinate Checkpoints</div>
                     </div>
                     <div className="p-3 bg-white dark:bg-[#16161B] rounded-lg border border-[#286B53]/30 dark:border-[#D72638]/40">
-                      <div className="text-[11px] font-mono text-[#286B53] dark:text-[#D72638] font-bold flex items-center justify-center gap-1">
+                      <div className="text-xs font-mono text-[#286B53] dark:text-[#D72638] font-bold flex items-center justify-center gap-1">
                         <Swords className="w-3 h-3" /> HEROES & VILLAINS
                       </div>
                       <div className="text-base font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-1">Dynamic Codex</div>
                       <div className="text-xs text-[#6E6665] dark:text-[#A0A0A8] mt-1 font-mono">3D Flip Cards & Stats</div>
                     </div>
                     <div className="p-3 bg-white dark:bg-[#16161B] rounded-lg border border-[#D6B875]/30 dark:border-[#2A2A34]">
-                      <div className="text-[11px] font-mono text-[#D6B875] dark:text-[#E8DCC6] font-bold flex items-center justify-center gap-1">
+                      <div className="text-xs font-mono text-[#D6B875] dark:text-[#E8DCC6] font-bold flex items-center justify-center gap-1">
                         <Gamepad2 className="w-3 h-3 text-[#286B53] dark:text-[#D72638]" /> PLAY & ADMIN CRUD
                       </div>
                       <div className="text-base font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-1">Games & Dashboard</div>

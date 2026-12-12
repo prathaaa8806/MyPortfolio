@@ -44,11 +44,28 @@ export default function App() {
   const [selectedCertificate, setSelectedCertificate] = useState(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
-  // Project Genesis 3D Intro State: launched on demand from Footer or Dev Terminal
-  const [isIntroActive, setIsIntroActive] = useState(false);
+  // Project Genesis 3D Intro State: plays on first visit unless reduced motion is set; replayable from Footer/Terminal
+  const [isIntroActive, setIsIntroActive] = useState(() => {
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+      if (localStorage.getItem('genesisSeen')) return false;
+      return true;
+    } catch {
+      return false;
+    }
+  });
 
   const handleTriggerIntro = () => {
     setIsIntroActive(true);
+  };
+
+  const handleCompleteIntro = () => {
+    try {
+      localStorage.setItem('genesisSeen', '1');
+    } catch {
+      // Ignore restricted storage errors
+    }
+    setIsIntroActive(false);
   };
 
   return (
@@ -76,11 +93,7 @@ export default function App() {
             className="fixed inset-0 z-[100]"
           >
             <Suspense fallback={null}>
-              <GenesisIntro
-                onComplete={() => {
-                  setIsIntroActive(false);
-                }}
-              />
+              <GenesisIntro onComplete={handleCompleteIntro} />
             </Suspense>
           </motion.div>
         )}

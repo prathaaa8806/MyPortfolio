@@ -357,7 +357,7 @@ export default function ContactSection({ onOpenResume }) {
                           <Feather className="w-4 h-4 text-[#F5F2ED]" />
                         </div>
                         <div>
-                          <div className="text-[10px] font-mono font-bold tracking-[0.22em] text-[#7E1C2A] dark:text-[#D8C7AD] uppercase transition-colors duration-500">
+                          <div className="text-xs font-mono font-bold tracking-[0.22em] text-[#7E1C2A] dark:text-[#D8C7AD] uppercase transition-colors duration-500">
                             SEALED CORRESPONDENCE // {personalProfile.email}
                           </div>
                           <h3 className="text-xl sm:text-2xl font-extrabold font-display text-[#C92336] dark:text-[#E8DCC6] tracking-tight transition-colors duration-500">
@@ -369,7 +369,7 @@ export default function ContactSection({ onOpenResume }) {
                       <button
                         type="button"
                         onClick={handleReturnToSealed}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#150A0E]/85 hover:bg-[#ECE7E0] dark:hover:bg-[#7E1C2A]/35 border border-[#DED6CE] dark:border-[#D8C7AD]/30 hover:border-[#C92336] dark:hover:border-[#C92336] text-[11px] font-mono font-bold text-[#201B1C] dark:text-[#E8DCC6] transition-colors duration-300 cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#150A0E]/85 hover:bg-[#ECE7E0] dark:hover:bg-[#7E1C2A]/35 border border-[#DED6CE] dark:border-[#D8C7AD]/30 hover:border-[#C92336] dark:hover:border-[#C92336] text-xs font-mono font-bold text-[#201B1C] dark:text-[#E8DCC6] transition-colors duration-300 cursor-pointer shrink-0"
                         title="Fold & return to sealed envelope (Esc)"
                       >
                         <X className="w-3.5 h-3.5 text-[#C92336] dark:text-[#D8C7AD]" />
@@ -382,7 +382,7 @@ export default function ContactSection({ onOpenResume }) {
                       <div className="relative z-10 mb-5 p-3.5 rounded-xl bg-[#C92336]/10 dark:bg-[#7E1C2A]/35 border border-[#C92336]/45 dark:border-[#C92336]/65 text-xs flex items-start gap-2.5 text-[#7E1C2A] dark:text-[#F5EFE6] transition-colors duration-300">
                         <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#C92336] dark:text-[#FF5C6E]" />
                         <div>
-                          <span className="font-mono font-bold block text-[11px]">
+                          <span className="font-mono font-bold block text-xs">
                             {formFeedback.headline}
                           </span>
                           <span>{formFeedback.message}</span>
@@ -396,7 +396,7 @@ export default function ContactSection({ onOpenResume }) {
                         <div>
                           <label
                             htmlFor="letter-name"
-                            className="block text-[11px] font-mono font-bold tracking-wider text-[#7E1C2A] dark:text-[#D8C7AD] mb-1.5 transition-colors duration-500"
+                            className="block text-xs font-mono font-bold tracking-wider text-[#7E1C2A] dark:text-[#D8C7AD] mb-1.5 transition-colors duration-500"
                           >
                             YOUR NAME <span className="text-[#C92336]">*</span>
                           </label>
@@ -413,14 +413,14 @@ export default function ContactSection({ onOpenResume }) {
                             } outline-none focus:ring-2 focus:ring-[#C92336]/30 dark:focus:ring-[#D8C7AD]/40 focus-visible:ring-2 focus-visible:ring-[#C92336] dark:focus-visible:ring-[#E8DCC6] text-sm text-[#201B1C] dark:text-[#F5EFE6] placeholder:text-[#6E6665]/60 dark:placeholder:text-[#D8C7AD]/40 transition-all duration-300 shadow-inner`}
                           />
                           {errors.name && (
-                            <p className="text-[11px] text-[#C92336] dark:text-[#FF7887] font-bold mt-1">{errors.name}</p>
+                            <p className="text-xs text-[#C92336] dark:text-[#FF7887] font-bold mt-1">{errors.name}</p>
                           )}
                         </div>
 
                         <div>
                           <label
                             htmlFor="letter-email"
-                            className="block text-[11px] font-mono font-bold tracking-wider text-[#7E1C2A] dark:text-[#D8C7AD] mb-1.5 transition-colors duration-500"
+                            className="block text-xs font-mono font-bold tracking-wider text-[#7E1C2A] dark:text-[#D8C7AD] mb-1.5 transition-colors duration-500"
                           >
                             EMAIL ADDRESS <span className="text-[#C92336]">*</span>
                           </label>
@@ -437,7 +437,7 @@ export default function ContactSection({ onOpenResume }) {
                             } outline-none focus:ring-2 focus:ring-[#C92336]/30 dark:focus:ring-[#D8C7AD]/40 focus-visible:ring-2 focus-visible:ring-[#C92336] dark:focus-visible:ring-[#E8DCC6] text-sm text-[#201B1C] dark:text-[#F5EFE6] placeholder:text-[#6E6665]/60 dark:placeholder:text-[#D8C7AD]/40 transition-all duration-300 shadow-inner`}
                           />
                           {errors.email && (
-                            <p className="text-[11px] text-[#C92336] dark:text-[#FF7887] font-bold mt-1">{errors.email}</p>
+                            <p className="text-xs text-[#C92336] dark:text-[#FF7887] font-bold mt-1">{errors.email}</p>
                           )}
                         </div>
                       </div>
@@ -445,7 +445,7 @@ export default function ContactSection({ onOpenResume }) {
                       <div>
                         <label
                           htmlFor="letter-subject"
-                          className="block text-[11px] font-mono font-bold tracking-wider text-[#7E1C2A] dark:text-[#D8C7AD] mb-1.5 transition-colors duration-500"
+                          className="block text-xs font-mono font-bold tracking-wider text-[#7E1C2A] dark:text-[#D8C7AD] mb-1.5 transition-colors duration-500"
                         >
                           SUBJECT <span className="text-[#C92336]">*</span>
                         </label>
@@ -462,14 +462,14 @@ export default function ContactSection({ onOpenResume }) {
                           } outline-none focus:ring-2 focus:ring-[#C92336]/30 dark:focus:ring-[#D8C7AD]/40 focus-visible:ring-2 focus-visible:ring-[#C92336] dark:focus-visible:ring-[#E8DCC6] text-sm text-[#201B1C] dark:text-[#F5EFE6] placeholder:text-[#6E6665]/60 dark:placeholder:text-[#D8C7AD]/40 transition-all duration-300 shadow-inner`}
                         />
                         {errors.subject && (
-                          <p className="text-[11px] text-[#C92336] dark:text-[#FF7887] font-bold mt-1">{errors.subject}</p>
+                          <p className="text-xs text-[#C92336] dark:text-[#FF7887] font-bold mt-1">{errors.subject}</p>
                         )}
                       </div>
 
                       <div>
                         <label
                           htmlFor="letter-message"
-                          className="block text-[11px] font-mono font-bold tracking-wider text-[#7E1C2A] dark:text-[#D8C7AD] mb-1.5 transition-colors duration-500"
+                          className="block text-xs font-mono font-bold tracking-wider text-[#7E1C2A] dark:text-[#D8C7AD] mb-1.5 transition-colors duration-500"
                         >
                           MESSAGE <span className="text-[#C92336]">*</span>
                         </label>
@@ -486,7 +486,7 @@ export default function ContactSection({ onOpenResume }) {
                           } outline-none focus:ring-2 focus:ring-[#C92336]/30 dark:focus:ring-[#D8C7AD]/40 focus-visible:ring-2 focus-visible:ring-[#C92336] dark:focus-visible:ring-[#E8DCC6] text-sm text-[#201B1C] dark:text-[#F5EFE6] placeholder:text-[#6E6665]/60 dark:placeholder:text-[#D8C7AD]/40 transition-all duration-300 resize-none shadow-inner`}
                         />
                         {errors.message && (
-                          <p className="text-[11px] text-[#C92336] dark:text-[#FF7887] font-bold mt-1">{errors.message}</p>
+                          <p className="text-xs text-[#C92336] dark:text-[#FF7887] font-bold mt-1">{errors.message}</p>
                         )}
                       </div>
 
@@ -500,7 +500,7 @@ export default function ContactSection({ onOpenResume }) {
                           <Send className="w-4 h-4 text-[#F5F2ED] group-hover:translate-x-0.5 transition-transform" />
                           <span>{isSending ? 'SENDING LETTER...' : 'SEND LETTER'}</span>
                         </button>
-                        <p className="text-[11px] text-center font-mono text-[#6E6665] dark:text-[#D8C7AD]/75 transition-colors duration-500">
+                        <p className="text-xs text-center font-mono text-[#6E6665] dark:text-[#D8C7AD]/75 transition-colors duration-500">
                           Validates fields and delivers your letter directly to {personalProfile.email}.
                         </p>
                       </div>
@@ -629,7 +629,7 @@ export default function ContactSection({ onOpenResume }) {
                 }`}
               >
                 <div className="flex items-center justify-between border-b border-[#DED6CE] dark:border-[#D8C7AD]/25 pb-2">
-                  <span className="text-[9px] font-mono font-bold tracking-[0.2em] text-[#7E1C2A] dark:text-[#D8C7AD]">
+                  <span className="text-xs font-mono font-bold tracking-[0.2em] text-[#7E1C2A] dark:text-[#D8C7AD]">
                     SIGNAL // P. V. MORE
                   </span>
                   <span className="w-2 h-2 rounded-full bg-[#C92336]" />
@@ -818,8 +818,10 @@ export default function ContactSection({ onOpenResume }) {
                           className="relative w-full h-full flex items-center justify-center"
                         >
                           <img
-                            src="/images/mystic-guardian.png"
+                            src="/images/mystic-guardian.webp"
                             alt="Mystic Guardian"
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-contain drop-shadow-[0_8px_16px_rgba(11,11,14,0.75)] select-none"
                             draggable={false}
                           />
@@ -898,7 +900,7 @@ export default function ContactSection({ onOpenResume }) {
                 onClick={handleOpenEnvelope}
                 onMouseEnter={() => setIsWitchHovered(true)}
                 onMouseLeave={() => setIsWitchHovered(false)}
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#1E1E24] border border-[#D8C7AD] dark:border-[#D8C7AD]/35 text-[11px] font-mono font-bold tracking-[0.2em] text-[#C92336] dark:text-[#E8DCC6] shadow-brand-sm hover:border-[#C92336] transition-colors cursor-pointer uppercase"
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#1E1E24] border border-[#D8C7AD] dark:border-[#D8C7AD]/35 text-xs font-mono font-bold tracking-[0.2em] text-[#C92336] dark:text-[#E8DCC6] shadow-brand-sm hover:border-[#C92336] transition-colors cursor-pointer uppercase"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#C92336] dark:text-[#D72638]" />
                 <span>CLICK THE GUARDIAN TO OPEN</span>
@@ -906,7 +908,7 @@ export default function ContactSection({ onOpenResume }) {
             )}
 
             {(stage === 'opening' || stage === 'folding' || stage === 'transmitting') && (
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1E1E24] border border-[#D8C7AD]/40 text-[11px] font-mono font-bold tracking-[0.2em] text-[#E8DCC6] uppercase shadow-md">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1E1E24] border border-[#D8C7AD]/40 text-xs font-mono font-bold tracking-[0.2em] text-[#E8DCC6] uppercase shadow-md">
                 <Sparkles className="w-3.5 h-3.5 text-[#D72638] animate-pulse" />
                 <span>
                   {stage === 'opening'
@@ -936,7 +938,7 @@ export default function ContactSection({ onOpenResume }) {
                 <button
                   type="button"
                   onClick={handleReturnToSealed}
-                  className="text-[11px] font-mono font-bold text-[#C92336] dark:text-[#D8C7AD] hover:underline cursor-pointer pt-1"
+                  className="text-xs font-mono font-bold text-[#C92336] dark:text-[#D8C7AD] hover:underline cursor-pointer pt-1"
                 >
                   Compose Another Letter →
                 </button>
@@ -950,7 +952,7 @@ export default function ContactSection({ onOpenResume }) {
         {/* ============================================================ */}
         <div className="pt-5 border-t border-[#DED6CE] dark:border-[#2A2A34]">
           <div className="flex items-center justify-between gap-2 mb-4">
-            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-[#6E6665] dark:text-[#D8C7AD] uppercase">
+            <span className="text-xs font-mono font-bold tracking-[0.2em] text-[#6E6665] dark:text-[#D8C7AD] uppercase">
               DIRECT CHANNELS // SUPPORTING LINKS
             </span>
           </div>
@@ -968,7 +970,7 @@ export default function ContactSection({ onOpenResume }) {
                   <Mail className="w-4 h-4" />
                 </span>
                 <div className="min-w-0">
-                  <span className="block text-[9px] font-mono font-bold tracking-widest text-[#6E6665] dark:text-[#A0A0A8] uppercase">
+                  <span className="block text-xs font-mono font-bold tracking-widest text-[#6E6665] dark:text-[#A0A0A8] uppercase">
                     Primary Email
                   </span>
                   <span className="block text-xs sm:text-sm font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8] group-hover:text-[#C92336] dark:group-hover:text-[#E8DCC6] truncate transition-colors">
@@ -980,7 +982,7 @@ export default function ContactSection({ onOpenResume }) {
               <button
                 type="button"
                 onClick={copyEmailToClipboard}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#ECE7E0] dark:bg-[#1E1E24] hover:bg-[#C92336] dark:hover:bg-[#D72638] text-[#201B1C] dark:text-[#E8DCC6] hover:text-white text-[11px] font-mono font-bold border border-[#DED6CE] dark:border-[#2A2A34] transition-colors shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#ECE7E0] dark:bg-[#1E1E24] hover:bg-[#C92336] dark:hover:bg-[#D72638] text-[#201B1C] dark:text-[#E8DCC6] hover:text-white text-xs font-mono font-bold border border-[#DED6CE] dark:border-[#2A2A34] transition-colors shrink-0 cursor-pointer"
                 title="Copy email address"
               >
                 {copiedEmail ? (
@@ -1063,7 +1065,7 @@ export default function ContactSection({ onOpenResume }) {
                 className="flex items-center gap-2.5 pl-5 pr-3 py-2 bg-gradient-to-r from-[#ECE7E0] via-white to-[#ECE7E0] dark:from-[#16161B] dark:via-[#1E1E24] dark:to-[#16161B]"
               >
                 <div className="pr-2">
-                  <span className="block text-[9px] font-mono font-bold tracking-widest text-[#7E1C2A] dark:text-[#D8C7AD] uppercase">
+                  <span className="block text-xs font-mono font-bold tracking-widest text-[#7E1C2A] dark:text-[#D8C7AD] uppercase">
                     Dossier
                   </span>
                   <span className="block text-xs font-extrabold text-[#201B1C] dark:text-[#F8F8F8]">
@@ -1084,7 +1086,7 @@ export default function ContactSection({ onOpenResume }) {
                 <a
                   href={personalProfile.resumeLink}
                   download="Pratha_Vaibhav_More_Resume.pdf"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gradient-to-r from-[#C92336] to-[#7E1C2A] text-white text-[11px] font-mono font-bold hover:brightness-110 transition-all"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gradient-to-r from-[#C92336] to-[#7E1C2A] text-white text-xs font-mono font-bold hover:brightness-110 transition-all"
                   title="Download Resume PDF"
                 >
                   <Download className="w-3.5 h-3.5" />

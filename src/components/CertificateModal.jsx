@@ -83,7 +83,7 @@ export default function CertificateModal({ item, isOpen, onClose }) {
           )}
 
           <div className="mt-6 pt-4 border-t border-[#DED6CE] dark:border-[#2A2A34] flex items-center justify-between">
-            <span className="text-[11px] font-mono font-semibold text-[#6E6665] dark:text-[#A0A0A8]">
+            <span className="text-xs font-mono font-semibold text-[#6E6665] dark:text-[#A0A0A8]">
               {item.isPlaceholder ? "[Editable Record]" : "Verified Record"}
             </span>
             <a

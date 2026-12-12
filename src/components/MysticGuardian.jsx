@@ -176,7 +176,7 @@ export default function MysticGuardian({
         >
           {/* Exact Supplied Transparent Character Sticker (Aspect 3:4 / 768x1024 Preserved) */}
           <img
-            src="/images/mystic-guardian.png"
+            src="/images/mystic-guardian.webp"
             alt="Mystic Guardian — Royal Crimson Sorceress"
             className={`relative z-10 w-full h-full object-contain pointer-events-none drop-shadow-[0_12px_24px_rgba(11,11,14,0.55)] ${imgClassName}`}
             draggable={false}
@@ -337,7 +337,7 @@ export default function MysticGuardian({
               >
                 <X className="w-3 h-3" />
               </button>
-              <div className="inline-flex items-center gap-1.5 text-[9px] font-mono font-bold tracking-[0.22em] text-[#D8C7AD] uppercase mb-1">
+              <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold tracking-[0.22em] text-[#D8C7AD] uppercase mb-1">
                 <Sparkles className="w-3 h-3 text-[#C92336]" />
                 <span>HIDDEN GUARDIAN SEAL</span>
               </div>

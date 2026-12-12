@@ -89,7 +89,7 @@ export default function LoadingScreen({ onLoaded }) {
             />
           </div>
 
-          <div className="flex items-center justify-between w-60 max-w-[78vw] font-mono text-[11px] text-[#201B1C] dark:text-[#F8F8F8]">
+          <div className="flex items-center justify-between w-60 max-w-[78vw] font-mono text-xs text-[#201B1C] dark:text-[#F8F8F8]">
             <span className="flex items-center gap-1.5 font-bold tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C92336] dark:bg-[#D72638] animate-pulse" />
               INITIALIZING SIGNATURE CORE

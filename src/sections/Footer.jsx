@@ -127,7 +127,7 @@ export default function Footer({ onOpenTerminal, onOpenResume, onTriggerIntro })
               </button>
             </div>
 
-            <p className="text-[11px] font-mono text-[#6E6665] dark:text-[#A0A0A8] pt-2 font-medium">
+            <p className="text-xs font-mono text-[#6E6665] dark:text-[#A0A0A8] pt-2 font-medium">
               Designed with curiosity. Built with innovation.
             </p>
           </div>
@@ -138,7 +138,7 @@ export default function Footer({ onOpenTerminal, onOpenResume, onTriggerIntro })
           <div>
             © {currentYear} {personalProfile.name}. All rights reserved.
           </div>
-          <div className="flex items-center gap-2 text-[11px] font-bold text-[#201B1C] dark:text-[#F8F8F8]">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#201B1C] dark:text-[#F8F8F8]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C92336] dark:bg-[#D72638] animate-pulse" />
           </div>
         </div>

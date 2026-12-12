@@ -156,7 +156,7 @@ export default function TechMarquee() {
       {/* ======================================================== */}
       {/* 1. TOP TELEMETRY PROTOCOL READOUT                        */}
       {/* ======================================================== */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full shrink-0 relative z-10 flex items-center justify-between text-[10px] font-mono leading-none">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full shrink-0 relative z-10 flex items-center justify-between text-xs font-mono leading-none">
         {/* Left: Section Identity & System Status */}
         <div className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
@@ -239,12 +239,12 @@ export default function TechMarquee() {
                   }`} />
 
                   {/* Technology Name */}
-                  <span className="text-[11px] sm:text-xs font-mono font-bold tracking-tight text-[#201B1C] dark:text-[#F8F8F8] whitespace-nowrap">
+                  <span className="text-xs font-mono font-bold tracking-tight text-[#201B1C] dark:text-[#F8F8F8] whitespace-nowrap">
                     {item.name}
                   </span>
 
                   {/* Micro Category Tag */}
-                  <span className="text-[8.5px] font-mono px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/5 text-[#8E8685] dark:text-[#A0A0A8] border border-black/5 dark:border-white/5 uppercase font-semibold">
+                  <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/5 text-[#8E8685] dark:text-[#A0A0A8] border border-black/5 dark:border-white/5 uppercase font-semibold">
                     {item.category}
                   </span>
 
@@ -283,20 +283,20 @@ export default function TechMarquee() {
           />
 
           {/* Left Technical Track Anchor */}
-          <div className="relative z-10 hidden sm:flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#F5F2ED] dark:bg-[#0B0B0E] border border-[#DED6CE] dark:border-[#2A2A34] text-[9px] font-mono text-[#6E6665] dark:text-[#A0A0A8]">
+          <div className="relative z-10 hidden sm:flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#F5F2ED] dark:bg-[#0B0B0E] border border-[#DED6CE] dark:border-[#2A2A34] text-xs font-mono text-[#6E6665] dark:text-[#A0A0A8]">
             <span className="w-1 h-1 rounded-full bg-[#C92336] dark:bg-[#D72638]" />
             <span>TRACK 01 // EAST</span>
             <ArrowRight className="w-2.5 h-2.5 text-[#C92336] dark:text-[#D72638]" />
           </div>
 
           {/* Center Synchronization Node */}
-          <div className="relative z-10 flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#F5F2ED] dark:bg-[#0B0B0E] border border-[#C92336]/30 dark:border-[#D72638]/40 shadow-xs text-[9px] font-mono font-bold text-[#C92336] dark:text-[#E8DCC6]">
+          <div className="relative z-10 flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#F5F2ED] dark:bg-[#0B0B0E] border border-[#C92336]/30 dark:border-[#D72638]/40 shadow-xs text-xs font-mono font-bold text-[#C92336] dark:text-[#E8DCC6]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C92336] dark:bg-[#D72638] animate-ping" />
             <span>KINETIC FLOW SYNCHRONIZED</span>
           </div>
 
           {/* Right Technical Track Anchor */}
-          <div className="relative z-10 hidden sm:flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#F5F2ED] dark:bg-[#0B0B0E] border border-[#DED6CE] dark:border-[#2A2A34] text-[9px] font-mono text-[#6E6665] dark:text-[#A0A0A8]">
+          <div className="relative z-10 hidden sm:flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#F5F2ED] dark:bg-[#0B0B0E] border border-[#DED6CE] dark:border-[#2A2A34] text-xs font-mono text-[#6E6665] dark:text-[#A0A0A8]">
             <ArrowLeft className="w-2.5 h-2.5 text-[#7E1C2A] dark:text-[#8B1E2D]" />
             <span>TRACK 02 // WEST</span>
             <span className="w-1 h-1 rounded-full bg-[#7E1C2A] dark:bg-[#8B1E2D]" />
@@ -348,12 +348,12 @@ export default function TechMarquee() {
                   }`} />
 
                   {/* Technology Name */}
-                  <span className="text-[11px] sm:text-xs font-mono font-bold tracking-tight text-[#201B1C] dark:text-[#F8F8F8] whitespace-nowrap">
+                  <span className="text-xs font-mono font-bold tracking-tight text-[#201B1C] dark:text-[#F8F8F8] whitespace-nowrap">
                     {item.name}
                   </span>
 
                   {/* Micro Category Tag */}
-                  <span className="text-[8.5px] font-mono px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/5 text-[#8E8685] dark:text-[#A0A0A8] border border-black/5 dark:border-white/5 uppercase font-semibold">
+                  <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/5 text-[#8E8685] dark:text-[#A0A0A8] border border-black/5 dark:border-white/5 uppercase font-semibold">
                     {item.category}
                   </span>
                 </div>
@@ -367,7 +367,7 @@ export default function TechMarquee() {
       {/* ======================================================== */}
       {/* 3. BOTTOM TELEMETRY FOOTER                               */}
       {/* ======================================================== */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full shrink-0 relative z-10 flex items-center justify-between text-[9px] font-mono text-[#8E8685] dark:text-[#737380] leading-none pt-0.5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full shrink-0 relative z-10 flex items-center justify-between text-xs font-mono text-[#8E8685] dark:text-[#737380] leading-none pt-0.5">
         <div className="flex items-center gap-3">
           <span>HIGHWAY: CONTINUOUS 60FPS GPU</span>
           <span className="hidden sm:inline">•</span>

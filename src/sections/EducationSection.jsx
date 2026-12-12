@@ -92,7 +92,7 @@ export default function EducationSection() {
 
                       {/* Course / Curriculum Highlights */}
                       <div className="mt-4 pt-4 border-t border-[#DED6CE] dark:border-[#2A2A34]">
-                        <div className="text-[11px] font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8] uppercase tracking-wider mb-2">
+                        <div className="text-xs font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8] uppercase tracking-wider mb-2">
                           Key Curriculum & Competencies
                         </div>
                         <div className="flex flex-wrap gap-1.5">

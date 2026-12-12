@@ -68,7 +68,7 @@ export default function Navbar({ activeSection, onToggleTerminal, theme, onToggl
                 {personalProfile.name}
                 <span className="w-1.5 h-1.5 rounded-full bg-[#C92336] dark:bg-[#D72638] animate-pulse shrink-0" />
               </span>
-              <span className="text-[10px] font-mono font-semibold text-[#C92336] dark:text-[#D72638] tracking-wider uppercase">
+              <span className="text-xs font-mono font-semibold text-[#C92336] dark:text-[#D72638] tracking-wider uppercase">
                 AI / ML ENGINEER
               </span>
             </div>
@@ -133,7 +133,7 @@ export default function Navbar({ activeSection, onToggleTerminal, theme, onToggl
               <span className="hidden sm:inline text-xs">
                 terminal
               </span>
-              <kbd className="hidden lg:inline text-[9px] bg-[#C92336]/10 dark:bg-[#D72638]/20 px-1.5 py-0.5 rounded text-[#C92336] dark:text-[#E8DCC6] font-mono">
+              <kbd className="hidden lg:inline text-xs bg-[#C92336]/10 dark:bg-[#D72638]/20 px-1.5 py-0.5 rounded text-[#C92336] dark:text-[#E8DCC6] font-mono">
                 &gt;_
               </kbd>
             </button>

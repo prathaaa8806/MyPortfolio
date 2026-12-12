@@ -263,7 +263,7 @@ export default function CertificateViewerModal({ certificate, certificates, isOp
 
                 {certificate.keyHighlights && certificate.keyHighlights.length > 0 && (
                   <div className="mt-4 pt-3 border-t border-[#DED6CE] dark:border-[#2A2A34]">
-                    <div className="text-[11px] font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8] uppercase tracking-wider mb-2">
+                    <div className="text-xs font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8] uppercase tracking-wider mb-2">
                       Key Competencies & Highlights:
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -284,7 +284,7 @@ export default function CertificateViewerModal({ certificate, certificates, isOp
           {/* Bottom Bar: Thumbnails Navigation Strip */}
           {totalCount > 1 && (
             <div className="px-5 py-3 border-t border-[#DED6CE] dark:border-[#2A2A34] bg-[#ECE7E0] dark:bg-[#16161B] flex items-center justify-between overflow-x-auto gap-3">
-              <span className="text-[11px] font-mono font-bold text-[#6E6665] dark:text-[#A0A0A8] shrink-0 hidden sm:inline">
+              <span className="text-xs font-mono font-bold text-[#6E6665] dark:text-[#A0A0A8] shrink-0 hidden sm:inline">
                 Certificates Gallery:
               </span>
               <div className="flex items-center gap-2 overflow-x-auto py-1">

@@ -481,7 +481,7 @@ export default function SkillsSection({ onSelectProject }) {
                   className="absolute inset-0 z-20 flex flex-col items-center justify-end pb-10 sm:pb-14 px-4 pointer-events-none"
                 >
                   <div className="pointer-events-auto flex flex-col items-center text-center gap-3">
-                    <span className="text-[10px] sm:text-xs font-mono font-bold tracking-[0.26em] text-[#E8DCC6] uppercase bg-[#0B0B0E]/65 backdrop-blur-md px-3.5 py-1 rounded-full border border-[#D8C7AD]/30">
+                    <span className="text-xs font-mono font-bold tracking-[0.26em] text-[#E8DCC6] uppercase bg-[#0B0B0E]/65 backdrop-blur-md px-3.5 py-1 rounded-full border border-[#D8C7AD]/30">
                       ARCHITECTURAL GALLERY ENTRANCE
                     </span>
 
@@ -511,7 +511,7 @@ export default function SkillsSection({ onSelectProject }) {
                   exit={{ opacity: 0 }}
                   className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 pointer-events-none"
                 >
-                  <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0B0B0E]/75 backdrop-blur-md border border-[#E8DCC6]/30 text-[11px] font-mono font-bold tracking-[0.2em] text-[#E8DCC6] uppercase whitespace-nowrap">
+                  <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0B0B0E]/75 backdrop-blur-md border border-[#E8DCC6]/30 text-xs font-mono font-bold tracking-[0.2em] text-[#E8DCC6] uppercase whitespace-nowrap">
                     <Sparkles className="w-3.5 h-3.5 text-[#D72638] animate-pulse" />
                     <span>ENTERING EXHIBITION HALL...</span>
                   </div>
@@ -524,7 +524,7 @@ export default function SkillsSection({ onSelectProject }) {
             {/* -------------------------------------------------------- */}
             {isInsideMuseum && (
               <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-3 pointer-events-none">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0B0B0E]/75 backdrop-blur-md border border-[#E8DCC6]/20 text-[10px] sm:text-xs font-mono text-[#E8DCC6]">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0B0B0E]/75 backdrop-blur-md border border-[#E8DCC6]/20 text-xs font-mono text-[#E8DCC6]">
                   <span className="w-2 h-2 rounded-full bg-[#D72638] animate-pulse" />
                   <span className="font-bold tracking-wider">
                     {activeZone
@@ -534,7 +534,7 @@ export default function SkillsSection({ onSelectProject }) {
                 </div>
 
                 {hoveredZone && hoveredZone.id !== activeZoneId && (
-                  <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#C92336]/90 backdrop-blur-md border border-[#E8DCC6]/35 text-[11px] font-mono font-bold text-white shadow-lg">
+                  <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#C92336]/90 backdrop-blur-md border border-[#E8DCC6]/35 text-xs font-mono font-bold text-white shadow-lg">
                     <span>ZONE {hoveredZone.number}: {hoveredZone.title}</span>
                     <span className="opacity-80">• Click to Inspect</span>
                   </div>
@@ -566,7 +566,7 @@ export default function SkillsSection({ onSelectProject }) {
                           {React.createElement(activeZone.icon, { className: 'w-4 h-4 text-[#D72638]' })}
                         </div>
                         <div>
-                          <div className="text-[10px] font-mono font-bold tracking-widest text-[#D8C7AD]">
+                          <div className="text-xs font-mono font-bold tracking-widest text-[#D8C7AD]">
                             ZONE {activeZone.number} // {activeZone.installation.toUpperCase()}
                           </div>
                           <h3 className="text-base sm:text-lg font-extrabold font-display text-white tracking-tight">
@@ -600,7 +600,7 @@ export default function SkillsSection({ onSelectProject }) {
                             key={tech.name}
                             type="button"
                             onClick={() => setSelectedTechName(tech.name)}
-                            className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition-all cursor-pointer border ${
+                            className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer border ${
                               isSelected
                                 ? 'bg-[#C92336] text-white border-[#E8DCC6]/50 shadow-sm'
                                 : 'bg-[#1E1E24] text-[#E8DCC6] border-[#2A2A34] hover:border-[#D72638]/60'
@@ -615,7 +615,7 @@ export default function SkillsSection({ onSelectProject }) {
                     {/* Selected Technology Concise Spec */}
                     {activeTechObj && (
                       <div className="p-3 rounded-xl bg-[#0B0B0E]/80 border border-[#2A2A34] space-y-1">
-                        <div className="text-[11px] font-mono font-bold text-[#D72638]">
+                        <div className="text-xs font-mono font-bold text-[#D72638]">
                           {activeTechObj.name}
                         </div>
                         <p className="text-xs text-[#A0A0A8] leading-relaxed">
@@ -629,7 +629,7 @@ export default function SkillsSection({ onSelectProject }) {
                       <button
                         type="button"
                         onClick={handleBackToAtrium}
-                        className="text-[11px] font-mono font-bold text-[#D8C7AD] hover:text-white transition-colors cursor-pointer"
+                        className="text-xs font-mono font-bold text-[#D8C7AD] hover:text-white transition-colors cursor-pointer"
                       >
                         ← All Zones
                       </button>
@@ -673,7 +673,7 @@ export default function SkillsSection({ onSelectProject }) {
                 >
                   <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/10">
                     <div>
-                      <div className="text-[10px] font-mono font-bold tracking-widest text-[#D8C7AD] uppercase">
+                      <div className="text-xs font-mono font-bold tracking-widest text-[#D8C7AD] uppercase">
                         DEDICATED EXHIBITION WING // VERIFIED PORTFOLIO WORKS
                       </div>
                       <h3 className="text-lg sm:text-xl font-extrabold font-display text-white">
@@ -698,19 +698,19 @@ export default function SkillsSection({ onSelectProject }) {
                         className="group p-4 rounded-2xl bg-[#1A1A21]/90 hover:bg-[#211A1E] border border-[#2A2A34] hover:border-[#D72638] transition-all cursor-pointer flex flex-col justify-between space-y-3"
                       >
                         <div>
-                          <div className="flex items-center justify-between text-[10px] font-mono text-[#D8C7AD] mb-1">
+                          <div className="flex items-center justify-between text-xs font-mono text-[#D8C7AD] mb-1">
                             <span>{proj.badgeNumber}</span>
                             <ArrowUpRight className="w-3.5 h-3.5 text-[#D72638] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                           </div>
                           <h4 className="text-sm font-extrabold text-white group-hover:text-[#D72638] transition-colors">
                             {proj.title}
                           </h4>
-                          <p className="text-[11px] text-[#A0A0A8] mt-1 line-clamp-2">
+                          <p className="text-xs text-[#A0A0A8] mt-1 line-clamp-2">
                             {proj.shortDescription}
                           </p>
                         </div>
 
-                        <div className="flex items-center justify-between pt-2 border-t border-white/10 text-[10px] font-mono">
+                        <div className="flex items-center justify-between pt-2 border-t border-white/10 text-xs font-mono">
                           <span className="text-[#E8DCC6] font-bold">Open Details</span>
                           {proj.modalData?.githubUrl && (
                             <a
@@ -729,7 +729,7 @@ export default function SkillsSection({ onSelectProject }) {
                     ))}
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] font-mono text-[#A0A0A8]">
+                  <div className="flex items-center justify-between text-xs font-mono text-[#A0A0A8]">
                     <span>Synced directly with Things I've Built (#projects)</span>
                     <a
                       href="#projects"
@@ -757,7 +757,7 @@ export default function SkillsSection({ onSelectProject }) {
                       key={zone.id}
                       type="button"
                       onClick={() => handleSelectZone(zone.id)}
-                      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-[11px] font-mono font-bold shrink-0 backdrop-blur-md border transition-all cursor-pointer ${
+                      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-bold shrink-0 backdrop-blur-md border transition-all cursor-pointer ${
                         isActive
                           ? 'bg-gradient-to-r from-[#C92336] to-[#7E1C2A] text-white border-[#E8DCC6]/50 shadow-lg'
                           : 'bg-[#121218]/80 text-[#E8DCC6] border-white/15 hover:border-[#D72638]/70 hover:bg-[#1B1B24]/90'
@@ -818,7 +818,7 @@ export default function SkillsSection({ onSelectProject }) {
                       {zone.technologies.map((t) => (
                         <span
                           key={t.name}
-                          className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#0E0E13] text-[#E8DCC6] border border-[#2A2A34]"
+                          className="px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-[#0E0E13] text-[#E8DCC6] border border-[#2A2A34]"
                         >
                           {t.name}
                         </span>

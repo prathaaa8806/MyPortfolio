@@ -661,7 +661,7 @@ export const certificatesData = [
     statusBadge: "Published & Peer-Reviewed",
     description: "Certificate of Publication certifying that Pratha More contributed as author to the research paper titled 'AUREVIX: A SMART GESTURE-CONTROLLED CENTER WITH MULTI-MODE RECOGNITION AND VOICE INPUT FOR HUMAN-COMPUTER INTERACTION', published in Vol 14, Issue 3, March 2026 (Impact Factor: 7.08, DOI: 10.21474/IJAR01).",
     previewImage: "/certificates/research-paper-certificate.jpg",
-    fileUrl: "/certificates/certificate (1).pdf",
+    fileUrl: "/certificates/research-paper-certificate-2.pdf",
     fileType: "pdf",
     dimensions: "Landscape",
     keyHighlights: [

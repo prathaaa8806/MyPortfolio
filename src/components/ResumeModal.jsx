@@ -53,7 +53,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                 <h3 className="text-sm sm:text-base font-extrabold text-[#201B1C] dark:text-[#F8F8F8]">
                   Resume
                 </h3>
-                <span className="text-[11px] font-mono text-[#C92336] dark:text-[#D72638]">
+                <span className="text-xs font-mono text-[#C92336] dark:text-[#D72638]">
                   Pratha Vaibhav More • AI & ML Engineer
                 </span>
               </div>
@@ -107,7 +107,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                 <div className="text-xs sm:text-sm font-bold text-[#C92336] tracking-wide">
                   AI & ML Student | Aspiring AI Engineer | Full Stack Developer
                 </div>
-                <div className="text-[11px] font-mono text-[#6E6665] leading-relaxed">
+                <div className="text-xs font-mono text-[#6E6665] leading-relaxed">
                   <span>+91 9423470792 / +91 8830872371</span>
                   <span className="mx-2 text-[#DED6CE]">|</span>
                   <a
@@ -205,14 +205,14 @@ export default function ResumeModal({ isOpen, onClose }) {
                 <div className="space-y-1">
                   <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 text-xs sm:text-sm font-bold text-[#201B1C]">
                     <span>CSISM Technologies — Web Development Intern</span>
-                    <span className="text-[#C92336] font-mono text-[11px] sm:text-xs">
+                    <span className="text-[#C92336] font-mono text-xs">
                       2 June 2025 – 2 September 2025
                     </span>
                   </div>
-                  <div className="text-[11px] text-[#6E6665]">
+                  <div className="text-xs text-[#6E6665]">
                     <span className="font-semibold text-[#201B1C]">Technologies:</span> HTML, CSS, JavaScript, SQL, PHP
                   </div>
-                  <div className="text-[11px] text-[#6E6665] leading-snug">
+                  <div className="text-xs text-[#6E6665] leading-snug">
                     <span className="font-semibold text-[#201B1C]">Address:</span> B/102, Ambo Patil Estate, Above Canara Bank, Tirupati Nagar Phase-I, Virar West, Mumbai, Maharashtra 401303
                   </div>
                 </div>
@@ -227,14 +227,14 @@ export default function ResumeModal({ isOpen, onClose }) {
                   <div>
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 text-xs sm:text-sm font-bold text-[#201B1C]">
                       <span>B.Tech in Artificial Intelligence and Machine Learning</span>
-                      <span className="text-[#C92336] font-mono text-[11px] sm:text-xs">
+                      <span className="text-[#C92336] font-mono text-xs">
                         Currently Second Year
                       </span>
                     </div>
                     <div className="text-xs text-[#C92336] font-semibold">
                       S.T. John College of Engineering and Management, Palghar
                     </div>
-                    <div className="text-[11px] text-[#6E6665] mt-0.5">
+                    <div className="text-xs text-[#6E6665] mt-0.5">
                       Focus: Machine Learning Fundamentals, Neural Reasoning, Algorithms, Intelligent Systems
                     </div>
                   </div>
@@ -242,14 +242,14 @@ export default function ResumeModal({ isOpen, onClose }) {
                   <div>
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 text-xs sm:text-sm font-bold text-[#201B1C]">
                       <span>Diploma in Computer Engineering</span>
-                      <span className="text-[#7E1C2A] font-mono text-[11px] sm:text-xs">
+                      <span className="text-[#7E1C2A] font-mono text-xs">
                         Completed (2024–2026)
                       </span>
                     </div>
                     <div className="text-xs text-[#C92336] font-semibold">
                       S.T. John College of Engineering and Management, Palghar
                     </div>
-                    <div className="text-[11px] text-[#6E6665] mt-0.5">
+                    <div className="text-xs text-[#6E6665] mt-0.5">
                       Coursework: Software Engineering, Computer Graphics, Operating Systems, Database Management (MySQL)
                     </div>
                   </div>
@@ -257,11 +257,11 @@ export default function ResumeModal({ isOpen, onClose }) {
                   <div>
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 text-xs sm:text-sm font-bold text-[#201B1C]">
                       <span>12th CBSE Board (Science)</span>
-                      <span className="text-[#C92336] font-mono text-[11px] sm:text-xs">
+                      <span className="text-[#C92336] font-mono text-xs">
                         Completed (2024)
                       </span>
                     </div>
-                    <div className="text-[11px] text-[#6E6665]">
+                    <div className="text-xs text-[#6E6665]">
                       S.T. John International School, Palghar
                     </div>
                   </div>
@@ -269,11 +269,11 @@ export default function ResumeModal({ isOpen, onClose }) {
                   <div>
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 text-xs sm:text-sm font-bold text-[#201B1C]">
                       <span>10th CBSE Board</span>
-                      <span className="text-[#7E1C2A] font-mono text-[11px] sm:text-xs">
+                      <span className="text-[#7E1C2A] font-mono text-xs">
                         Completed (2022)
                       </span>
                     </div>
-                    <div className="text-[11px] text-[#6E6665]">
+                    <div className="text-xs text-[#6E6665]">
                       S.T. John International School, Palghar
                     </div>
                   </div>
@@ -290,14 +290,14 @@ export default function ResumeModal({ isOpen, onClose }) {
                     <span>
                       AUREVIX: A Smart Gesture-Controlled Center with Multi-Mode Recognition and Voice Input for Human-Computer Interaction
                     </span>
-                    <span className="text-[#C92336] font-mono text-[11px] sm:text-xs shrink-0">
+                    <span className="text-[#C92336] font-mono text-xs shrink-0">
                       7 March 2026
                     </span>
                   </div>
                   <div className="text-xs font-semibold text-[#7E1C2A]">
                     Role: Co-Author <span className="mx-1.5 text-[#DED6CE]">|</span> Journal: International Journal of Advanced Research (IJAR)
                   </div>
-                  <div className="text-[11px] text-[#6E6665] font-mono">
+                  <div className="text-xs text-[#6E6665] font-mono">
                     Volume 14, Issue 03, Pages 603–615 <span className="mx-1.5 text-[#DED6CE]">|</span> DOI: 10.21474/IJAR01/22977
                   </div>
                 </div>
@@ -312,7 +312,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                   <div>
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 text-xs sm:text-sm font-bold text-[#201B1C]">
                       <span>Aurevix – Real-Time AI Gesture Recognition Interface</span>
-                      <span className="text-[11px] font-mono text-[#C92336]">
+                      <span className="text-xs font-mono text-[#C92336]">
                         Python, OpenCV, MediaPipe, PySide6
                       </span>
                     </div>
@@ -329,7 +329,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                   <div>
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 text-xs sm:text-sm font-bold text-[#201B1C]">
                       <span>EDITH – AI-Powered Queue & Crowd Prediction System</span>
-                      <span className="text-[11px] font-mono text-[#C92336]">
+                      <span className="text-xs font-mono text-[#C92336]">
                         Python, Machine Learning, Streamlit
                       </span>
                     </div>
@@ -346,7 +346,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                   <div>
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 text-xs sm:text-sm font-bold text-[#201B1C]">
                       <span>AcreMatrix – AI-Powered Real Estate Valuation System</span>
-                      <span className="text-[11px] font-mono text-[#C92336]">
+                      <span className="text-xs font-mono text-[#C92336]">
                         React, Node.js, Express, MongoDB, Ollama
                       </span>
                     </div>
@@ -363,7 +363,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                   <div>
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 text-xs sm:text-sm font-bold text-[#201B1C]">
                       <span>Loop of Legends – RPG Web Game Platform</span>
-                      <span className="text-[11px] font-mono text-[#C92336]">
+                      <span className="text-xs font-mono text-[#C92336]">
                         JavaScript, Canvas, CSS3, LocalStorage
                       </span>
                     </div>

@@ -79,7 +79,7 @@ export default function SectionTransitionFX() {
                   }}
                 />
                 <img
-                  src="/images/mystic-guardian.png"
+                  src="/images/mystic-guardian.webp"
                   alt=""
                   className="relative w-full h-full object-contain drop-shadow-[0_6px_18px_rgba(201,35,54,0.4)]"
                   draggable={false}

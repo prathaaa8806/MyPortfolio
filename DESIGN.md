@@ -92,5 +92,5 @@
 
 - **Icon set:** `lucide-react` exclusively (no raw emoji as UI icons).
 - **Brand Mark:** `SignatureCoreLogo` (`public/brand/pm-signature-core-compact.svg` & `master.svg`, `public/favicon.svg`).
-- **Identity & Character Assets:** Real personal portrait (`public/images/pratha-portrait.png`) inside Cognitive Harmony capsule; Mystic Guardian sticker (`public/images/mystic-guardian.png`) with transparent compositing.
+- **Identity & Character Assets:** Real personal portrait (`public/images/pratha-portrait.webp`) inside Cognitive Harmony capsule; Mystic Guardian sticker (`public/images/mystic-guardian.webp`) with transparent compositing.
 - **Interactive 3D Engines:** Three.js scenes (`GenesisSceneEngine`, `Hero3DOrb`, `TechMuseumEngine`, `TrolleySceneEngine`) that pause when offscreen and respect `prefers-reduced-motion`.

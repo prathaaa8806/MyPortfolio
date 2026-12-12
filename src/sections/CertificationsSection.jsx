@@ -51,7 +51,7 @@ export default function CertificationsSection() {
                   {item.issuer}
                 </div>
 
-                <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[#718078] dark:text-[#A8B9AD] mt-2">
+                <div className="flex items-center gap-1.5 text-xs font-mono font-semibold text-[#718078] dark:text-[#A8B9AD] mt-2">
                   <Calendar className="w-3 h-3 text-[#D6B875]" />
                   <span>{item.date}</span>
                 </div>
@@ -62,7 +62,7 @@ export default function CertificationsSection() {
               </div>
 
               <div className="mt-6 pt-4 border-t border-[#DCE5DE] dark:border-[#30443B] flex items-center justify-between">
-                <span className="text-[11px] font-mono font-bold text-[#718078] dark:text-[#A8B9AD] group-hover:text-[#286B53] dark:group-hover:text-[#D6B875] transition-colors flex items-center gap-1">
+                <span className="text-xs font-mono font-bold text-[#718078] dark:text-[#A8B9AD] group-hover:text-[#286B53] dark:group-hover:text-[#D6B875] transition-colors flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#286B53] dark:text-[#55A887]" />
                   View Preview
                 </span>

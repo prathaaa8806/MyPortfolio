@@ -53,7 +53,7 @@ function FuturisticMaglevTrain({ isDark, isPaused, onClick }) {
 
         {/* Train ID Tag */}
         <span 
-          className="text-[9px] font-mono font-extrabold tracking-wider uppercase mr-1"
+          className="text-xs font-mono font-extrabold tracking-wider uppercase mr-1"
           style={{ color: isDark ? '#E8DCC6' : '#201B1C' }}
         >
           EXP-01
@@ -236,7 +236,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
 
           {/* Route Telemetry Bar */}
           <div 
-            className="px-5 sm:px-7 py-3 border-b flex flex-wrap items-center justify-between gap-3 text-[10px] sm:text-[11px] font-mono"
+            className="px-5 sm:px-7 py-3 border-b flex flex-wrap items-center justify-between gap-3 text-xs font-mono"
             style={{ borderColor: subtleBorder }}
           >
             <div className="flex items-center gap-2">
@@ -258,7 +258,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
               }}
             >
               <span className="w-2 h-2 rounded-full animate-ping" style={{ backgroundColor: primaryRed }} />
-              <span className="font-bold text-[10px] sm:text-[11px]">
+              <span className="font-bold text-xs">
                 CLICK TRAIN TO OPEN DOSSIER
               </span>
             </div>
@@ -339,10 +339,10 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                   />
                 </div>
                 <div className="text-center mt-2.5">
-                  <span className="block text-[9px] font-mono font-bold uppercase tracking-wider" style={{ color: secondaryText }}>
+                  <span className="block text-xs font-mono font-bold uppercase tracking-wider" style={{ color: secondaryText }}>
                     STATION 00
                   </span>
-                  <span className="block text-[11px] font-extrabold whitespace-nowrap" style={{ color: primaryText }}>
+                  <span className="block text-xs font-extrabold whitespace-nowrap" style={{ color: primaryText }}>
                     FOUNDATION
                   </span>
                 </div>
@@ -381,7 +381,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
 
                 <div className="text-center mt-3">
                   <span 
-                    className="inline-block px-2 py-0.5 rounded text-[8px] sm:text-[9px] font-mono font-bold uppercase tracking-wider mb-0.5 shadow-sm"
+                    className="inline-block px-2 py-0.5 rounded text-xs font-mono font-bold uppercase tracking-wider mb-0.5 shadow-sm"
                     style={{ backgroundColor: isDark ? '#8B1E2D' : '#7E1C2A', color: '#FFFFFF' }}
                   >
                     CONFIRMED STATION
@@ -389,7 +389,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                   <span className="block text-xs sm:text-sm font-extrabold whitespace-nowrap group-hover:underline" style={{ color: primaryText }}>
                     CSISM TECHNOLOGIES
                   </span>
-                  <span className="block text-[10px] font-mono font-semibold" style={{ color: secondaryText }}>
+                  <span className="block text-xs font-mono font-semibold" style={{ color: secondaryText }}>
                     Virar, Maharashtra
                   </span>
                 </div>
@@ -410,10 +410,10 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                   />
                 </div>
                 <div className="text-center mt-2.5">
-                  <span className="block text-[9px] font-mono font-bold uppercase tracking-wider" style={{ color: secondaryText }}>
+                  <span className="block text-xs font-mono font-bold uppercase tracking-wider" style={{ color: secondaryText }}>
                     NEXT TERMINAL
                   </span>
-                  <span className="block text-[11px] font-extrabold whitespace-nowrap" style={{ color: primaryText }}>
+                  <span className="block text-xs font-extrabold whitespace-nowrap" style={{ color: primaryText }}>
                     AI/ML FRONTIER
                   </span>
                 </div>
@@ -430,7 +430,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
               >
                 {/* Floating Interactive Callout Badge */}
                 <motion.div
-                  className="absolute -top-11 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-full text-[9px] font-mono font-bold whitespace-nowrap border shadow-lg flex items-center gap-1.5 cursor-pointer"
+                  className="absolute -top-11 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-full text-xs font-mono font-bold whitespace-nowrap border shadow-lg flex items-center gap-1.5 cursor-pointer"
                   onClick={handleOpenDossier}
                   animate={{ y: [0, -3, 0] }}
                   transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
@@ -458,7 +458,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
 
           {/* Bottom Railway Status Footer */}
           <div 
-            className="px-5 sm:px-7 py-2.5 border-t flex items-center justify-between text-[10px] font-mono"
+            className="px-5 sm:px-7 py-2.5 border-t flex items-center justify-between text-xs font-mono"
             style={{ borderColor: subtleBorder, backgroundColor: surfaceBg }}
           >
             <span style={{ color: secondaryText }}>
@@ -529,7 +529,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                     <Train className="w-4 h-4" />
                   </div>
                   <div className="truncate">
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono">
+                    <div className="flex items-center gap-1.5 text-xs font-mono">
                       <span className="font-bold uppercase tracking-wider" style={{ color: primaryRed }}>
                         STATION 01 // DOSSIER
                       </span>
@@ -584,7 +584,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                     </div>
 
                     <div 
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-mono font-bold self-start sm:self-auto border"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono font-bold self-start sm:self-auto border"
                       style={{
                         backgroundColor: cardBg,
                         borderColor: primaryRed,
@@ -604,7 +604,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                     >
                       <Clock className="w-3.5 h-3.5 shrink-0" style={{ color: primaryRed }} />
                       <div>
-                        <div className="text-[9px] uppercase tracking-wider font-bold" style={{ color: secondaryText }}>Duration</div>
+                        <div className="text-xs uppercase tracking-wider font-bold" style={{ color: secondaryText }}>Duration</div>
                         <div className="font-extrabold" style={{ color: primaryText }}>12 WEEKS</div>
                       </div>
                     </div>
@@ -615,8 +615,8 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                     >
                       <Calendar className="w-3.5 h-3.5 shrink-0" style={{ color: primaryRed }} />
                       <div>
-                        <div className="text-[9px] uppercase tracking-wider font-bold" style={{ color: secondaryText }}>Period</div>
-                        <div className="font-bold text-[11px]" style={{ color: primaryText }}>02 JUNE – 02 SEPT 2025</div>
+                        <div className="text-xs uppercase tracking-wider font-bold" style={{ color: secondaryText }}>Period</div>
+                        <div className="font-bold text-xs" style={{ color: primaryText }}>02 JUNE – 02 SEPT 2025</div>
                       </div>
                     </div>
 
@@ -626,8 +626,8 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                     >
                       <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: primaryRed }} />
                       <div>
-                        <div className="text-[9px] uppercase tracking-wider font-bold" style={{ color: secondaryText }}>Location</div>
-                        <div className="font-bold text-[11px]" style={{ color: primaryText }}>VIRAR, MAHARASHTRA</div>
+                        <div className="text-xs uppercase tracking-wider font-bold" style={{ color: secondaryText }}>Location</div>
+                        <div className="font-bold text-xs" style={{ color: primaryText }}>VIRAR, MAHARASHTRA</div>
                       </div>
                     </div>
                   </div>
@@ -637,14 +637,14 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                     className="pt-2 border-t flex flex-wrap items-center gap-1.5 text-xs font-mono"
                     style={{ borderColor: subtleBorder }}
                   >
-                    <span className="text-[10px] font-bold uppercase tracking-wider mr-1 flex items-center gap-1" style={{ color: secondaryText }}>
+                    <span className="text-xs font-bold uppercase tracking-wider mr-1 flex items-center gap-1" style={{ color: secondaryText }}>
                       <Code2 className="w-3 h-3" style={{ color: primaryRed }} />
                       <span>Stack:</span>
                     </span>
                     {(exp.technologies || ["HTML", "CSS", "JavaScript", "SQL", "PHP"]).map((tech, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 rounded text-[11px] font-mono font-bold border"
+                        className="px-2 py-0.5 rounded text-xs font-mono font-bold border"
                         style={{
                           backgroundColor: cardBg,
                           borderColor: isDark ? '#D72638' : '#C92336',
@@ -681,7 +681,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5" style={{ color: secondaryText }}>
-                        <span className="text-[10px] font-mono font-bold">
+                        <span className="text-xs font-mono font-bold">
                           {expandedAccordion === 'training' ? "COLLAPSE" : "EXPAND"}
                         </span>
                         <motion.div
@@ -713,7 +713,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                             ].map((point, idx) => (
                               <div
                                 key={idx}
-                                className="flex items-start gap-2 p-2 rounded-lg border text-[11px] font-medium leading-relaxed"
+                                className="flex items-start gap-2 p-2 rounded-lg border text-xs font-medium leading-relaxed"
                                 style={{
                                   backgroundColor: cardBg,
                                   borderColor: subtleBorder,
@@ -751,7 +751,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5" style={{ color: secondaryText }}>
-                        <span className="text-[10px] font-mono font-bold">
+                        <span className="text-xs font-mono font-bold">
                           {expandedAccordion === 'project' ? "COLLAPSE" : "EXPAND"}
                         </span>
                         <motion.div
@@ -775,7 +775,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                           <div className="p-3 pt-0 border-t space-y-2.5" style={{ borderColor: subtleBorder }}>
                             <div className="flex items-center gap-2 pt-1">
                               <span 
-                                className="px-2 py-0.5 rounded text-[10px] font-mono font-bold"
+                                className="px-2 py-0.5 rounded text-xs font-mono font-bold"
                                 style={{ backgroundColor: isDark ? '#8B1E2D' : '#7E1C2A', color: '#FFFFFF' }}
                               >
                                 Internship Project
@@ -785,7 +785,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                               </span>
                             </div>
 
-                            <p className="text-[11px] leading-relaxed" style={{ color: secondaryText }}>
+                            <p className="text-xs leading-relaxed" style={{ color: secondaryText }}>
                               {project.description || "A web-based RPG gaming project developed during the 12-week Web Development Training Internship at CSISM Technologies."}
                             </p>
 
@@ -793,7 +793,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                               {(project.technologies || ["JavaScript", "HTML5 Canvas", "CSS3", "LocalStorage"]).map((tech, tIdx) => (
                                 <span
                                   key={tIdx}
-                                  className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold border"
+                                  className="px-2 py-0.5 rounded text-xs font-mono font-semibold border"
                                   style={{
                                     backgroundColor: cardBg,
                                     borderColor: subtleBorder,
@@ -844,7 +844,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5" style={{ color: secondaryText }}>
-                        <span className="text-[10px] font-mono font-bold">
+                        <span className="text-xs font-mono font-bold">
                           {expandedAccordion === 'certificate' ? "COLLAPSE" : "EXPAND"}
                         </span>
                         <motion.div
@@ -889,7 +889,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
                                 <div style={{ color: secondaryText }}>
                                   Issuer: <strong style={{ color: primaryText }}>{certificate.issuer || "CSISM Technologies"}</strong>
                                 </div>
-                                <div className="text-[11px]" style={{ color: secondaryText }}>
+                                <div className="text-xs" style={{ color: secondaryText }}>
                                   {certificate.referenceNumber || "Ref: Int/100/2025"} • {certificate.date || "1st September 2025"}
                                 </div>
 
@@ -934,7 +934,7 @@ export default function ExperienceSection({ onSelectCertificate, theme: propThem
 
               {/* Window Footer */}
               <div 
-                className="px-4 sm:px-6 py-2.5 border-t flex items-center justify-between text-[10px] font-mono shrink-0"
+                className="px-4 sm:px-6 py-2.5 border-t flex items-center justify-between text-xs font-mono shrink-0"
                 style={{
                   backgroundColor: surfaceBg,
                   borderColor: subtleBorder,

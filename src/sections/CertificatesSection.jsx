@@ -99,7 +99,7 @@ export default function CertificatesSection({ onSelectCertificate }) {
           <div className="relative w-full">
             {/* Minimal Top HUD Row */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-1">
-              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-wider text-[#6E6665] dark:text-[#A0A0A8]">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-wider text-[#6E6665] dark:text-[#A0A0A8]">
                 <Move3d className="w-3.5 h-3.5 text-[#8B1E2D] dark:text-[#D8C7AD]" />
                 <span>DRAG TO ROTATE • SELECT CERTIFICATE TO OPEN</span>
               </div>
@@ -107,7 +107,7 @@ export default function CertificatesSection({ onSelectCertificate }) {
               <button
                 type="button"
                 onClick={handleResetView}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-[#1A1314]/85 border border-[#D8C7AD]/70 dark:border-[#D8C7AD]/30 hover:border-[#8B1E2D] dark:hover:border-[#D8C7AD] text-[11px] font-mono font-bold text-[#201B1C] dark:text-[#E8DCC6] hover:text-[#7E1C2A] dark:hover:text-[#F5EFE6] transition-colors cursor-pointer backdrop-blur-sm"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-[#1A1314]/85 border border-[#D8C7AD]/70 dark:border-[#D8C7AD]/30 hover:border-[#8B1E2D] dark:hover:border-[#D8C7AD] text-xs font-mono font-bold text-[#201B1C] dark:text-[#E8DCC6] hover:text-[#7E1C2A] dark:hover:text-[#F5EFE6] transition-colors cursor-pointer backdrop-blur-sm"
                 title="Reset 3D viewing angle"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -133,14 +133,14 @@ export default function CertificatesSection({ onSelectCertificate }) {
                     transition={{ duration: 0.16 }}
                     className="pointer-events-none absolute top-3 inset-x-0 mx-auto w-fit max-w-[92%] z-20 px-4 py-2.5 rounded-2xl bg-[#F5EFE6]/95 dark:bg-[#1A1314]/95 border border-[#D8C7AD] dark:border-[#D8C7AD]/55 shadow-xl backdrop-blur-md flex items-center gap-3"
                   >
-                    <span className="px-2 py-0.5 rounded-md bg-[#8B1E2D] dark:bg-[#7E1C2A] text-[#F5EDE0] border border-[#D8C7AD]/40 font-mono text-[10px] font-bold shrink-0">
+                    <span className="px-2 py-0.5 rounded-md bg-[#8B1E2D] dark:bg-[#7E1C2A] text-[#F5EDE0] border border-[#D8C7AD]/40 font-mono text-xs font-bold shrink-0">
                       {hoveredCert.badgeNumber}
                     </span>
                     <div className="min-w-0">
                       <div className="text-xs sm:text-sm font-extrabold text-[#201B1C] dark:text-[#F5EFE6] truncate">
                         {hoveredCert.title}
                       </div>
-                      <div className="text-[10px] font-mono text-[#6E6665] dark:text-[#D8C7AD]/85 truncate">
+                      <div className="text-xs font-mono text-[#6E6665] dark:text-[#D8C7AD]/85 truncate">
                         {hoveredCert.category} • Click to extract &amp; view
                       </div>
                     </div>
@@ -150,7 +150,7 @@ export default function CertificatesSection({ onSelectCertificate }) {
             </div>
 
             {/* Minimal Bottom HUD Micro-Interface */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-[11px] font-mono">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs font-mono">
               <div className="flex items-center gap-2.5 text-[#6E6665] dark:text-[#A0A0A8]">
                 <span className="font-bold tracking-wider uppercase">CREDENTIALS ON BOARD</span>
                 <span className="px-2 py-0.5 rounded-md bg-white/80 dark:bg-[#1A1314]/85 border border-[#D8C7AD]/70 dark:border-[#D8C7AD]/30 font-extrabold text-[#7E1C2A] dark:text-[#E8DCC6]">

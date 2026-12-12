@@ -336,7 +336,7 @@ export default function AboutSection() {
 
                     {/* Top Subtle Chamber Label */}
                     <div className="absolute top-3.5 inset-x-0 flex justify-center">
-                      <span className="text-[9px] font-mono font-bold tracking-[0.22em] text-[#6E6665] dark:text-[#A0A0A8] uppercase">
+                      <span className="text-xs font-mono font-bold tracking-[0.22em] text-[#6E6665] dark:text-[#A0A0A8] uppercase">
                         IDENTITY CAPSULE
                       </span>
                     </div>
@@ -500,10 +500,12 @@ export default function AboutSection() {
                               />
                             )}
 
-                            {/* Supplied Transparent PNG Sticker Portrait — Clamped Magnetic Cursor Depth */}
+                            {/* Supplied Transparent Sticker Portrait — Clamped Magnetic Cursor Depth */}
                             <motion.img
-                              src="/images/pratha-portrait.png"
+                              src="/images/pratha-portrait.webp"
                               alt="Pratha Vaibhav More — Identity Capsule"
+                              loading="lazy"
+                              decoding="async"
                               style={
                                 prefersReducedMotion
                                   ? {}
@@ -578,7 +580,7 @@ export default function AboutSection() {
                             {/* Personal Identity Engraving */}
                             <div className="absolute z-30 bottom-2.5 inset-x-2.5 flex items-center justify-between gap-2 pointer-events-none">
                               <span
-                                className="font-display text-[9.5px] font-semibold tracking-[0.22em] text-[#E8DCC6] px-2.5 py-0.5 rounded-md bg-gradient-to-r from-[#0B0B0E]/80 via-[#16161B]/70 to-[#0B0B0E]/80 border border-[#E8DCC6]/35 shadow-[inset_0_1px_0_rgba(232,220,198,0.22),0_1px_3px_rgba(0,0,0,0.7)] backdrop-blur-sm [text-shadow:0_1px_1px_rgba(0,0,0,0.9)]"
+                                className="font-display text-xs font-semibold tracking-[0.22em] text-[#E8DCC6] px-2.5 py-0.5 rounded-md bg-gradient-to-r from-[#0B0B0E]/80 via-[#16161B]/70 to-[#0B0B0E]/80 border border-[#E8DCC6]/35 shadow-[inset_0_1px_0_rgba(232,220,198,0.22),0_1px_3px_rgba(0,0,0,0.7)] backdrop-blur-sm [text-shadow:0_1px_1px_rgba(0,0,0,0.9)]"
                               >
                                 PRATHA V. MORE
                               </span>
@@ -619,7 +621,7 @@ export default function AboutSection() {
           >
             {/* Identity Header & Short Introduction */}
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest text-[#C92336] dark:text-[#E8DCC6] uppercase">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-[#C92336] dark:text-[#E8DCC6] uppercase">
                 <Fingerprint className="w-3.5 h-3.5 text-[#C92336] dark:text-[#D72638]" />
                 <span>COGNITIVE HARMONY</span>
               </div>
@@ -640,7 +642,7 @@ export default function AboutSection() {
 
             {/* HOW I THINK: Connected Futuristic Visual Pipeline */}
             <div className="space-y-3">
-              <div className="text-[11px] font-mono font-bold text-[#6E6665] dark:text-[#A0A0A8] uppercase tracking-wider flex items-center gap-1.5">
+              <div className="text-xs font-mono font-bold text-[#6E6665] dark:text-[#A0A0A8] uppercase tracking-wider flex items-center gap-1.5">
                 <Radio className="w-3.5 h-3.5 text-[#C92336] dark:text-[#D72638]" />
                 <span>HOW I THINK // COGNITIVE BLUEPRINT</span>
               </div>
@@ -682,7 +684,7 @@ export default function AboutSection() {
                           >
                             <Icon className="w-4 h-4" />
                           </div>
-                          <span className="text-[10px] font-mono font-bold text-[#6E6665] dark:text-[#A0A0A8]">
+                          <span className="text-xs font-mono font-bold text-[#6E6665] dark:text-[#A0A0A8]">
                             {stage.step}
                           </span>
                         </div>
@@ -697,7 +699,7 @@ export default function AboutSection() {
                           >
                             {stage.title}
                           </div>
-                          <div className="text-[11px] font-mono text-[#6E6665] dark:text-[#A0A0A8] mt-0.5 leading-snug">
+                          <div className="text-xs font-mono text-[#6E6665] dark:text-[#A0A0A8] mt-0.5 leading-snug">
                             {stage.tagline}
                           </div>
                         </div>
@@ -713,7 +715,7 @@ export default function AboutSection() {
                     initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.2 }}
-                    className="mt-3 pt-3 border-t border-[#DED6CE] dark:border-[#2A2A34] flex items-center gap-2 text-[11px] font-mono text-[#6E6665] dark:text-[#A0A0A8]"
+                    className="mt-3 pt-3 border-t border-[#DED6CE] dark:border-[#2A2A34] flex items-center gap-2 text-xs font-mono text-[#6E6665] dark:text-[#A0A0A8]"
                   >
                     <span className="font-bold text-[#C92336] dark:text-[#D72638] uppercase tracking-wider shrink-0">
                       [{activeStage.title}]:
