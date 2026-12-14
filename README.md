@@ -151,6 +151,11 @@ My interests include:
 This project is licensed under the MIT License. See the `LICENSE` file for details.
 
 ---
+---
+## 🤝 Acknowledgements
+
+Thanks to AssetStation for collaborating on this project.
+---
 
 <p align="center">
   Designed & Developed by <strong>Pratha Vaibhav More</strong>
