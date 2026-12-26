@@ -80,6 +80,7 @@ export class TrolleySceneEngine {
     this.camera = new THREE.PerspectiveCamera(36, this.width / Math.max(1, this.height), 0.1, 40);
     this.updateCameraDistance();
 
+    this.renderer.setClearColor(0x000000, 0);
     this.renderer.setSize(this.width, this.height);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.shadowMap.enabled = true;
@@ -155,7 +156,7 @@ export class TrolleySceneEngine {
 
     // One warm station lamp spotlight illuminating the trolley and certificates
     this.stationLampLight = new THREE.SpotLight(0xffcf87, 18, 14, Math.PI * 0.36, 0.62, 1.35);
-    this.stationLampLight.position.set(-1.35, 1.78, -0.68);
+    this.stationLampLight.position.set(-1.35, 1.54, -0.68);
     this.stationLampLight.target.position.set(0.15, 0.05, 0.05);
     this.stationLampLight.castShadow = true;
     this.stationLampLight.shadow.mapSize.width = 1024;
@@ -345,59 +346,157 @@ export class TrolleySceneEngine {
     return this.track(new THREE.CanvasTexture(canvas));
   }
 
+  /** Radial edge-fade alpha map so platform slab & ballast blend softly into page background */
+  createPlatformFadeAlphaMap() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 256;
+    canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(0, 0, 256, 256);
+
+    const grad = ctx.createRadialGradient(128, 128, 22, 128, 128, 122);
+    grad.addColorStop(0, '#ffffff');
+    grad.addColorStop(0.42, '#cfcfcf');
+    grad.addColorStop(0.7, '#4a4a4a');
+    grad.addColorStop(0.94, '#000000');
+    grad.addColorStop(1, '#000000');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 256, 256);
+
+    return this.track(new THREE.CanvasTexture(canvas));
+  }
+
+  /** Horizontal 1D fade alpha map for linear platform coping, safety line, and rear rails */
+  createHorizontalFadeAlphaMap() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 256;
+    canvas.height = 16;
+    const ctx = canvas.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, 256, 0);
+    grad.addColorStop(0, '#000000');
+    grad.addColorStop(0.16, '#ffffff');
+    grad.addColorStop(0.84, '#ffffff');
+    grad.addColorStop(1, '#000000');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 256, 16);
+    return this.track(new THREE.CanvasTexture(canvas));
+  }
+
+  /** Warm overhead station lamp pool texture fading cleanly to transparent */
+  createLampGlowPoolTexture() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 256;
+    canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+    const grad = ctx.createRadialGradient(128, 128, 8, 128, 128, 126);
+    grad.addColorStop(0, 'rgba(255, 214, 145, 0.36)');
+    grad.addColorStop(0.42, 'rgba(255, 198, 118, 0.14)');
+    grad.addColorStop(1, 'rgba(255, 198, 118, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 256, 256);
+    return this.track(new THREE.CanvasTexture(canvas));
+  }
+
   buildPlatformAndTrack() {
     const stoneTex = this.createStonePlatformTexture();
     const metalTex = this.createAgedMetalTexture();
+    const radialFadeAlpha = this.createPlatformFadeAlphaMap();
+    const edgeFadeAlpha = this.createHorizontalFadeAlphaMap();
+    const lampPoolTex = this.createLampGlowPoolTexture();
 
     const platformMat = this.track(
       new THREE.MeshStandardMaterial({
         map: stoneTex,
+        alphaMap: radialFadeAlpha,
+        transparent: true,
+        depthWrite: false,
         roughness: 0.88,
         metalness: 0.05
       })
     );
 
-    // Stone Platform Slab (-0.49 floor top)
-    const deckGeom = this.track(new THREE.BoxGeometry(5.6, 0.24, 3.0));
+    // Tapered Stone Platform Floor Patch (fades softly at outer edges — no hard box wall)
+    const deckGeom = this.track(new THREE.PlaneGeometry(5.6, 3.1));
     const deckMesh = new THREE.Mesh(deckGeom, platformMat);
-    deckMesh.position.set(0, -0.61, 0.2);
+    deckMesh.rotation.x = -Math.PI / 2;
+    deckMesh.position.set(0, -0.49, 0.18);
     deckMesh.receiveShadow = true;
     this.stageRoot.add(deckMesh);
 
-    // Concrete Platform Coping Edge + Weathered Yellow Safety Line near rear drop
+    // Concrete Platform Coping Edge + Weathered Yellow Safety Line near rear drop (faded ends)
     const copingMat = this.track(
-      new THREE.MeshStandardMaterial({ color: 0x4b474d, roughness: 0.85, metalness: 0.06 })
+      new THREE.MeshStandardMaterial({
+        color: 0x4b474d,
+        alphaMap: edgeFadeAlpha,
+        transparent: true,
+        depthWrite: false,
+        roughness: 0.85,
+        metalness: 0.06
+      })
     );
-    const copingMesh = new THREE.Mesh(this.track(new THREE.BoxGeometry(5.6, 0.04, 0.16)), copingMat);
+    const copingMesh = new THREE.Mesh(this.track(new THREE.BoxGeometry(5.4, 0.04, 0.16)), copingMat);
     copingMesh.position.set(0, -0.475, -1.22);
     copingMesh.receiveShadow = true;
     this.stageRoot.add(copingMesh);
 
     const yellowSafetyMat = this.track(
-      new THREE.MeshStandardMaterial({ color: 0xd9a628, roughness: 0.72, metalness: 0.04 })
+      new THREE.MeshStandardMaterial({
+        color: 0xd9a628,
+        alphaMap: edgeFadeAlpha,
+        transparent: true,
+        depthWrite: false,
+        roughness: 0.72,
+        metalness: 0.04
+      })
     );
     const safetyStrip = new THREE.Mesh(
-      this.track(new THREE.BoxGeometry(5.6, 0.012, 0.13)),
+      this.track(new THREE.BoxGeometry(5.4, 0.012, 0.13)),
       yellowSafetyMat
     );
     safetyStrip.position.set(0, -0.484, -0.96);
     safetyStrip.receiveShadow = true;
     this.stageRoot.add(safetyStrip);
 
-    // Recessed Ballast & Steel Railway Track Behind Platform Edge
-    const ballastMat = this.track(
-      new THREE.MeshStandardMaterial({ color: 0x1c1a1d, roughness: 0.96, metalness: 0.02 })
+    // Soft Warm Station Lamp Pool on Stone Floor (fades cleanly to transparent)
+    const lampPoolMat = this.track(
+      new THREE.MeshBasicMaterial({
+        map: lampPoolTex,
+        transparent: true,
+        depthWrite: false
+      })
     );
-    const trackBed = new THREE.Mesh(this.track(new THREE.BoxGeometry(6.2, 0.14, 1.3)), ballastMat);
-    trackBed.position.set(0, -0.78, -1.9);
+    const lampPoolMesh = new THREE.Mesh(this.track(new THREE.PlaneGeometry(3.2, 2.4)), lampPoolMat);
+    lampPoolMesh.rotation.x = -Math.PI / 2;
+    lampPoolMesh.position.set(-0.35, -0.486, -0.15);
+    this.stageRoot.add(lampPoolMesh);
+
+    // Recessed Ballast & Steel Railway Track Behind Platform Edge (faded edges)
+    const ballastMat = this.track(
+      new THREE.MeshStandardMaterial({
+        color: 0x1c1a1d,
+        alphaMap: radialFadeAlpha,
+        transparent: true,
+        depthWrite: false,
+        roughness: 0.96,
+        metalness: 0.02
+      })
+    );
+    const trackBed = new THREE.Mesh(this.track(new THREE.PlaneGeometry(5.8, 1.35)), ballastMat);
+    trackBed.rotation.x = -Math.PI / 2;
+    trackBed.position.set(0, -0.71, -1.9);
     trackBed.receiveShadow = true;
     this.stageRoot.add(trackBed);
 
     const sleeperMat = this.track(
-      new THREE.MeshStandardMaterial({ color: 0x2e2118, roughness: 0.9, metalness: 0.05 })
+      new THREE.MeshStandardMaterial({
+        color: 0x2e2118,
+        roughness: 0.9,
+        metalness: 0.05
+      })
     );
-    for (let sx = -2.6; sx <= 2.6; sx += 0.48) {
-      const sleeper = new THREE.Mesh(this.track(new THREE.BoxGeometry(0.14, 0.05, 0.92)), sleeperMat);
+    for (let sx = -1.6; sx <= 1.6; sx += 0.46) {
+      const sleeper = new THREE.Mesh(this.track(new THREE.BoxGeometry(0.14, 0.045, 0.84)), sleeperMat);
       sleeper.position.set(sx, -0.69, -1.86);
       sleeper.receiveShadow = true;
       this.stageRoot.add(sleeper);
@@ -406,13 +505,15 @@ export class TrolleySceneEngine {
     const railSteelMat = this.track(
       new THREE.MeshStandardMaterial({
         map: metalTex,
+        alphaMap: edgeFadeAlpha,
+        transparent: true,
         color: 0x9aa3ae,
         metalness: 0.8,
         roughness: 0.34
       })
     );
     [-1.56, -2.14].forEach((rz) => {
-      const rail = new THREE.Mesh(this.track(new THREE.BoxGeometry(6.0, 0.065, 0.045)), railSteelMat);
+      const rail = new THREE.Mesh(this.track(new THREE.BoxGeometry(5.4, 0.065, 0.045)), railSteelMat);
       rail.position.set(0, -0.64, rz);
       rail.receiveShadow = true;
       this.stageRoot.add(rail);
@@ -444,31 +545,31 @@ export class TrolleySceneEngine {
     plinth.castShadow = true;
     lampGroup.add(plinth);
 
-    const post = new THREE.Mesh(this.track(new THREE.CylinderGeometry(0.034, 0.05, 2.22, 14)), lampMetalMat);
-    post.position.y = 1.22;
+    const post = new THREE.Mesh(this.track(new THREE.CylinderGeometry(0.034, 0.05, 1.88, 14)), lampMetalMat);
+    post.position.y = 1.04;
     post.castShadow = true;
     lampGroup.add(post);
 
     // Overhanging Lamp Bracket Arm
     const arm = new THREE.Mesh(this.track(new THREE.CylinderGeometry(0.022, 0.026, 0.56, 10)), lampMetalMat);
-    arm.position.set(0.24, 2.32, 0.06);
+    arm.position.set(0.24, 1.96, 0.06);
     arm.rotation.z = -Math.PI / 2.22;
     arm.rotation.y = -0.18;
     lampGroup.add(arm);
 
     // Enamel Station Lamp Hood & Glowing Warm Bulb
     const hood = new THREE.Mesh(this.track(new THREE.ConeGeometry(0.22, 0.14, 18)), lampMetalMat);
-    hood.position.set(0.46, 2.34, 0.11);
+    hood.position.set(0.46, 1.98, 0.11);
     lampGroup.add(hood);
 
     const brassRim = new THREE.Mesh(this.track(new THREE.TorusGeometry(0.21, 0.012, 8, 20)), brassTrimMat);
     brassRim.rotation.x = Math.PI / 2;
-    brassRim.position.set(0.46, 2.27, 0.11);
+    brassRim.position.set(0.46, 1.91, 0.11);
     lampGroup.add(brassRim);
 
     const bulbMat = this.track(new THREE.MeshBasicMaterial({ color: 0xffe4a3 }));
     const bulb = new THREE.Mesh(this.track(new THREE.SphereGeometry(0.07, 12, 12)), bulbMat);
-    bulb.position.set(0.46, 2.25, 0.11);
+    bulb.position.set(0.46, 1.89, 0.11);
     lampGroup.add(bulb);
 
     this.stageRoot.add(lampGroup);
@@ -754,6 +855,10 @@ export class TrolleySceneEngine {
       const faceMat = this.track(new THREE.MeshBasicMaterial({ color: 0xf7f1e6 }));
       if (cert.previewImage) {
         loader.load(cert.previewImage, (tex) => {
+          if (this.disposed || !this.renderer) {
+            tex.dispose();
+            return;
+          }
           tex.colorSpace = THREE.SRGBColorSpace;
           tex.generateMipmaps = true;
           tex.minFilter = THREE.LinearMipmapLinearFilter;
@@ -929,6 +1034,7 @@ export class TrolleySceneEngine {
     if (!this.container || !this.renderer) return;
     this.width = this.container.clientWidth || 800;
     this.height = this.container.clientHeight || 480;
+    this.renderer.setClearColor(0x000000, 0);
     this.renderer.setSize(this.width, this.height);
     this.updateCameraDistance();
   }

@@ -130,31 +130,37 @@ export default function CertificatesSection({ onSelectCertificate }) {
     >
       {!showFallback ? (
         <div className="space-y-4">
-          {/* Platform Stage */}
-          <div className="relative rounded-3xl overflow-hidden border border-[#DED6CE] dark:border-[#2A2A34] bg-[#19171B] shadow-brand-md">
+          {/* Open-Air Platform Stage Sitting Directly on Page Background */}
+          <div className="relative">
             {/* Subtle Controls Bar */}
-            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 pt-3.5">
-              <div className="inline-flex items-center gap-2 text-sm font-medium text-[#E8DCC6]">
-                <Move3d className="w-4 h-4 text-[#D8C7AD] shrink-0" />
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-2">
+              <div className="inline-flex items-center gap-2 text-sm font-medium text-[#6E6665] dark:text-[#A0A0A8]">
+                <Move3d className="w-4 h-4 text-[#C92336] dark:text-[#D8C7AD] shrink-0" />
                 <span>Drag platform to orbit · Hover &amp; click a framed certificate</span>
               </div>
 
               <button
                 type="button"
                 onClick={handleResetView}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#242128] border border-[#3B3642] hover:border-[#D8C7AD] text-sm font-semibold text-[#F5EFE6] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-[#1E1E24]/90 border border-[#DED6CE] dark:border-[#2A2A34] hover:border-[#C92336] dark:hover:border-[#D8C7AD] text-sm font-semibold text-[#201B1C] dark:text-[#F5EFE6] transition-colors cursor-pointer"
                 title="Reset 3D viewing angle"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
+                <RotateCcw className="w-3.5 h-3.5 text-[#C92336] dark:text-[#D8C7AD]" />
                 <span>Reset View</span>
               </button>
             </div>
 
-            {/* 3D WebGL Platform Luggage Trolley Canvas */}
+            {/* Transparent 3D WebGL Trolley Canvas with Soft Feathered Platform & Lamp Fade */}
             <div className="relative w-full h-[340px] sm:h-[390px] lg:h-[420px] touch-pan-y">
               <div
                 ref={mountRef}
                 className="w-full h-full"
+                style={{
+                  WebkitMaskImage:
+                    'radial-gradient(ellipse 94% 92% at 50% 50%, #000 70%, rgba(0,0,0,0.6) 87%, transparent 100%)',
+                  maskImage:
+                    'radial-gradient(ellipse 94% 92% at 50% 50%, #000 70%, rgba(0,0,0,0.6) 87%, transparent 100%)'
+                }}
                 aria-label="Interactive 3D railway platform luggage trolley holding three framed certificates"
               />
 

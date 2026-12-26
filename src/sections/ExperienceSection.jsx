@@ -166,13 +166,13 @@ export default function ExperienceSection({ onSelectCertificate }) {
       className="!py-8 sm:!py-10"
     >
       <div className="max-w-5xl mx-auto">
-        {/* Matte Dark Inspection Surface (keeps natural dark desk contrast in light & dark themes) */}
+        {/* Physical Vintage Ticket Sitting Directly on Page Background */}
         <div
           ref={deskRef}
           onMouseEnter={handleMouseEnter}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className="relative rounded-2xl bg-[#161318] border border-[#272229] px-4 py-5 sm:px-8 sm:py-6"
+          className="relative py-3 sm:py-5"
           style={{ perspective: '1150px' }}
         >
           {/* Tilted Physical Vintage Indian Railways Cardboard Ticket */}
@@ -181,6 +181,7 @@ export default function ExperienceSection({ onSelectCertificate }) {
             style={{
               transform: ticketTransform,
               transformStyle: 'preserve-3d',
+              filter: 'drop-shadow(0 16px 26px rgba(20, 14, 10, 0.28)) drop-shadow(0 4px 10px rgba(20, 14, 10, 0.16))',
               transition: isHovered
                 ? 'transform 90ms ease-out'
                 : 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1)'

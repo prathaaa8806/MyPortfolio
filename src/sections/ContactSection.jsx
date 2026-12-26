@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useId } from 'react';
 import { motion, AnimatePresence, useReducedMotion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import {
   Mail,
@@ -35,20 +35,474 @@ const FIELD_LIMITS = {
 const MAX_MESSAGE_LINKS = 2;
 const LINK_PATTERN = /(?:https?:\/\/|www\.)/gi;
 
-const GUARDIAN_SPARKS = [
-  { id: 'gs1', x: '16%', y: '34%', dx: -10, dy: -14, delay: 0, dur: 2.6, color: '#FF263F' },
-  { id: 'gs2', x: '78%', y: '36%', dx: 10, dy: -16, delay: 0.4, dur: 2.9, color: '#E8DCC6' },
-  { id: 'gs3', x: '22%', y: '44%', dx: -7, dy: -12, delay: 1.0, dur: 2.5, color: '#C92336' },
-  { id: 'gs4', x: '72%', y: '44%', dx: 8, dy: -13, delay: 1.4, dur: 3.1, color: '#D8C7AD' }
+const WAX_FRACTURE_PATH = 'M 63 5 L 57 25 L 65 41 L 54 60 L 64 78 L 56 97 L 61 115';
+const WAX_SHARDS = [
+  { id: 'ws1', x: -18, y: -14, rot: -32, size: 5 },
+  { id: 'ws2', x: 19, y: -10, rot: 28, size: 4.5 },
+  { id: 'ws3', x: -14, y: 18, rot: -45, size: 4 },
+  { id: 'ws4', x: 16, y: 16, rot: 38, size: 5.5 }
 ];
+
+function GuardianWaxSeal({
+  uid,
+  isCracking,
+  isHovered,
+  prefersReducedMotion,
+  onOpen,
+  onHoverStart,
+  onHoverEnd
+}) {
+  const crackFractureClipLeft = `${uid}-seal-half-l`;
+  const crackFractureClipRight = `${uid}-seal-half-r`;
+  const waxGradId = `${uid}-wax-body`;
+  const waxRimGradId = `${uid}-wax-rim`;
+  const waxWellGradId = `${uid}-wax-well`;
+  const waxReliefGradId = `${uid}-wax-relief`;
+  const waxNoiseId = `${uid}-wax-grain`;
+
+  const sealGraphic = (
+    <>
+      {/* Irregular molten wax silhouette */}
+      <path
+        d="M 60 8 C 72 7, 84 12, 92 20 C 102 27, 111 39, 110 53 C 113 66, 108 81, 99 90 C 92 101, 79 111, 65 111 C 51 113, 37 109, 27 100 C 16 94, 9 80, 10 66 C 7 52, 11 37, 20 27 C 27 15, 42 8, 60 8 Z"
+        fill={`url(#${waxGradId})`}
+        stroke="rgba(48, 5, 11, 0.72)"
+        strokeWidth="1.2"
+      />
+      {/* Molten wax subtle surface texture */}
+      <path
+        d="M 60 8 C 72 7, 84 12, 92 20 C 102 27, 111 39, 110 53 C 113 66, 108 81, 99 90 C 92 101, 79 111, 65 111 C 51 113, 37 109, 27 100 C 16 94, 9 80, 10 66 C 7 52, 11 37, 20 27 C 27 15, 42 8, 60 8 Z"
+        fill="rgba(255,255,255,0.06)"
+        filter={`url(#${waxNoiseId})`}
+      />
+      {/* Raised circular outer wax rim / lip */}
+      <circle
+        cx="60"
+        cy="60"
+        r="40"
+        fill="none"
+        stroke={`url(#${waxRimGradId})`}
+        strokeWidth="6.5"
+      />
+      {/* Soft top-left specular gleam on wax rim */}
+      <path
+        d="M 28 38 A 39 39 0 0 1 78 24"
+        fill="none"
+        stroke="rgba(255, 198, 205, 0.36)"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      {/* Recessed inner stamp well */}
+      <circle
+        cx="60"
+        cy="60"
+        r="34"
+        fill={`url(#${waxWellGradId})`}
+        stroke="rgba(42, 4, 10, 0.65)"
+        strokeWidth="1.4"
+      />
+      <circle
+        cx="60"
+        cy="60"
+        r="30.5"
+        fill="none"
+        stroke="rgba(240, 128, 142, 0.22)"
+        strokeWidth="0.9"
+        strokeDasharray="2 2.4"
+      />
+
+      {/* 3D Embossed Guardian Bas-Relief */}
+      <g>
+        {/* Recessed shadow pass (up-left offset) */}
+        <g transform="translate(-1.1, -1.1)" opacity="0.82" fill="#2A040A" stroke="#2A040A">
+          <path d="M 49 41 L 51.5 31 L 56 36.5 L 60 26.5 L 64 36.5 L 68.5 31 L 71 41 Z" />
+          <path d="M 46 47 C 46 41, 74 41, 74 47 C 76 54, 78 60, 74 63 C 70 57, 68 54, 66 54 L 66 57 C 66 61, 54 61, 54 57 L 54 54 C 52 54, 50 57, 46 63 C 42 60, 44 54, 46 47 Z" />
+          <path d="M 52 59 L 68 59 L 73 79 C 68 83, 52 83, 47 79 Z" />
+          <path d="M 51 61 C 44 62, 39 58, 35 53 L 33 56 C 37 62, 43 66, 51 66 Z" />
+          <path d="M 69 61 C 76 62, 81 58, 85 53 L 87 56 C 83 62, 77 66, 69 66 Z" />
+          <polygon points="34,47 36,50.5 34,54 32,50.5" />
+          <polygon points="86,47 88,50.5 86,54 84,50.5" />
+        </g>
+
+        {/* Warm highlight pass (down-right offset catching top-left lamp) */}
+        <g transform="translate(1.1, 1.3)" opacity="0.45" fill="#F27988">
+          <path d="M 49 41 L 51.5 31 L 56 36.5 L 60 26.5 L 64 36.5 L 68.5 31 L 71 41 Z" />
+          <circle cx="60" cy="48.5" r="6.2" />
+          <path d="M 52 59 L 68 59 L 73 79 C 68 83, 52 83, 47 79 Z" />
+          <path d="M 51 61 C 44 62, 39 58, 35 53 L 33 56 C 37 62, 43 66, 51 66 Z" />
+          <path d="M 69 61 C 76 62, 81 58, 85 53 L 87 56 C 83 62, 77 66, 69 66 Z" />
+        </g>
+
+        {/* Main Embossed Guardian Satin Wax Relief */}
+        <g fill={`url(#${waxReliefGradId})`}>
+          {/* Spiked 3-point Crown */}
+          <path d="M 49 41 L 51.5 31 L 56 36.5 L 60 26.5 L 64 36.5 L 68.5 31 L 71 41 Z" />
+          {/* Flowing swept locks */}
+          <path d="M 48 45 C 43 50, 41 57, 44 63 C 47 61, 49 58, 51 55 Z" />
+          <path d="M 72 45 C 77 50, 79 57, 76 63 C 73 61, 71 58, 69 55 Z" />
+          {/* Face & Neck */}
+          <ellipse cx="60" cy="49.5" rx="6.2" ry="7.4" />
+          {/* Mantle & Gown */}
+          <path d="M 52.5 58.5 C 55 57, 65 57, 67.5 58.5 L 73.5 79.5 C 67 83.5, 53 83.5, 46.5 79.5 Z" />
+          {/* Outstretched Sorceress Arms */}
+          <path d="M 52 60.5 C 45 62, 39 58, 35 53 L 32.8 56.2 C 37.5 62.5, 43.5 66.5, 51.5 66 Z" />
+          <path d="M 68 60.5 C 75 62, 81 58, 85 53 L 87.2 56.2 C 82.5 62.5, 76.5 66.5, 68.5 66 Z" />
+          {/* Crown Jewel & Arcane Hand Diamonds */}
+          <polygon points="60,33.5 61.8,36.5 60,39.5 58.2,36.5" fill="#F29EA8" />
+          <polygon points="34,47 36,50.5 34,54 32,50.5" fill="#F29EA8" />
+          <polygon points="86,47 88,50.5 86,54 84,50.5" fill="#F29EA8" />
+        </g>
+
+        {/* Crisp embossed girdle line on gown */}
+        <path
+          d="M 52.5 65.5 Q 60 67.5 67.5 65.5"
+          fill="none"
+          stroke="rgba(58, 7, 15, 0.55)"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+      </g>
+    </>
+  );
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      onMouseEnter={onHoverStart}
+      onMouseLeave={onHoverEnd}
+      aria-label="Break the Guardian wax seal to open the Enchanted Letter"
+      className="group relative w-[86px] h-[86px] sm:w-[104px] sm:h-[104px] flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8CF8F] rounded-full"
+    >
+      {/* Subtle warm wax contact rim under seal (hides immediately as seal cracks apart) */}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-1 rounded-full transition-all duration-200 ${
+          isCracking
+            ? 'opacity-0'
+            : isHovered
+            ? 'opacity-100 shadow-[0_12px_22px_rgba(0,0,0,0.75),0_0_22px_rgba(201,35,54,0.45)]'
+            : 'opacity-100 shadow-[0_10px_18px_rgba(0,0,0,0.7)]'
+        }`}
+      />
+
+      {/* Shared SVG Defs (zero-size hidden SVG) */}
+      <svg className="absolute w-0 h-0 overflow-hidden" aria-hidden="true">
+        <defs>
+          <filter id={waxNoiseId} x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="11" result="n" />
+            <feColorMatrix
+              in="n"
+              type="matrix"
+              values="0 0 0 0 0.95  0 0 0 0 0.65  0 0 0 0 0.7  0 0 0 0.16 0"
+              result="coloredNoise"
+            />
+            <feComposite in="coloredNoise" in2="SourceAlpha" operator="in" />
+          </filter>
+          <radialGradient id={waxGradId} cx="36%" cy="28%" r="72%">
+            <stop offset="0%" stopColor="#CC2438" />
+            <stop offset="48%" stopColor="#941222" />
+            <stop offset="85%" stopColor="#650B16" />
+            <stop offset="100%" stopColor="#42050D" />
+          </radialGradient>
+          <linearGradient id={waxRimGradId} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#E04356" />
+            <stop offset="45%" stopColor="#9B1526" />
+            <stop offset="100%" stopColor="#4D0710" />
+          </linearGradient>
+          <radialGradient id={waxWellGradId} cx="62%" cy="66%" r="68%">
+            <stop offset="0%" stopColor="#9E1627" />
+            <stop offset="65%" stopColor="#770E1C" />
+            <stop offset="100%" stopColor="#4C0710" />
+          </radialGradient>
+          <linearGradient id={waxReliefGradId} x1="20%" y1="15%" x2="85%" y2="90%">
+            <stop offset="0%" stopColor="#E35969" />
+            <stop offset="52%" stopColor="#B82133" />
+            <stop offset="100%" stopColor="#7A0F1D" />
+          </linearGradient>
+          <clipPath id={crackFractureClipLeft}>
+            <path d="M 0 0 L 63 5 L 57 25 L 65 41 L 54 60 L 64 78 L 56 97 L 61 115 L 61 120 L 0 120 Z" />
+          </clipPath>
+          <clipPath id={crackFractureClipRight}>
+            <path d="M 63 5 L 120 0 L 120 120 L 61 120 L 61 115 L 56 97 L 64 78 L 54 60 L 65 41 L 57 25 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      {/* Left Wax Half — splits left on click */}
+      <motion.svg
+        viewBox="0 0 120 120"
+        animate={
+          isCracking && !prefersReducedMotion
+            ? { x: -13, y: 3, rotate: -14, opacity: [1, 1, 0] }
+            : { x: 0, y: 0, rotate: 0, opacity: 1 }
+        }
+        transition={
+          isCracking && !prefersReducedMotion
+            ? { duration: 0.42, ease: [0.22, 1, 0.36, 1], times: [0, 0.55, 1] }
+            : { duration: 0.25 }
+        }
+        className="absolute inset-0 w-full h-full drop-shadow-[0_4px_7px_rgba(0,0,0,0.55)]"
+      >
+        <g clipPath={`url(#${crackFractureClipLeft})`}>{sealGraphic}</g>
+      </motion.svg>
+
+      {/* Right Wax Half — splits right on click */}
+      <motion.svg
+        viewBox="0 0 120 120"
+        animate={
+          isCracking && !prefersReducedMotion
+            ? { x: 13, y: 4, rotate: 14, opacity: [1, 1, 0] }
+            : { x: 0, y: 0, rotate: 0, opacity: 1 }
+        }
+        transition={
+          isCracking && !prefersReducedMotion
+            ? { duration: 0.42, ease: [0.22, 1, 0.36, 1], times: [0, 0.55, 1] }
+            : { duration: 0.25 }
+        }
+        className="absolute inset-0 w-full h-full drop-shadow-[0_4px_7px_rgba(0,0,0,0.55)]"
+      >
+        <g clipPath={`url(#${crackFractureClipRight})`}>{sealGraphic}</g>
+      </motion.svg>
+
+      {/* Jagged Fracture Seam Line Flashing Briefly on Crack */}
+      {isCracking && !prefersReducedMotion && (
+        <motion.svg
+          viewBox="0 0 120 120"
+          initial={{ opacity: 0, pathLength: 0 }}
+          animate={{ opacity: [0, 1, 0], pathLength: [0.2, 1, 1] }}
+          transition={{ duration: 0.34, times: [0, 0.4, 1], ease: 'easeOut' }}
+          className="pointer-events-none absolute inset-0 w-full h-full z-20"
+        >
+          <path
+            d={WAX_FRACTURE_PATH}
+            fill="none"
+            stroke="#1C0307"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d={WAX_FRACTURE_PATH}
+            fill="none"
+            stroke="#F4D7A1"
+            strokeOpacity="0.72"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </motion.svg>
+      )}
+
+      {/* Tiny wax crumbs popping on fracture */}
+      {isCracking &&
+        !prefersReducedMotion &&
+        WAX_SHARDS.map((shard) => (
+          <motion.span
+            key={shard.id}
+            aria-hidden="true"
+            initial={{ x: 0, y: 0, opacity: 1, scale: 1, rotate: 0 }}
+            animate={{
+              x: shard.x,
+              y: shard.y,
+              opacity: 0,
+              scale: 0.45,
+              rotate: shard.rot
+            }}
+            transition={{ duration: 0.38, ease: 'easeOut' }}
+            style={{ width: shard.size, height: shard.size }}
+            className="pointer-events-none absolute rounded-[1px] bg-[#9E1627] shadow-sm"
+          />
+        ))}
+    </button>
+  );
+}
+
+function PostageAndPostmark({ uid }) {
+  const postmarkArcTop = `${uid}-pm-top`;
+  const postmarkArcBottom = `${uid}-pm-bottom`;
+  const stampPerfMask = `${uid}-stamp-perf`;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
+    >
+      {/* Perforated Vintage Postage Stamp (stays comfortably inside upper-right triangular flap boundary) */}
+      <div
+        className="absolute right-[20%] top-[3.5%] w-[12.2%] aspect-[5/6] -rotate-[3deg] drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
+      >
+        <svg viewBox="0 0 80 96" className="w-full h-full">
+          <defs>
+            <mask id={stampPerfMask}>
+              <rect x="0" y="0" width="80" height="96" fill="white" />
+              {/* Perforated edge bites around top/bottom/left/right */}
+              {[8, 20, 32, 44, 56, 68].map((px) => (
+                <React.Fragment key={`tb-${px}`}>
+                  <circle cx={px + 2} cy="0" r="3" fill="black" />
+                  <circle cx={px + 2} cy="96" r="3" fill="black" />
+                </React.Fragment>
+              ))}
+              {[8, 20, 32, 44, 56, 68, 80].map((py) => (
+                <React.Fragment key={`lr-${py}`}>
+                  <circle cx="0" cy={py + 4} r="3" fill="black" />
+                  <circle cx="80" cy={py + 4} r="3" fill="black" />
+                </React.Fragment>
+              ))}
+            </mask>
+          </defs>
+          <g mask={`url(#${stampPerfMask})`}>
+            {/* Aged ivory stamp paper */}
+            <rect x="0" y="0" width="80" height="96" fill="#EFE4CE" />
+            <rect x="6" y="6" width="68" height="84" fill="#F6EEDD" stroke="#7E1C2A" strokeWidth="1.2" />
+            <rect x="9" y="9" width="62" height="78" fill="none" stroke="#B68B52" strokeWidth="0.7" />
+            {/* Miniature locomotive engraving in crimson ink */}
+            <rect x="13" y="13" width="54" height="50" fill="#7E1C2A" fillOpacity="0.1" />
+            <path
+              d="M 18 52 L 62 52 M 22 48 L 54 48 L 54 34 L 40 34 L 36 39 L 22 39 Z M 43 34 L 43 26 L 49 26 L 49 34"
+              fill="none"
+              stroke="#7E1C2A"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle cx="28" cy="52" r="4" fill="#EFE4CE" stroke="#7E1C2A" strokeWidth="1.6" />
+            <circle cx="40" cy="52" r="4" fill="#EFE4CE" stroke="#7E1C2A" strokeWidth="1.6" />
+            <circle cx="52" cy="52" r="4.5" fill="#EFE4CE" stroke="#7E1C2A" strokeWidth="1.6" />
+            {/* Denomination & Header */}
+            <text
+              x="40"
+              y="22"
+              textAnchor="middle"
+              fill="#7E1C2A"
+              fontSize="7"
+              fontFamily="monospace"
+              fontWeight="700"
+              letterSpacing="0.8"
+            >
+              PRATHA EXP
+            </text>
+            <text
+              x="40"
+              y="74"
+              textAnchor="middle"
+              fill="#2B1B1D"
+              fontSize="6.5"
+              fontFamily="monospace"
+              fontWeight="700"
+              letterSpacing="0.6"
+            >
+              LAST STOP
+            </text>
+            <text
+              x="40"
+              y="83"
+              textAnchor="middle"
+              fill="#7E1C2A"
+              fontSize="7.5"
+              fontFamily="monospace"
+              fontWeight="700"
+            >
+              2026 · 01
+            </text>
+          </g>
+        </svg>
+      </div>
+
+      {/* Circular "Pratha Express" Postmark + Wavy Cancellation Bars across stamp */}
+      <div className="absolute right-[26%] top-[2%] w-[19%] aspect-square -rotate-[7deg] opacity-85">
+        <svg viewBox="0 0 130 96" className="w-full h-full overflow-visible">
+          <defs>
+            <path id={postmarkArcTop} d="M 18 48 A 28 28 0 1 1 74 48" />
+            <path id={postmarkArcBottom} d="M 16 49 A 30 30 0 0 0 76 49" />
+          </defs>
+          {/* Outer & Inner Cancellation Rings */}
+          <circle
+            cx="46"
+            cy="48"
+            r="35"
+            fill="none"
+            stroke="#EADBC2"
+            strokeOpacity="0.82"
+            strokeWidth="1.8"
+          />
+          <circle
+            cx="46"
+            cy="48"
+            r="23"
+            fill="none"
+            stroke="#EADBC2"
+            strokeOpacity="0.68"
+            strokeWidth="1.1"
+          />
+          <line x1="12" y1="44" x2="80" y2="44" stroke="#EADBC2" strokeOpacity="0.72" strokeWidth="1" />
+          <line x1="12" y1="53" x2="80" y2="53" stroke="#EADBC2" strokeOpacity="0.72" strokeWidth="1" />
+
+          <text
+            fill="#F4E9D4"
+            fillOpacity="0.9"
+            fontSize="7.2"
+            fontFamily="monospace"
+            fontWeight="700"
+            letterSpacing="0.9"
+          >
+            <textPath href={`#${postmarkArcTop}`} startOffset="50%" textAnchor="middle">
+              PRATHA EXPRESS
+            </textPath>
+          </text>
+          <text
+            x="46"
+            y="50.5"
+            textAnchor="middle"
+            fill="#F4E9D4"
+            fillOpacity="0.88"
+            fontSize="6.4"
+            fontFamily="monospace"
+            fontWeight="700"
+            letterSpacing="0.6"
+          >
+            FIRST CLASS
+          </text>
+          <text
+            fill="#EADBC2"
+            fillOpacity="0.84"
+            fontSize="6.3"
+            fontFamily="monospace"
+            fontWeight="700"
+            letterSpacing="1"
+          >
+            <textPath href={`#${postmarkArcBottom}`} startOffset="50%" textAnchor="middle">
+              2026 · MAIL
+            </textPath>
+          </text>
+
+          {/* Wavy cancellation ink lines reaching right across the stamp edge */}
+          {[36, 44, 52, 60].map((cy) => (
+            <path
+              key={cy}
+              d={`M 79 ${cy} Q 89 ${cy - 3.5} 99 ${cy} T 119 ${cy}`}
+              fill="none"
+              stroke="#321B1E"
+              strokeOpacity="0.68"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+          ))}
+        </svg>
+      </div>
+    </div>
+  );
+}
 
 const TRANSMISSION_RAYS = [0, 36, 72, 108, 144, 180, 216, 252, 288, 324];
 
 export default function ContactSection({ onOpenResume }) {
+  const uid = useId().replace(/:/g, '');
   const prefersReducedMotion = useReducedMotion();
 
   // State machine: 'sealed' | 'opening' | 'open' | 'folding' | 'transmitting' | 'confirmed'
   const [stage, setStage] = useState('sealed');
+  const [openingStep, setOpeningStep] = useState('idle'); // 'cracking' | 'sliding' | 'idle'
   const [isWitchHovered, setIsWitchHovered] = useState(false);
 
   // Subtle 3D tilt on sealed envelope based on pointer
@@ -57,8 +511,8 @@ export default function ContactSection({ onOpenResume }) {
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 130, damping: 22 });
   const sy = useSpring(my, { stiffness: 130, damping: 22 });
-  const envRotateX = useTransform(sy, [-0.5, 0.5], [4.5, -4.5]);
-  const envRotateY = useTransform(sx, [-0.5, 0.5], [-6, 6]);
+  const envRotateX = useTransform(sy, [-0.5, 0.5], [2.8, -2.8]);
+  const envRotateY = useTransform(sx, [-0.5, 0.5], [-3.4, 3.4]);
 
   // Form state & validation
   const [formData, setFormData] = useState({
@@ -129,15 +583,22 @@ export default function ContactSection({ onOpenResume }) {
     }
 
     setStage('opening');
+    setOpeningStep('cracking');
+    // 1. Seal cracks (0ms) -> 2. Flap opens & letter slides out (260ms) -> 3. Full letter opens (1080ms)
     schedule(() => {
+      setOpeningStep('sliding');
+    }, 260);
+    schedule(() => {
+      setOpeningStep('idle');
       setStage('open');
-    }, 950);
+    }, 1080);
   };
 
   const handleReturnToSealed = () => {
     setFormFeedback(null);
     setErrors({});
     setWebsite('');
+    setOpeningStep('idle');
     setStage('sealed');
   };
 
@@ -312,8 +773,10 @@ export default function ContactSection({ onOpenResume }) {
     schedule(() => setCopiedEmail(false), 2500);
   };
 
-  const isFlapOpen = stage === 'opening' || stage === 'open';
-  const isLetterEmerging = stage === 'opening' || stage === 'open' || stage === 'folding';
+  const isFlapOpen =
+    (stage === 'opening' && openingStep === 'sliding') || stage === 'open';
+  const isLetterEmerging =
+    (stage === 'opening' && openingStep === 'sliding') || stage === 'open' || stage === 'folding';
   const isFormVisible = stage === 'open';
 
   return (
@@ -408,28 +871,34 @@ export default function ContactSection({ onOpenResume }) {
       </div>
 
       {/* ============================================================ */}
-      {/* CENTRE STAGE — PHYSICAL 3D CRIMSON ENVELOPE & LETTER         */}
+      {/* CENTRE STAGE — CRIMSON ENVELOPE DIRECTLY ON PAGE BACKGROUND  */}
       {/* ============================================================ */}
       <div
         ref={stageRef}
         onMouseMove={handleStageMouseMove}
         onMouseLeave={handleStageMouseLeave}
         style={{ perspective: 1500 }}
-        className="relative flex flex-col items-center justify-center min-h-[400px] sm:min-h-[460px]"
+        className="relative px-2 py-8 sm:px-6 sm:py-12 flex flex-col items-center justify-center min-h-[380px] sm:min-h-[440px]"
       >
-          {/* Soft Atmospheric Radial Backglow Behind Envelope */}
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[540px] h-[280px] sm:h-[360px] rounded-full blur-3xl transition-opacity duration-500 ${
-              isWitchHovered || stage !== 'sealed'
-                ? 'opacity-40 dark:opacity-50'
-                : 'opacity-25 dark:opacity-35'
-            }`}
-            style={{
-              background:
-                'radial-gradient(ellipse at 50% 50%, rgba(201, 35, 54, 0.36) 0%, rgba(126, 28, 42, 0.2) 50%, transparent 78%)'
-            }}
-          />
+        {/* Shared Crimson Cotton-Rag Fibre Texture Filter */}
+        <svg className="absolute w-0 h-0 overflow-hidden" aria-hidden="true">
+          <defs>
+            <filter id={`${uid}-crimson-fibre`} x="0%" y="0%" width="100%" height="100%">
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.78"
+                numOctaves="4"
+                seed="7"
+                stitchTiles="stitch"
+                result="noise"
+              />
+              <feColorMatrix
+                type="matrix"
+                values="0 0 0 0 0.96  0 0 0 0 0.78  0 0 0 0 0.74  0 0 0 0.14 0"
+              />
+            </filter>
+          </defs>
+        </svg>
 
           {/* ---------------------------------------------------------- */}
           {/* UNFOLDED IVORY PARCHMENT LETTER (CONTACT FORM)             */}
@@ -693,25 +1162,20 @@ export default function ContactSection({ onOpenResume }) {
           </AnimatePresence>
 
           {/* ---------------------------------------------------------- */}
-          {/* PHYSICAL 3D DEEP-CRIMSON ENVELOPE ASSEMBLY                 */}
-          {/* Remains visibly anchored below unfolded letter             */}
+          {/* PHYSICAL HEAVY-STOCK CRIMSON ENVELOPE RESTING ON DESK       */}
           {/* ---------------------------------------------------------- */}
           <motion.div
             animate={
               isFormVisible
-                ? { scale: 0.72, y: 12, opacity: 0.85 }
-                : prefersReducedMotion
-                ? { scale: 1, y: 0, opacity: 1 }
-                : { scale: 1, y: [0, -8, 0], opacity: 1 }
-            }
-            transition={
-              isFormVisible
-                ? { duration: 0.45, ease: 'easeOut' }
+                ? { scale: 0.72, y: 12, rotate: 0, opacity: 0.88 }
                 : {
-                    y: { duration: 5.4, repeat: Infinity, ease: 'easeInOut' },
-                    scale: { duration: 0.4 }
+                    scale: 1,
+                    y: 0,
+                    rotate: prefersReducedMotion ? 0 : stage === 'sealed' ? -0.75 : 0,
+                    opacity: 1
                   }
             }
+            transition={{ duration: prefersReducedMotion ? 0.05 : 0.45, ease: 'easeOut' }}
             style={
               prefersReducedMotion || stage !== 'sealed'
                 ? { transformStyle: 'preserve-3d' }
@@ -721,8 +1185,18 @@ export default function ContactSection({ onOpenResume }) {
                     transformStyle: 'preserve-3d'
                   }
             }
-            className="relative z-30 w-full max-w-[340px] sm:max-w-[490px] md:max-w-[540px]"
+            className="relative z-30 w-full max-w-[332px] sm:max-w-[480px] md:max-w-[530px]"
           >
+            {/* Resting Contact Shadow Beneath Envelope Directly on Page Background */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-3.5 inset-x-4 h-7 rounded-[999px] bg-black/35 dark:bg-black/75 blur-md"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-1 inset-x-1 h-3 rounded-xl bg-black/25 dark:bg-black/60 blur-[3px]"
+            />
+
             {/* Outward Crimson & Champagne Transmission Energy Rays */}
             <AnimatePresence>
               {stage === 'transmitting' && !prefersReducedMotion && (
@@ -759,77 +1233,76 @@ export default function ContactSection({ onOpenResume }) {
               )}
             </AnimatePresence>
 
-            {/* Realistic 3D Envelope Body Wrapper */}
+            {/* Realistic 3D Thick Crimson Paper Envelope Wrapper */}
             <div
-              className={`relative w-full aspect-[16/10.6] transition-all duration-500 ${
-                isWitchHovered && stage === 'sealed'
-                  ? 'drop-shadow-[0_28px_60px_rgba(201,35,54,0.42)]'
-                  : 'drop-shadow-[0_26px_48px_rgba(11,11,14,0.52)]'
-              }`}
+              className="relative w-full aspect-[16/10.6] transition-all duration-500 shadow-[0_18px_36px_-8px_rgba(24,10,14,0.42),0_6px_14px_rgba(24,10,14,0.24)] dark:shadow-[0_22px_40px_-8px_rgba(0,0,0,0.85),0_6px_14px_rgba(0,0,0,0.6)] rounded-xl"
               style={{ transformStyle: 'preserve-3d' }}
             >
-              {/* EXTRUDED PHYSICAL PAPER DEPTH / RIM THICKNESS */}
+              {/* THICK PAPER STACK / CARDSTOCK EDGE DEPTH */}
               <div
                 aria-hidden="true"
-                style={{ transform: 'translateZ(-10px)' }}
-                className="absolute inset-0 rounded-2xl bg-[#3D0711] border border-[#7E1C2A]"
+                style={{ transform: 'translateZ(-7px)' }}
+                className="absolute inset-0 rounded-xl bg-[#34050D] border border-[#5D0D1A]"
+              />
+              <div
+                aria-hidden="true"
+                style={{ transform: 'translateZ(-3.5px)' }}
+                className="absolute inset-0 rounded-xl bg-[#490813] border border-[#771222]/75"
               />
 
-              {/* BACK ENVELOPE WALL & WARM CHAMPAGNE INNER FOIL LINING */}
-              <div className="absolute inset-0 rounded-2xl overflow-hidden bg-gradient-to-b from-[#4E0B16] via-[#681220] to-[#3A0710] border border-[#D8C7AD]/50 shadow-inner">
-                {/* Warm Champagne Light Emerging Inside Pocket When Opening */}
+              {/* BACK ENVELOPE WALL & WARM CREAM LINING */}
+              <div className="absolute inset-0 rounded-xl overflow-hidden bg-gradient-to-b from-[#450913] via-[#5C0E1B] to-[#34060E] border border-[#8E1B2D]/60 shadow-[inset_0_8px_22px_rgba(0,0,0,0.65)]">
+                {/* Warm lamp spill & cream pocket highlight when open */}
                 <motion.div
                   aria-hidden="true"
-                  animate={{
-                    opacity: isFlapOpen ? 0.92 : 0.25
-                  }}
-                  transition={{ duration: 0.45 }}
-                  className="absolute inset-x-4 top-0 h-[55%] rounded-b-full blur-md"
+                  animate={{ opacity: isFlapOpen ? 0.92 : 0.2 }}
+                  transition={{ duration: 0.42 }}
+                  className="absolute inset-x-5 top-0 h-[55%] rounded-b-full blur-md"
                   style={{
                     background:
-                      'radial-gradient(ellipse at 50% 10%, rgba(245, 242, 237, 0.72), rgba(216, 199, 173, 0.45) 48%, transparent 80%)'
+                      'radial-gradient(ellipse at 50% 8%, rgba(247, 238, 222, 0.72), rgba(216, 199, 173, 0.36) 52%, transparent 82%)'
                   }}
                 />
               </div>
 
-              {/* EMERGING THEME-AWARE PARCHMENT LETTER SLIP INSIDE POCKET */}
+              {/* EMERGING LETTER SHEET SLIDING OUT OF ENVELOPE POCKET */}
               <motion.div
                 aria-hidden="true"
                 animate={{
-                  y: isLetterEmerging ? '-46%' : '14%',
+                  y: isLetterEmerging ? '-34%' : '14%',
                   opacity: isLetterEmerging ? 1 : 0,
-                  scale: isLetterEmerging ? 0.96 : 0.9
+                  scale: isLetterEmerging ? 0.96 : 0.91
                 }}
                 transition={{
-                  duration: 0.52,
-                  delay: stage === 'opening' ? 0.28 : 0,
+                  duration: prefersReducedMotion ? 0.05 : 0.56,
+                  delay: stage === 'opening' ? 0.14 : 0,
                   ease: [0.22, 1, 0.36, 1]
                 }}
-                className={`pointer-events-none absolute inset-x-[9%] top-[10%] h-[78%] rounded-xl bg-gradient-to-b from-[#FCF9F3] to-[#ECE7E0] dark:from-[#29151A] dark:to-[#170A0E] border-2 border-[#D8C7AD] dark:border-[#C8B293]/55 shadow-xl p-4 flex flex-col justify-between transition-colors duration-500 ${
+                className={`pointer-events-none absolute inset-x-[9%] top-[10%] h-[80%] rounded-lg bg-gradient-to-b from-[#FCF8F0] to-[#EAE1D2] border border-[#D4C3A8] shadow-[0_14px_28px_rgba(0,0,0,0.45)] p-4 sm:p-5 flex flex-col justify-between ${
                   stage === 'opening' ? 'z-[25]' : 'z-10'
                 }`}
               >
-                <div className="flex items-center justify-between border-b border-[#DED6CE] dark:border-[#D8C7AD]/25 pb-2">
-                  <span className="text-xs font-mono font-bold tracking-[0.2em] text-[#7E1C2A] dark:text-[#D8C7AD]">
-                    SIGNAL // P. V. MORE
+                <div className="flex items-center justify-between border-b border-[#D8CBB8] pb-2">
+                  <span className="text-xs font-mono font-bold tracking-[0.2em] text-[#7E1C2A]">
+                    PRATHA EXPRESS // LETTER
                   </span>
-                  <span className="w-2 h-2 rounded-full bg-[#C92336]" />
+                  <span className="w-2 h-2 rounded-full bg-[#8E1526]" />
                 </div>
-                <div className="space-y-2 opacity-40">
-                  <div className="h-2 w-2/3 rounded bg-[#7E1C2A]/30 dark:bg-[#D8C7AD]/35" />
-                  <div className="h-2 w-full rounded bg-[#6E6665]/25 dark:bg-[#D8C7AD]/20" />
-                  <div className="h-2 w-4/5 rounded bg-[#6E6665]/25 dark:bg-[#D8C7AD]/20" />
+                <div className="space-y-2.5 opacity-45">
+                  <div className="h-2 w-2/3 rounded bg-[#7E1C2A]/35" />
+                  <div className="h-2 w-full rounded bg-[#6E6665]/30" />
+                  <div className="h-2 w-4/5 rounded bg-[#6E6665]/30" />
                 </div>
               </motion.div>
 
-              {/* FRONT POCKET — FOLDED PAPER WINGS & BOTTOM TRIANGLE */}
-              <div className="pointer-events-none absolute inset-0 z-20 rounded-2xl overflow-hidden">
+              {/* FRONT POCKET — FOLDED PAPER WINGS, BOTTOM TRIANGLE & FIBRE TEXTURE */}
+              <div className="pointer-events-none absolute inset-0 z-20 rounded-xl overflow-hidden border border-[#2C040B]/70 shadow-[inset_0_0_24px_rgba(0,0,0,0.45)]">
                 {/* Left Folded Wing */}
                 <div
                   style={{
                     clipPath: 'polygon(0 0, 52% 52%, 0 100%)',
                     background:
-                      'linear-gradient(125deg, #A3192B 0%, #7E1C2A 58%, #540D18 100%)'
+                      'linear-gradient(128deg, #8F1526 0%, #720E1D 62%, #4D0812 100%)'
                   }}
                   className="absolute inset-0"
                 />
@@ -838,65 +1311,87 @@ export default function ContactSection({ onOpenResume }) {
                   style={{
                     clipPath: 'polygon(100% 0, 48% 52%, 100% 100%)',
                     background:
-                      'linear-gradient(235deg, #9C1728 0%, #741623 58%, #4C0B15 100%)'
+                      'linear-gradient(232deg, #871323 0%, #6B0D1B 62%, #470710 100%)'
                   }}
                   className="absolute inset-0"
                 />
-                {/* Bottom Folded Triangle Overlapping Wings */}
+                {/* Bottom Folded Triangle Overlapping Wings (with realistic overlap drop shadow) */}
                 <div
                   style={{
                     clipPath: 'polygon(0 100%, 50% 42%, 100% 100%)',
                     background:
-                      'linear-gradient(180deg, #B51E30 0%, #891625 45%, #5E0F1B 100%)'
+                      'linear-gradient(180deg, #9C182B 0%, #7A1020 52%, #520914 100%)'
                   }}
-                  className="absolute inset-0 drop-shadow-[0_-6px_14px_rgba(0,0,0,0.45)]"
+                  className="absolute inset-0 drop-shadow-[0_-6px_10px_rgba(8,2,4,0.62)]"
                 />
 
-                {/* Champagne-Gold Fold Crease Piping SVG */}
+                {/* Crimson Paper Fibre Overlay */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 opacity-75"
+                  style={{ filter: `url(#${uid}-crimson-fibre)` }}
+                />
+
+                {/* Physical Crease Folds, Recessed Seams & Soft Edge Vignette */}
                 <svg
                   viewBox="0 0 540 358"
                   fill="none"
                   preserveAspectRatio="none"
                   className="absolute inset-0 w-full h-full"
                 >
+                  {/* Deep crease shadow along overlapping bottom fold */}
                   <path
-                    d="M 2 356 L 270 150 L 538 356"
-                    stroke="#D8C7AD"
-                    strokeOpacity="0.55"
+                    d="M 1 357 L 270 149 L 539 357"
+                    stroke="#1D0307"
+                    strokeOpacity="0.65"
+                    strokeWidth="2.8"
+                  />
+                  {/* Subtle top edge light catching paper crease */}
+                  <path
+                    d="M 2 356 L 270 151 L 538 356"
+                    stroke="#F4C8BF"
+                    strokeOpacity="0.22"
+                    strokeWidth="1"
+                  />
+                  {/* Wing center fold creases */}
+                  <path
+                    d="M 2 3 L 270 185 L 538 3"
+                    stroke="#1C0307"
+                    strokeOpacity="0.42"
                     strokeWidth="1.6"
                   />
-                  <path
-                    d="M 2 4 L 270 184 L 538 4"
-                    stroke="#D8C7AD"
-                    strokeOpacity="0.25"
-                    strokeWidth="1.1"
-                  />
+                  {/* Soft thick cut-paper outer edge bevel */}
                   <rect
                     x="1"
                     y="1"
                     width="538"
                     height="356"
-                    rx="15"
-                    stroke="#D8C7AD"
-                    strokeOpacity="0.48"
-                    strokeWidth="1.8"
+                    rx="11"
+                    stroke="#F4C8BF"
+                    strokeOpacity="0.16"
+                    strokeWidth="1.4"
                   />
                 </svg>
 
-                {/* Subtle Satin Specular Sheen Across Bottom Envelope Body */}
+                {/* Warm Overhead Lamp Spill Across Bottom Fold */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.06] to-[#E8DCC6]/[0.08]"
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse 75% 65% at 50% 18%, rgba(255, 224, 184, 0.12) 0%, transparent 65%)'
+                  }}
                 />
               </div>
 
-              {/* HINGED TOP TRIANGULAR FRONT FLAP + CENTRED WITCH GUARDIAN */}
+              {/* HINGED TOP TRIANGULAR FLAP + PAPER FIBRE + STAMP & POSTMARK */}
               <motion.div
                 animate={{
-                  rotateX: isFlapOpen ? 174 : 0
+                  rotateX: isFlapOpen ? 142 : 0
                 }}
                 transition={{
                   duration: prefersReducedMotion ? 0.05 : 0.62,
+                  delay: stage === 'opening' ? 0.02 : 0,
                   ease: [0.22, 1, 0.36, 1]
                 }}
                 style={{
@@ -906,194 +1401,143 @@ export default function ContactSection({ onOpenResume }) {
                 }}
                 className="absolute inset-0 pointer-events-none"
               >
-                {/* FLAP FRONT FACE (Visible when closed) */}
+                {/* FLAP FRONT FACE (Visible when sealed) */}
                 <div
                   style={{ backfaceVisibility: 'hidden' }}
                   className="absolute inset-0"
                 >
-                  {/* Triangular Flap Paper Geometry */}
+                  {/* Triangular Thick Crimson Flap */}
                   <div
                     style={{
-                      clipPath: 'polygon(0 0, 100% 0, 50% 68%)',
+                      clipPath: 'polygon(0 0, 100% 0, 50% 66%)',
                       background:
-                        'linear-gradient(175deg, #D72638 0%, #B31B2D 42%, #7E1C2A 88%, #590E19 100%)'
+                        'linear-gradient(176deg, #A91B2F 0%, #861323 48%, #610B18 100%)'
                     }}
-                    className="absolute inset-0 rounded-t-2xl drop-shadow-[0_14px_22px_rgba(0,0,0,0.48)]"
+                    className="absolute inset-0 rounded-t-xl drop-shadow-[0_11px_14px_rgba(8,2,4,0.65)]"
                   >
-                    {/* Subtle Glossy Satin Reflection */}
+                    {/* Heavy Cotton Fibre Grain on Flap */}
                     <div
+                      aria-hidden="true"
+                      className="absolute inset-0 opacity-75"
+                      style={{ filter: `url(#${uid}-crimson-fibre)` }}
+                    />
+                    {/* Natural Warm Top-Lamp Lighting Gradient */}
+                    <div
+                      aria-hidden="true"
                       className="absolute inset-0"
                       style={{
                         background:
-                          'linear-gradient(115deg, rgba(255,255,255,0.12) 0%, transparent 45%, rgba(216,199,173,0.12) 100%)'
+                          'radial-gradient(ellipse 72% 68% at 50% 10%, rgba(255, 224, 184, 0.16) 0%, transparent 72%)'
                       }}
                     />
+                    {/* Postage Stamp & "Pratha Express" Postmark */}
+                    <PostageAndPostmark uid={uid} />
                   </div>
 
-                  {/* Champagne-Gold Embossed Flap V-Edges */}
+                  {/* Flap Bevelled Paper Thickness & Top Hinge Crease */}
                   <svg
                     viewBox="0 0 540 358"
                     fill="none"
                     preserveAspectRatio="none"
-                    className="absolute inset-0 w-full h-full"
+                    className="relative z-20 w-full h-full"
                   >
+                    {/* Subtle hinge crease along top fold */}
+                    <line
+                      x1="4"
+                      y1="2.5"
+                      x2="536"
+                      y2="2.5"
+                      stroke="#2B040A"
+                      strokeOpacity="0.45"
+                      strokeWidth="2"
+                    />
+                    {/* Soft bevelled paper thickness highlight on triangular cut edge */}
                     <path
-                      d="M 2 2 L 270 242 L 538 2"
-                      stroke="#E8DCC6"
-                      strokeOpacity="0.72"
-                      strokeWidth="2.2"
+                      d="M 2 2 L 270 235 L 538 2"
+                      stroke="#F4C8BF"
+                      strokeOpacity="0.24"
+                      strokeWidth="1.4"
                       strokeLinejoin="round"
                     />
                     <path
-                      d="M 16 10 L 270 228 L 524 10"
-                      stroke="#D8C7AD"
-                      strokeOpacity="0.32"
-                      strokeWidth="1"
+                      d="M 14 9 L 270 221 L 526 9"
+                      stroke="#2B040A"
+                      strokeOpacity="0.28"
+                      strokeWidth="0.9"
                     />
                   </svg>
-
-                  {/* ------------------------------------------------------ */}
-                  {/* WITCH GUARDIAN — EXACT CENTRE OF FRONT TRIANGULAR FLAP */}
-                  {/* Primary Clickable & Keyboard-Accessible Hotspot        */}
-                  {/* ------------------------------------------------------ */}
-                  {stage === 'sealed' && (
-                    <div className="pointer-events-auto absolute left-1/2 top-[39%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
-                      <button
-                        type="button"
-                        onClick={handleOpenEnvelope}
-                        onMouseEnter={() => setIsWitchHovered(true)}
-                        onMouseLeave={() => setIsWitchHovered(false)}
-                        aria-label="Click the Witch Guardian to open the Enchanted Letter"
-                        className="group relative w-[92px] sm:w-[116px] aspect-[3/4] flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8DCC6] rounded-full"
-                      >
-                        {/* Crimson / Champagne Magical Seal Ring Behind Her */}
-                        <motion.span
-                          aria-hidden="true"
-                          animate={
-                            prefersReducedMotion
-                              ? { opacity: 0.55 }
-                              : {
-                                  scale: isWitchHovered ? [1.05, 1.16, 1.05] : [0.95, 1.04, 0.95],
-                                  opacity: isWitchHovered ? 0.9 : [0.42, 0.65, 0.42]
-                                }
-                          }
-                          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                          className="pointer-events-none absolute inset-2 rounded-full blur-md"
-                          style={{
-                            background:
-                              'radial-gradient(circle, rgba(232, 220, 198, 0.42) 0%, rgba(201, 35, 54, 0.45) 55%, transparent 78%)'
-                          }}
-                        />
-
-                        {/* Gentle Floating Preserved Witch Sticker */}
-                        <motion.div
-                          animate={
-                            prefersReducedMotion
-                              ? {}
-                              : { y: [0, -5, 0], scale: isWitchHovered ? 1.06 : 1 }
-                          }
-                          transition={{
-                            y: { duration: 4.2, repeat: Infinity, ease: 'easeInOut' },
-                            scale: { duration: 0.25 }
-                          }}
-                          className="relative w-full h-full flex items-center justify-center"
-                        >
-                          <img
-                            src="/images/mystic-guardian.webp"
-                            alt="Mystic Guardian"
-                            loading="lazy"
-                            decoding="async"
-                            className="w-full h-full object-contain drop-shadow-[0_8px_16px_rgba(11,11,14,0.75)] select-none"
-                            draggable={false}
-                          />
-
-                          {/* Tiny Magical Sparks Around Her Hands (Stronger on Hover) */}
-                          {!prefersReducedMotion &&
-                            GUARDIAN_SPARKS.map((sp) => (
-                              <motion.span
-                                key={sp.id}
-                                aria-hidden="true"
-                                style={{
-                                  left: sp.x,
-                                  top: sp.y,
-                                  backgroundColor: sp.color,
-                                  boxShadow: `0 0 8px ${sp.color}`
-                                }}
-                                animate={{
-                                  x: [0, sp.dx, 0],
-                                  y: [0, sp.dy, 0],
-                                  opacity: isWitchHovered ? [0.35, 1, 0.35] : [0.1, 0.55, 0.1],
-                                  scale: isWitchHovered ? [0.8, 1.3, 0.8] : [0.6, 1, 0.6]
-                                }}
-                                transition={{
-                                  duration: sp.dur,
-                                  repeat: Infinity,
-                                  delay: sp.delay,
-                                  ease: 'easeInOut'
-                                }}
-                                className="pointer-events-none absolute w-1.5 h-1.5 rounded-full"
-                              />
-                            ))}
-                        </motion.div>
-                      </button>
-                    </div>
-                  )}
                 </div>
 
-                {/* FLAP INNER BACK FACE (Champagne Lining Visible When Open) */}
+                {/* FLAP INNER BACK FACE (Warm Cream Paper Lining Visible When Opened) */}
                 <div
                   style={{
                     backfaceVisibility: 'hidden',
                     transform: 'rotateX(180deg)',
-                    clipPath: 'polygon(0 0, 100% 0, 50% 68%)',
+                    clipPath: 'polygon(0 0, 100% 0, 50% 66%)',
                     background:
-                      'linear-gradient(180deg, #E8DCC6 0%, #D8C7AD 45%, #8B1E2D 100%)'
+                      'linear-gradient(180deg, #E8DAC3 0%, #D1BB98 54%, #7A1020 100%)'
                   }}
-                  className="absolute inset-0 rounded-t-2xl"
-                />
+                  className="absolute inset-0 rounded-t-xl border-t border-[#7A1020]/50"
+                >
+                  <svg
+                    viewBox="0 0 540 358"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    className="w-full h-full"
+                  >
+                    <path
+                      d="M 2 2 L 270 235 L 538 2"
+                      stroke="#7A1020"
+                      strokeOpacity="0.65"
+                      strokeWidth="3.2"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
               </motion.div>
-            </div>
 
-            {/* Realistic Floating Shadow Beneath Envelope */}
-            <motion.div
-              aria-hidden="true"
-              animate={
-                prefersReducedMotion || isFormVisible
-                  ? { opacity: 0.4 }
-                  : { scaleX: [1, 0.92, 1], opacity: [0.42, 0.28, 0.42] }
-              }
-              transition={{ duration: 5.4, repeat: Infinity, ease: 'easeInOut' }}
-              className="mx-auto mt-4 w-[78%] h-5 rounded-full blur-md"
-              style={{
-                background:
-                  'radial-gradient(ellipse at center, rgba(11, 11, 14, 0.55) 0%, rgba(126, 28, 42, 0.2) 55%, transparent 80%)'
-              }}
-            />
+              {/* 3D GUARDIAN WAX SEAL CENTERED ON FLAP TIP (Cracks open on click) */}
+              {(stage === 'sealed' || stage === 'opening') && (
+                <div className="pointer-events-auto absolute left-1/2 top-[63%] -translate-x-1/2 -translate-y-1/2 z-[35] flex items-center justify-center">
+                  <GuardianWaxSeal
+                    uid={uid}
+                    isCracking={stage === 'opening'}
+                    isHovered={isWitchHovered}
+                    prefersReducedMotion={Boolean(prefersReducedMotion)}
+                    onOpen={handleOpenEnvelope}
+                    onHoverStart={() => setIsWitchHovered(true)}
+                    onHoverEnd={() => setIsWitchHovered(false)}
+                  />
+                </div>
+              )}
+            </div>
           </motion.div>
 
           {/* ---------------------------------------------------------- */}
           {/* INSTRUCTION / STATUS BELOW THE ENVELOPE                    */}
           {/* ---------------------------------------------------------- */}
-          <div className="mt-5 text-center z-30">
+          <div className="mt-7 text-center z-30">
             {stage === 'sealed' && (
               <button
                 type="button"
                 onClick={handleOpenEnvelope}
                 onMouseEnter={() => setIsWitchHovered(true)}
                 onMouseLeave={() => setIsWitchHovered(false)}
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#1E1E24] border border-[#D8C7AD] dark:border-[#D8C7AD]/35 text-xs font-mono font-bold tracking-[0.2em] text-[#C92336] dark:text-[#E8DCC6] shadow-brand-sm hover:border-[#C92336] transition-colors cursor-pointer uppercase"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#D8C7AD]/40 text-xs font-mono font-bold tracking-[0.2em] text-[#C92336] dark:text-[#E8DCC6] shadow-brand-sm hover:border-[#C92336] dark:hover:border-[#D72638] transition-colors cursor-pointer uppercase"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#C92336] dark:text-[#D72638]" />
-                <span>CLICK THE GUARDIAN TO OPEN</span>
+                <span>BREAK WAX SEAL TO OPEN</span>
               </button>
             )}
 
             {(stage === 'opening' || stage === 'folding' || stage === 'transmitting') && (
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1E1E24] border border-[#D8C7AD]/40 text-xs font-mono font-bold tracking-[0.2em] text-[#E8DCC6] uppercase shadow-md">
-                <Sparkles className="w-3.5 h-3.5 text-[#D72638] animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#D8C7AD]/40 text-xs font-mono font-bold tracking-[0.2em] text-[#201B1C] dark:text-[#E8DCC6] uppercase shadow-brand-sm">
+                <Sparkles className="w-3.5 h-3.5 text-[#C92336] dark:text-[#D72638] animate-pulse" />
                 <span>
                   {stage === 'opening'
-                    ? 'UNSEALING ENCHANTED LETTER...'
+                    ? openingStep === 'cracking'
+                      ? 'CRACKING WAX SEAL...'
+                      : 'OPENING LETTER...'
                     : 'LETTER READY FOR TRANSMISSION'}
                 </span>
               </div>
@@ -1126,7 +1570,7 @@ export default function ContactSection({ onOpenResume }) {
               </motion.div>
             )}
           </div>
-        </div>
+      </div>
     </StationWrapper>
   );
 }
