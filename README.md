@@ -8,28 +8,29 @@ An immersive, interactive 3D developer portfolio showcasing my work in Artificia
 
 ## ✨ Overview
 
-This portfolio is designed as an interactive digital experience rather than a conventional developer website. It combines immersive 3D environments, holographic visuals, smooth animations, and functional interactive components to showcase my technical journey, projects, and experience.
+**Pratha Express** transforms this portfolio into a continuous railway-inspired engineering journey combining 3D interactive environments, printed tactile artifacts, smooth animations, and accessible fallbacks across desktop and mobile.
 
 ## 🚀 Features
 
-- **Cinematic 3D Introduction** — An immersive Three.js intro sequence with replay functionality through the developer terminal and footer.
-- **Interactive Technical Museum** — A 3D museum featuring five technical zones: AI & Intelligence, Programming Lab, Digital Architecture, Vision & Perception, and Data & Infrastructure.
-- **Projects & Experience** — Interactive project showcases with detailed information and professional experience.
-- **3D Credentials Showcase** — An interactive 3D trolley displaying certificates with PDF and image previews.
-- **Interactive Contact System** — A 3D envelope-inspired contact form powered by EmailJS, with direct email and clipboard options.
-- **Resume Integration** — ATS-friendly resume preview and automatically generated PDF.
-- **Developer Terminal** — A built-in command terminal for exploring portfolio interactions.
-- **Custom Interactive Cursor** — GPU-accelerated cursor effects and responsive interactions.
-- **Dynamic Themes** — Seamless dark and light theme switching.
+- **Skippable 3D Intro & Boarding Pass** — A Three.js Arc Reactor awakening intro followed by a one-time boarding ticket.
+- **Pratha Express SVG Train Navbar** — Interactive SVG locomotive and station coaches coupled on a steel track whose wheels rotate on scroll, with glowing active coach windows and a swipeable mobile view.
+- **3D Station Boards** — Custom dark-enamel and antique-gold CSS/SVG station signboards with overhead warm station lamps.
+- **Tech Museum (`Skills`)** — Lazy-loaded 3D exhibition hall whose doors open automatically on scroll, with a 5-wing directory sign, a **View all skills** grid (`Python`, `C#`, `JavaScript`, `.NET`, `React`, `Node.js`, AI/ML, and more), and mobile/reduced-motion fallbacks.
+- **Workshop (`Blueprint Table`)** — Near-black charcoal wood workbench displaying maroon engineering blueprints with white-line schematics, featuring **AETHER** on top plus **Aurevix**, **QAdapt**, **AcreMatrix**, and **Loop of Legends**, each with **View Details** (`ProjectModal`) and **GitHub** links.
+- **First Job (`CSISM Ticket`)** — Realistic vintage Indian Railways cardboard ticket with punched hole, perforated tear line, barcode, rubber stamp, and certificate modal/PDF links.
+- **Trophy Stop (`Platform Luggage Trolley`)** — Lazy-loaded 3D railway platform trolley with steel/wood/rubber detail, warm station lamp, and string-tagged framed certificates, plus readable card buttons below.
+- **Last Stop (`Enchanted Letter`)** — 3D envelope contact form powered by EmailJS alongside an always-visible direct email bar (`prathamore8806@gmail.com`) and resume PDF download.
+- **Quick View, Developer Terminal & Custom Cursor** — Instant summary modal, hidden terminal CLI (`Ctrl+\`` / `Ctrl+K`), `CrimsonCursor` desktop effect, and dark/light theme support.
 
 ## 💻 Featured Projects
 
-| Project | Description | Repository |
-|---|---|---|
-| **Aurevix** | AI-powered multimodal gesture and voice-controlled human-computer interaction system. | [GitHub](https://github.com/prathaaa8806/Aurevix) |
-| **QAdapt** | An adaptive learning-focused project. | [GitHub](https://github.com/prathaaa8806/QAdapt) |
-| **AcreMatrix** | AI-powered real estate property valuation platform combining rule-based calculations and machine learning. | [GitHub](https://github.com/prathaaa8806/AcreMatrix) |
-| **Loop of Legends** | An interactive RPG-inspired gaming website developed using web technologies. | [GitHub](https://github.com/prathaaa8806/loop-of-legends) |
+| Project | Stack | Description | Repository |
+|---|---|---|---|
+| **AETHER** | `C#`, `.NET 8`, `WPF`, `Groq API` | Voice-enabled AI desktop assistant for Windows integrating Groq chat, `Alt+S` screen vision, Edge-TTS neural voices, Win32 telemetry, and Ghost Agent background tasks. | [GitHub](https://github.com/prathaaa8806/Aether) |
+| **Aurevix** | `Python`, `OpenCV`, `MediaPipe`, `PySide6` | Smart gesture and voice-controlled touchless human-computer interaction system using 21-point 3D hand tracking. | [GitHub](https://github.com/prathaaa8806/Aurevix) |
+| **QAdapt** | `Python`, `AI/ML`, `Streamlit` | AI-powered queue and crowd prediction system with wait-time estimation and Streamlit telemetry analytics. | [GitHub](https://github.com/prathaaa8806/EDITH) |
+| **AcreMatrix** | `React`, `Node.js`, `Express.js`, `MongoDB`, `ML`, `Ollama` | AI-powered real estate valuation platform combining regression pricing pipelines with explainable Ollama LLM insights. | [GitHub](https://github.com/prathaaa8806/AcreMatrix) |
+| **Loop of Legends** | `JavaScript`, `HTML5 Canvas`, `CSS3`, `LocalStorage` | Fantasy RPG gaming website featuring an interactive realm map, character codex, episodic chronicles, and mini-games. | [GitHub](https://github.com/prathaaa8806/loop-of-legends) |
 
 ## 🛠️ Tech Stack
 
@@ -127,7 +128,7 @@ MyPortfolio/
 
 ## 👩‍💻 About Me
 
-I'm a second-year B.Tech student specializing in Artificial Intelligence and Machine Learning, passionate about building intelligent applications, AI-powered systems, automation solutions, and interactive full-stack experiences.
+I'm a B.Tech student specializing in Artificial Intelligence and Machine Learning (with a completed Diploma in Computer Engineering), passionate about building intelligent applications, AI-powered desktop and vision systems, automation tools, and full-stack web experiences.
 
 My interests include:
 - Artificial Intelligence & Machine Learning
