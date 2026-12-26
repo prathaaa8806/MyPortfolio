@@ -85,15 +85,15 @@ function generateResumePdf() {
 
   // Section Header Generator (clean top breathing room + preserved palette)
   const drawSectionHeader = (title) => {
-    currentY -= 11;
+    currentY -= 8.5;
     setColor(245, 242, 237); // #F5F2ED
-    drawRect(marginX - 2, currentY - 3, contentWidth + 4, 16, true, false);
+    drawRect(marginX - 2, currentY - 3, contentWidth + 4, 15, true, false);
 
     setColor(201, 35, 54); // #C92336
-    drawRect(marginX - 2, currentY - 3, 3.2, 16, true, false);
+    drawRect(marginX - 2, currentY - 3, 3.2, 15, true, false);
 
     drawText(title.toUpperCase(), marginX + 7, currentY + 1.5, '/F2', 9.2, 32, 27, 28);
-    currentY -= 16;
+    currentY -= 14.5;
   };
 
   // 02. PROFESSIONAL SUMMARY
@@ -109,9 +109,9 @@ function generateResumePdf() {
   // 03. SKILLS
   drawSectionHeader('Skills');
   const skillGroups = [
-    { label: 'Programming Languages:', val: 'Python, JavaScript (ES6+), SQL, C, C++, HTML5, CSS3' },
-    { label: 'Frameworks & Technologies:', val: 'React.js, Tailwind CSS, Node.js, Express, Three.js, PHP' },
-    { label: 'AI / ML & Computer Vision:', val: 'Machine Learning, OpenCV, MediaPipe, NumPy, Pandas, Ollama, Streamlit' },
+    { label: 'Programming Languages:', val: 'Python, C#, JavaScript (ES6+), SQL, C, HTML5, CSS3' },
+    { label: 'Frameworks & Technologies:', val: '.NET 8, WPF, React.js, Tailwind CSS, Node.js, Express, Three.js, PHP' },
+    { label: 'AI / ML & Computer Vision:', val: 'Machine Learning, OpenCV, MediaPipe, Groq API, NumPy, Pandas, Ollama, Streamlit' },
     { label: 'Tools & Platforms:', val: 'Git, GitHub, VS Code, Postman, Vite, MongoDB, MySQL, UI/UX Wireframing' },
     { label: 'Soft Skills:', val: 'Analytical Problem Solving, Leadership, Teamwork, Technical Communication, Adaptability, Fast Learner' },
     { label: 'Languages:', val: 'English (Fluent), Marathi (Native), Hindi (Fluent)' }
@@ -153,7 +153,7 @@ function generateResumePdf() {
   const eduItems = [
     {
       degree: 'B.Tech in Artificial Intelligence and Machine Learning',
-      status: 'Currently Second Year',
+      status: '2026 \u2013 Present',
       institute: 'S.T. John College of Engineering and Management, Palghar',
       details: 'Focus: Machine Learning Fundamentals, Neural Reasoning, Algorithms, Intelligent Systems'
     },
@@ -229,9 +229,17 @@ function generateResumePdf() {
   );
   currentY -= 8;
 
-  // 07. PROJECTS (All 4 Existing Projects Preserved Verbatim)
+  // 07. PROJECTS (5 Projects — AETHER First)
   drawSectionHeader('Projects');
   const projects = [
+    {
+      title: 'AETHER \u2013 Voice-Enabled AI Desktop Companion',
+      tech: 'C#, .NET 8, WPF, Groq API',
+      bullets: [
+        'Built a Windows desktop companion integrating Groq streaming chat, Alt+S screen vision, and Edge-TTS / SAPI 5 voice output.',
+        'Implemented Win32 CPU/RAM telemetry, Windows app/volume control, global hotkeys, and Ghost Agent dossier tasks.'
+      ]
+    },
     {
       title: 'Aurevix \u2013 Real-Time AI Gesture Recognition Interface',
       tech: 'Python, OpenCV, MediaPipe, PySide6',
@@ -272,14 +280,14 @@ function generateResumePdf() {
     currentY -= 10.5;
 
     p.bullets.forEach((b) => {
-      drawText('\u2013', marginX + 6, currentY, '/F1', 8.2, 201, 35, 54);
-      const bLines = wrapText(b, 114);
+      drawText('\u2013', marginX + 6, currentY, '/F1', 8.1, 201, 35, 54);
+      const bLines = wrapText(b, 118);
       bLines.forEach((bLine) => {
-        drawText(bLine, marginX + 14, currentY, '/F1', 8.2, 110, 102, 101);
-        currentY -= 10;
+        drawText(bLine, marginX + 14, currentY, '/F1', 8.1, 110, 102, 101);
+        currentY -= 9.5;
       });
     });
-    currentY -= 5;
+    currentY -= 3.2;
   });
 
   // Bottom footer accent bar

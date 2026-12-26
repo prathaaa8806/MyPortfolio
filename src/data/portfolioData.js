@@ -79,6 +79,7 @@ export const educationData = [
     number: "01",
     degree: "Bachelor of Technology – Artificial Intelligence and Machine Learning",
     status: "Currently in Second Year",
+    timeline: "2026 – Present",
     institution: "St. John College of Engineering and Management",
     description: "Deepening practical and theoretical knowledge in machine learning architectures, neural networks, natural language processing, computer vision, and scalable intelligent systems.",
     highlights: ["Neural Networks & Deep Learning", "Machine Learning Algorithms", "Computer Vision & MediaPipe", "Data Structures & Advanced Algorithms"],
@@ -88,10 +89,34 @@ export const educationData = [
     number: "02",
     degree: "Diploma in Computer Engineering",
     status: "Completed",
+    timeline: "2024–2026",
     institution: "St. John College of Engineering and Management",
     description: "Built strong foundation in computer engineering principles, operating systems, database management, software development, and algorithms.",
     highlights: ["Software Engineering Fundamentals", "Database Systems & SQL", "Computer Graphics & Mathematics", "Object-Oriented Programming"],
     active: false
+  }
+];
+
+export const skillGroupsData = [
+  {
+    id: "languages",
+    title: "Languages",
+    items: ["Python", "C#", "JavaScript", "HTML", "CSS", "SQL"]
+  },
+  {
+    id: "ai-ml",
+    title: "AI/ML",
+    items: ["Machine Learning", "Deep Learning", "LLMs", "NLP", "PyTorch", "OpenCV", "MediaPipe"]
+  },
+  {
+    id: "web",
+    title: "Web",
+    items: ["React", "Node.js", "Express", ".NET", "MongoDB", "MySQL", "SQLite", "Supabase"]
+  },
+  {
+    id: "tools",
+    title: "Tools",
+    items: ["Git", "GitHub", "VS Code", "Vite", "Streamlit", "Ollama"]
   }
 ];
 
@@ -104,7 +129,7 @@ export const skillsData = {
       name: "Programming",
       icon: "Code",
       tagline: "Core Logic & Syntax",
-      skills: ["Python", "JavaScript", "HTML", "CSS", "SQL"]
+      skills: ["Python", "C#", "JavaScript", "HTML", "CSS", "SQL"]
     },
     {
       id: "ai-ml",
@@ -124,8 +149,8 @@ export const skillsData = {
       id: "frontend-backend",
       name: "Frontend & Backend Development",
       icon: "Layers",
-      tagline: "Reactive Web & APIs",
-      skills: ["React", "Node.js", "Express", "Vite"]
+      tagline: "Desktop, Web & APIs",
+      skills: ["React", "Node.js", "Express", ".NET", "Vite"]
     },
     {
       id: "databases",
@@ -143,6 +168,13 @@ export const skillsData = {
     }
   ],
   projects: [
+    {
+      id: "aether",
+      name: "AETHER",
+      title: "Voice-Enabled AI Desktop Companion",
+      description: "Voice-enabled AI desktop assistant for Windows integrating Groq API streaming chat and screen vision, neural voice synthesis, Win32 hardware telemetry, and autonomous Ghost Agent tasks.",
+      technologies: ["C#", ".NET 8", "WPF", "Groq API"]
+    },
     {
       id: "aurevix",
       name: "Aurevix",
@@ -182,6 +214,15 @@ export const skillsData = {
       symbol: "Py",
       description: "High-level, versatile programming language widely used in AI, computer vision, data analysis, and backend systems.",
       connectedProjects: ["Aurevix", "QAdapt"]
+    },
+    "C#": {
+      name: "C#",
+      category: "Programming",
+      categoryId: "programming",
+      iconName: "Code2",
+      symbol: "C#",
+      description: "Strongly-typed object-oriented language powering Windows desktop applications, asynchronous services, and Win32 system integrations.",
+      connectedProjects: ["AETHER"]
     },
     "JavaScript": {
       name: "JavaScript",
@@ -324,6 +365,15 @@ export const skillsData = {
       description: "Next-generation frontend tooling offering instantaneous Hot Module Replacement (HMR) and optimized Rollup production bundling.",
       connectedProjects: []
     },
+    ".NET": {
+      name: ".NET",
+      category: "Frontend & Backend Development",
+      categoryId: "frontend-backend",
+      iconName: "Layers",
+      symbol: ".NET",
+      description: "Modular cross-platform runtime (.NET 8) powering WPF Windows desktop clients, dependency injection containers, and ASP.NET Core REST APIs.",
+      connectedProjects: ["AETHER"]
+    },
 
     // 5. Databases
     "MongoDB": {
@@ -425,9 +475,43 @@ export const skillsData = {
 
 export const projectsData = [
   {
-    id: "aurevix",
+    id: "aether",
     number: "01",
     badgeNumber: "PROJECT 01",
+    title: "AETHER",
+    fullTitle: "AETHER Core Engine — Voice-Enabled AI Desktop Companion",
+    category: "AI Desktop Assistant",
+    shortDescription: "Voice-enabled AI desktop assistant for Windows.",
+    technologies: ["C#", ".NET 8", "WPF", "Groq API"],
+    accentColor: "#C92336",
+    secondaryAccent: "#7E1C2A",
+    highlightTag: ".NET 8 WPF & Groq AI Companion",
+    modalData: {
+      problemStatement: "Standard browser chatbots remain isolated from native Windows workflows, unable to inspect active application screens, report live CPU/RAM telemetry, control OS actions, or execute asynchronous background research from a global hotkey.",
+      proposedSolution: "Built with C# on .NET 8 and WPF, AETHER unites a global-hotkey desktop HUD (Alt+Space), Groq API conversational streaming and screen vision (Alt+S), Microsoft Edge-TTS neural voices with SAPI 5 offline fallback, Win32 hardware telemetry, and an autonomous Ghost Agent.",
+      keyFeatures: [
+        "AETHER Vision (Alt+S): captures the active Windows display via System.Drawing and streams Groq vision analysis",
+        "Autonomous Ghost Agent: runs background tasks to compile Markdown intelligence dossiers inside the Workspace folder",
+        "Neural Voice Pipeline: Edge-TTS voices (English & Hindi) with Hinglish transliteration, SAPI 5 offline fallback, and echo suppression",
+        "Live System Telemetry HUD: reads CPU% via GetSystemTimes and RAM% via GlobalMemoryStatusEx Win32 APIs",
+        "Windows Desktop Control: voice/text app launching, volume mute/adjust via WM_APPCOMMAND, workstation lock, and system tray residency"
+      ],
+      techStack: [
+        { name: "C#", role: "Modular CoreEngine, Win32 interop, speech recognition, and background Ghost Agent" },
+        { name: ".NET 8", role: "Runtime across JarvisCoreEngine, WPF Desktop HUD, and ASP.NET Core API layer" },
+        { name: "WPF", role: "Arc Reactor desktop HUD, global summon hotkeys, settings window, and tray icon" },
+        { name: "Groq API", role: "Conversational LLM completions, Vision screen analysis, and Ghost Agent dossier synthesis" }
+      ],
+      myContribution: "Architected the multi-project .NET 8 solution (JarvisCoreEngine, Desktop WPF HUD, ASP.NET Core API), integrated Edge-TTS neural speech with mic echo suppression, implemented Win32 CPU/RAM telemetry, and built the Ghost Agent dossier pipeline.",
+      challengesAndLearnings: "Preventing continuous speech recognition from picking up the assistant's own spoken responses; solved by pausing SpeechRecognitionEngine during TTS playback and resuming once playback completes.",
+      githubUrl: "https://github.com/prathaaa8806/Aether",
+      liveDemoUrl: null
+    }
+  },
+  {
+    id: "aurevix",
+    number: "02",
+    badgeNumber: "PROJECT 02",
     title: "AUREVIX",
     fullTitle: "Smart Gesture and Voice Controlled Virtual Interaction System",
     category: "Computer Vision & HCI",
@@ -440,7 +524,7 @@ export const projectsData = [
       problemStatement: "Traditional keyboard and mouse peripherals can be limiting in sterile environments (e.g., surgical suites, culinary spaces), accessibility-challenged scenarios, or immersive multimedia presentations where contact-free control is essential.",
       proposedSolution: "AUREVIX combines real-time 21-point hand landmark tracking with robust voice recognition to execute desktop navigation, window manipulation, cursor tracking, and media control completely hands-free.",
       keyFeatures: [
-        "Real-time 21-point 3D hand tracking with sub-30ms latency using MediaPipe",
+        "Real-time 21-point 3D hand tracking using MediaPipe",
         "Dynamic multi-finger gesture recognition for cursor translation, clicks, and scrolling",
         "Multithreaded voice command engine operating in parallel with visual frame processing",
         "Hardware-accelerated desktop GUI built with PySide6 for live visual feedback",
@@ -460,8 +544,8 @@ export const projectsData = [
   },
   {
     id: "qadapt",
-    number: "02",
-    badgeNumber: "PROJECT 02",
+    number: "03",
+    badgeNumber: "PROJECT 03",
     title: "QADAPT",
     fullTitle: "AI-Powered Queue & Crowd Prediction System",
     category: "AI / ML & Predictive Analytics",
@@ -494,8 +578,8 @@ export const projectsData = [
   },
   {
     id: "acrematrix",
-    number: "03",
-    badgeNumber: "PROJECT 03",
+    number: "04",
+    badgeNumber: "PROJECT 04",
     title: "ACREMATRIX",
     fullTitle: "AI-Powered Real Estate Valuation System",
     category: "Full Stack AI & FinTech",
@@ -529,8 +613,8 @@ export const projectsData = [
   },
   {
     id: "loop-of-legends",
-    number: "04",
-    badgeNumber: "PROJECT 04",
+    number: "05",
+    badgeNumber: "PROJECT 05",
     title: "LOOP OF LEGENDS",
     fullTitle: "Loop of Legends: Fantasy RPG Gaming & Lore Web Platform",
     tagline: "Enter the Rift. Forge Your Character. Command the Legends.",
@@ -700,7 +784,7 @@ export const terminalCommands = {
   • genesis      - Replay the Project Genesis Cinematic 3D Awakening Intro
   • about        - Overview of background, passions, and vision
   • skills       - Full list of AI, ML, Full Stack, and Vision toolkits
-  • projects     - Summary of the 4 flagship projects (Aurevix, QAdapt, AcreMatrix, Loop of Legends)
+  • projects     - Summary of the 5 flagship projects (AETHER, Aurevix, QAdapt, AcreMatrix, Loop of Legends)
   • education    - Current B.Tech & completed Diploma milestones
   • experience   - CSISM Technologies internship details
   • certificates - Dedicated credentials (Research Paper, MSBTE, Internship)
@@ -717,13 +801,13 @@ export const terminalCommands = {
   "THE SYSTEM DOESN'T LOAD. IT AWAKENS."
   Initiating sequence...`,
   certificates: `CREDENTIALS & RECOGNITION:
-  1. RESEARCH PAPER CERTIFICATE
-     Category: Research & Publication | Issued: May 2024
-     Topic: Smart Gesture and Voice Controlled Virtual Interaction System
-  2. MSBTE COMPETITION CERTIFICATE
-     Category: Competition & Recognition | Issued: March 2024
+  1. MSBTE STATE LEVEL TECHNICAL COMPETITION CERTIFICATE
+     Category: Competition & Recognition | Issued: 16th March 2026
      Issuer: Maharashtra State Board of Technical Education (MSBTE)
-  3. INTERNSHIP CERTIFICATE
+  2. RESEARCH PAPER PRESENTATION & PUBLICATION CERTIFICATE
+     Category: Research & Publication | Issued: March 2026
+     Paper: AUREVIX (IJAR, Vol 14, Issue 3, DOI: 10.21474/IJAR01)
+  3. WEB DEVELOPMENT INTERNSHIP CERTIFICATE
      Category: Professional Experience | Duration: 2 June 2025 – 2 September 2025
      Organization: CSISM Technologies | Role: Web Development Intern`,
   about: `PROFILE:
@@ -733,21 +817,22 @@ export const terminalCommands = {
   Passionate about developing intelligent applications, Large Language Models,
   Computer Vision with OpenCV/MediaPipe, and scalable Full Stack web architectures.`,
   skills: `CORE TECH STACK:
-  [Languages]      Python, JavaScript, HTML, CSS, SQL
+  [Languages]      Python, C#, JavaScript, HTML, CSS, SQL
   [AI / ML]        Artificial Intelligence, Machine Learning, Deep Learning, LLMs, NLP, Computer Vision, PyTorch
-  [Frameworks]     React, Node.js, Express.js, OpenCV, MediaPipe, Streamlit, PySide6
+  [Frameworks]     React, Node.js, Express.js, .NET 8 / WPF, OpenCV, MediaPipe, Streamlit, PySide6
   [Databases]      MongoDB, MySQL, SQLite, Supabase
-  [Tools]          Git, GitHub, VS Code, Vite, Ollama`,
+  [Tools]          Git, GitHub, VS Code, Vite, Groq API, Ollama`,
   projects: `FLAGSHIP PROJECTS:
-  1. AUREVIX       - Smart Gesture and Voice Controlled Virtual Interaction System
-  2. QADAPT        - AI-Powered Queue & Crowd Prediction System
-  3. ACREMATRIX    - AI-Powered Real Estate Valuation System
-  4. LOOP OF LEGENDS - RPG Gaming Website (github.com/prathaaa8806/loop-of-legends)`,
+  1. AETHER          - Voice-enabled AI desktop assistant for Windows (github.com/prathaaa8806/Aether)
+  2. AUREVIX         - Smart Gesture and Voice Controlled Virtual Interaction System (github.com/prathaaa8806/Aurevix)
+  3. QADAPT          - AI-Powered Queue & Crowd Prediction System (github.com/prathaaa8806/EDITH)
+  4. ACREMATRIX      - AI-Powered Real Estate Valuation System (github.com/prathaaa8806/AcreMatrix)
+  5. LOOP OF LEGENDS - RPG Gaming Website (github.com/prathaaa8806/loop-of-legends)`,
   education: `MY ACADEMIC JOURNEY:
-  • Education 01: Diploma in Computer Engineering
-    Status: Completed | St. John College of Engineering and Management
-  • Education 02: Bachelor of Technology – Artificial Intelligence and Machine Learning
-    Status: Currently in Second Year | St. John College of Engineering and Management`,
+  • Education 01: Bachelor of Technology – Artificial Intelligence and Machine Learning
+    Timeline: 2026 – Present | St. John College of Engineering and Management
+  • Education 02: Diploma in Computer Engineering
+    Timeline: 2024–2026 (Completed) | St. John College of Engineering and Management`,
   experience: `WHERE I GAINED EXPERIENCE:
   • CSISM Technologies | Web Development Intern
     Duration: 2 June 2025 – 2 September 2025

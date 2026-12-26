@@ -168,3 +168,33 @@ html.dark ::-webkit-scrollbar-thumb:hover,
     cursor: auto !important;
   }
 }
+
+/* Hide scrollbars on swipeable mobile train track */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Vintage Ticket Real Punched Hole & Tear-Line Notches */
+.vintage-ticket-mask {
+  -webkit-mask-image: radial-gradient(circle 8px at 26px 26px, transparent 8px, #000 8.5px);
+  mask-image: radial-gradient(circle 8px at 26px 26px, transparent 8px, #000 8.5px);
+}
+
+@media (min-width: 768px) {
+  .vintage-ticket-mask {
+    -webkit-mask-image:
+      radial-gradient(circle 8px at 26px 26px, transparent 8px, #000 8.5px),
+      radial-gradient(circle 7px at 72% 0px, transparent 7px, #000 7.5px),
+      radial-gradient(circle 7px at 72% 100%, transparent 7px, #000 7.5px);
+    mask-image:
+      radial-gradient(circle 8px at 26px 26px, transparent 8px, #000 8.5px),
+      radial-gradient(circle 7px at 72% 0px, transparent 7px, #000 7.5px),
+      radial-gradient(circle 7px at 72% 100%, transparent 7px, #000 7.5px);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}

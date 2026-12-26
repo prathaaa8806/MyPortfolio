@@ -6,7 +6,6 @@ import {
   Layers,
   Eye,
   Database,
-  Cpu,
   DoorOpen,
   RotateCcw,
   ChevronLeft,
@@ -16,11 +15,12 @@ import {
   Github,
   Compass,
   Sparkles,
-  FolderGit2
+  FolderGit2,
+  LayoutGrid
 } from 'lucide-react';
-import { TechMuseumEngine } from '../components/TechMuseumEngine';
 import MysticGuardian from '../components/MysticGuardian';
-import { skillsData, projectsData } from '../data/portfolioData';
+import StationWrapper from '../components/StationWrapper';
+import { projectsData, skillGroupsData } from '../data/portfolioData';
 
 const EXHIBITION_ZONES = [
   {
@@ -67,8 +67,8 @@ const EXHIBITION_ZONES = [
         note: 'Primary language for AI/ML models, MediaPipe/OpenCV pipelines, and Streamlit dashboards (Aurevix, QAdapt).'
       },
       {
-        name: 'C++',
-        note: 'Strong foundation in memory-conscious logic, object-oriented design, and performance-critical algorithms.'
+        name: 'C#',
+        note: 'Object-oriented language powering Windows desktop services, speech pipelines, and Win32 telemetry (AETHER).'
       },
       {
         name: 'JavaScript',
@@ -79,7 +79,7 @@ const EXHIBITION_ZONES = [
         note: 'Structured relational querying, schema architecture, joins, and transactional data management.'
       }
     ],
-    relatedProjectIds: ['aurevix', 'qadapt', 'loop-of-legends']
+    relatedProjectIds: ['aether', 'aurevix', 'qadapt', 'loop-of-legends']
   },
   {
     id: 'digital-architecture',
@@ -108,11 +108,15 @@ const EXHIBITION_ZONES = [
         note: 'Event-driven REST APIs and Express service orchestration bridging frontends with databases and ML models.'
       },
       {
+        name: '.NET',
+        note: 'Modular .NET 8 runtime powering WPF desktop interfaces and ASP.NET Core services (AETHER).'
+      },
+      {
         name: 'Full-Stack Development',
         note: 'End-to-end delivery from responsive frontend views down to API endpoints and persistent databases.'
       }
     ],
-    relatedProjectIds: ['acrematrix', 'loop-of-legends']
+    relatedProjectIds: ['aether', 'acrematrix', 'loop-of-legends']
   },
   {
     id: 'vision-perception',
@@ -178,9 +182,11 @@ export default function SkillsSection({ onSelectProject }) {
   const prefersReducedMotion = useReducedMotion();
   const mountRef = useRef(null);
   const engineRef = useRef(null);
-  const pendingEnterRef = useRef(false);
+  const pendingZoneRef = useRef(null);
+  const hasAutoOpenedRef = useRef(false);
 
   const [museumMode, setMuseumMode] = useState('entrance'); // 'entrance' | 'opening' | 'atrium' | 'zone'
+  const [showAllSkillsGrid, setShowAllSkillsGrid] = useState(false);
   const [activeZoneId, setActiveZoneId] = useState(null);
   const [hoveredZoneId, setHoveredZoneId] = useState(null);
   const [selectedTechName, setSelectedTechName] = useState(null);
@@ -188,6 +194,18 @@ export default function SkillsSection({ onSelectProject }) {
   const [isEntranceHovered, setIsEntranceHovered] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
   const [isNearViewport, setIsNearViewport] = useState(false);
+  const [isPhoneViewport, setIsPhoneViewport] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+  const [force3DOnPhone, setForce3DOnPhone] = useState(false);
+
+  useEffect(() => {
+    const onResize = () => setIsPhoneViewport(window.innerWidth < 768);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const showFallback = webglFailed || !!prefersReducedMotion || (isPhoneViewport && !force3DOnPhone);
 
   const activeZone = EXHIBITION_ZONES.find((z) => z.id === activeZoneId) || null;
   const hoveredZone = EXHIBITION_ZONES.find((z) => z.id === hoveredZoneId) || null;
@@ -199,7 +217,7 @@ export default function SkillsSection({ onSelectProject }) {
   // Defer constructing the 3D museum scene until the container approaches the viewport (~300px)
   useEffect(() => {
     const container = mountRef.current;
-    if (!container || isNearViewport) return undefined;
+    if (showFallback || showAllSkillsGrid || !container || isNearViewport) return undefined;
 
     const checkBoundsNear = () => {
       const el = mountRef.current;
@@ -244,95 +262,119 @@ export default function SkillsSection({ onSelectProject }) {
       window.removeEventListener('scroll', onViewportChange);
       window.removeEventListener('resize', onViewportChange);
     };
-  }, [isNearViewport]);
+  }, [isNearViewport, showFallback, showAllSkillsGrid]);
 
   useEffect(() => {
     const container = mountRef.current;
-    if (!isNearViewport || !container) return undefined;
+    if (showFallback || showAllSkillsGrid || !isNearViewport || !container) return undefined;
 
+    let disposed = false;
+    let themeObserver;
+    let intersectionObserver;
+    let resizeObserver;
+    let resizeTimer = null;
     const isDarkMode = () => document.documentElement.classList.contains('dark');
 
-    const engine = new TechMuseumEngine(container, {
-      isReducedMotion: !!prefersReducedMotion,
-      isDark: isDarkMode(),
-      onStateChange: (mode, zoneId) => {
-        setMuseumMode(mode);
-        setActiveZoneId(zoneId || null);
-        if (zoneId) {
+    import('../components/TechMuseumEngine').then(({ TechMuseumEngine }) => {
+      if (disposed || !mountRef.current) return;
+
+      const engine = new TechMuseumEngine(container, {
+        isReducedMotion: !!prefersReducedMotion,
+        isDark: isDarkMode(),
+        onStateChange: (mode, zoneId) => {
+          setMuseumMode(mode);
+          setActiveZoneId(zoneId || null);
+          if (zoneId) {
+            const z = EXHIBITION_ZONES.find((item) => item.id === zoneId);
+            setSelectedTechName(z?.technologies[0]?.name || null);
+            setIsProjectsDrawerOpen(false);
+          } else {
+            setSelectedTechName(null);
+          }
+        },
+        onHoverZone: (zoneId) => setHoveredZoneId(zoneId),
+        onSelectZone: (zoneId) => {
+          setActiveZoneId(zoneId);
           const z = EXHIBITION_ZONES.find((item) => item.id === zoneId);
           setSelectedTechName(z?.technologies[0]?.name || null);
-          setIsProjectsDrawerOpen(false);
-        } else {
-          setSelectedTechName(null);
-        }
-      },
-      onHoverZone: (zoneId) => setHoveredZoneId(zoneId),
-      onSelectZone: (zoneId) => {
-        setActiveZoneId(zoneId);
-        const z = EXHIBITION_ZONES.find((item) => item.id === zoneId);
-        setSelectedTechName(z?.technologies[0]?.name || null);
-      },
-      onWebGLError: () => setWebglFailed(true)
-    });
-    engineRef.current = engine;
-    if (pendingEnterRef.current) {
-      pendingEnterRef.current = false;
-      engine.enterMuseum();
-    }
+        },
+        onWebGLError: () => setWebglFailed(true)
+      });
+      engineRef.current = engine;
 
-    const themeObserver = new MutationObserver(() => {
-      engine.setTheme(isDarkMode());
-    });
-    themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['class']
-    });
+      if (pendingZoneRef.current) {
+        const queuedZone = pendingZoneRef.current;
+        pendingZoneRef.current = null;
+        engine.focusZone(queuedZone);
+      } else if (hasAutoOpenedRef.current) {
+        engine.enterMuseum();
+      }
 
-    const intersectionObserver = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[entries.length - 1];
-        if (entry) engine.setInView(entry.isIntersecting);
-      },
-      { threshold: 0.01 }
-    );
-    intersectionObserver.observe(container);
+      themeObserver = new MutationObserver(() => {
+        engine.setTheme(isDarkMode());
+      });
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class']
+      });
 
-    let lastWidth = container.clientWidth;
-    let lastHeight = container.clientHeight;
-    let resizeTimer = null;
+      intersectionObserver = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[entries.length - 1];
+          if (!entry) return;
+          engine.setInView(entry.isIntersecting);
+          // Open doors automatically when section scrolls into view (no Enter click, no scroll hijacking)
+          if (entry.isIntersecting && !hasAutoOpenedRef.current) {
+            hasAutoOpenedRef.current = true;
+            if (!pendingZoneRef.current) {
+              engine.enterMuseum();
+            }
+          }
+        },
+        { threshold: 0.18 }
+      );
+      intersectionObserver.observe(container);
 
-    const resizeObserver = new ResizeObserver(() => {
-      if (resizeTimer) clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        if (!mountRef.current || !engineRef.current) return;
-        const nextWidth = mountRef.current.clientWidth;
-        const nextHeight = mountRef.current.clientHeight;
-        // Ignore small height-only shifts (e.g. mobile browser address bar show/hide)
-        if (nextWidth === lastWidth && Math.abs(nextHeight - lastHeight) < 120) {
-          return;
-        }
-        lastWidth = nextWidth;
-        lastHeight = nextHeight;
-        engineRef.current.handleResize();
-      }, 150);
+      let lastWidth = container.clientWidth;
+      let lastHeight = container.clientHeight;
+
+      resizeObserver = new ResizeObserver(() => {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (!mountRef.current || !engineRef.current) return;
+          const nextWidth = mountRef.current.clientWidth;
+          const nextHeight = mountRef.current.clientHeight;
+          if (nextWidth === lastWidth && Math.abs(nextHeight - lastHeight) < 120) {
+            return;
+          }
+          lastWidth = nextWidth;
+          lastHeight = nextHeight;
+          engineRef.current.handleResize();
+        }, 150);
+      });
+      resizeObserver.observe(container);
     });
-    resizeObserver.observe(container);
 
     return () => {
+      disposed = true;
       if (resizeTimer) clearTimeout(resizeTimer);
-      themeObserver.disconnect();
-      intersectionObserver.disconnect();
-      resizeObserver.disconnect();
-      engine.dispose();
-      engineRef.current = null;
+      themeObserver?.disconnect();
+      intersectionObserver?.disconnect();
+      resizeObserver?.disconnect();
+      if (engineRef.current) {
+        engineRef.current.dispose();
+        engineRef.current = null;
+      }
     };
-  }, [isNearViewport, prefersReducedMotion]);
+  }, [showFallback, showAllSkillsGrid, isNearViewport, prefersReducedMotion]);
 
   // Esc key navigation inside the museum
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key !== 'Escape') return;
-      if (isProjectsDrawerOpen) {
+      if (showAllSkillsGrid) {
+        setShowAllSkillsGrid(false);
+      } else if (isProjectsDrawerOpen) {
         setIsProjectsDrawerOpen(false);
       } else if (museumMode === 'zone') {
         handleBackToAtrium();
@@ -340,20 +382,7 @@ export default function SkillsSection({ onSelectProject }) {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [museumMode, isProjectsDrawerOpen]);
-
-  const handleEnterMuseum = () => {
-    if (webglFailed) {
-      setMuseumMode('atrium');
-      return;
-    }
-    if (engineRef.current) {
-      engineRef.current.enterMuseum();
-      return;
-    }
-    pendingEnterRef.current = true;
-    setIsNearViewport(true);
-  };
+  }, [museumMode, isProjectsDrawerOpen, showAllSkillsGrid]);
 
   const handleReturnEntrance = () => {
     setIsProjectsDrawerOpen(false);
@@ -379,14 +408,21 @@ export default function SkillsSection({ onSelectProject }) {
 
   const handleSelectZone = (zoneId) => {
     setIsProjectsDrawerOpen(false);
+    setShowAllSkillsGrid(false);
     const z = EXHIBITION_ZONES.find((item) => item.id === zoneId);
     setSelectedTechName(z?.technologies[0]?.name || null);
+    hasAutoOpenedRef.current = true;
     if (webglFailed) {
       setMuseumMode('zone');
       setActiveZoneId(zoneId);
       return;
     }
-    engineRef.current?.focusZone(zoneId);
+    if (engineRef.current) {
+      engineRef.current.focusZone(zoneId);
+      return;
+    }
+    pendingZoneRef.current = zoneId;
+    setIsNearViewport(true);
   };
 
   const handleStepZone = (dir) => {
@@ -409,88 +445,141 @@ export default function SkillsSection({ onSelectProject }) {
 
   const isInsideMuseum = museumMode === 'atrium' || museumMode === 'zone';
 
+  const museumControls = (
+    <div className="flex flex-wrap items-center gap-2.5">
+      <button
+        type="button"
+        onClick={() => setShowAllSkillsGrid((prev) => !prev)}
+        aria-pressed={showAllSkillsGrid}
+        className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[14px] font-bold border transition-colors shadow-brand-sm cursor-pointer ${
+          showAllSkillsGrid
+            ? 'bg-[#C92336] dark:bg-[#D72638] text-white border-transparent'
+            : 'bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] border-[#DED6CE] dark:border-[#2A2A34] hover:border-[#C92336] dark:hover:border-[#D72638]'
+        }`}
+      >
+        <LayoutGrid className="w-4 h-4 shrink-0" />
+        <span>{showAllSkillsGrid ? 'Back to Museum' : 'View all skills'}</span>
+      </button>
+
+      {!showFallback && !showAllSkillsGrid && isInsideMuseum && (
+        <>
+          <button
+            type="button"
+            onClick={handleBackToAtrium}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[14px] font-bold border transition-colors shadow-brand-sm cursor-pointer ${
+              museumMode === 'atrium' && !isProjectsDrawerOpen
+                ? 'bg-[#C92336] dark:bg-[#D72638] text-white border-transparent'
+                : 'bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] border-[#DED6CE] dark:border-[#2A2A34] hover:border-[#C92336] dark:hover:border-[#D72638]'
+            }`}
+          >
+            <Compass className="w-4 h-4" />
+            <span>Atrium</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsProjectsDrawerOpen((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[14px] font-bold border transition-colors shadow-brand-sm cursor-pointer ${
+              isProjectsDrawerOpen
+                ? 'bg-[#C92336] dark:bg-[#D72638] text-white border-transparent'
+                : 'bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] border-[#DED6CE] dark:border-[#2A2A34] hover:border-[#C92336] dark:hover:border-[#D72638]'
+            }`}
+          >
+            <FolderGit2 className="w-4 h-4" />
+            <span>Projects</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleReturnEntrance}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[14px] font-bold bg-white dark:bg-[#1E1E24] text-[#6E6665] dark:text-[#A0A0A8] hover:text-[#C92336] dark:hover:text-[#E8DCC6] border border-[#DED6CE] dark:border-[#2A2A34] transition-colors shadow-brand-sm cursor-pointer"
+            title="Replay Entrance Doors"
+          >
+            <RotateCcw className="w-4 h-4" />
+            <span>Doors</span>
+          </button>
+        </>
+      )}
+    </div>
+  );
+
   return (
-    <section
+    <StationWrapper
       id="skills"
-      className="relative pt-8 pb-20 sm:pt-12 sm:pb-24 scroll-mt-20 overflow-hidden"
+      stationLabel="Station 03 · Tech Museum"
+      title="Tech Museum"
+      guardianLine="Five museum wings showcase my core engineering tools."
+      rightSlot={museumControls}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7 sm:mb-9">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-[#C92336] dark:text-[#E8DCC6] font-mono text-xs font-bold mb-2.5 shadow-brand-sm">
-              <Cpu className="w-3.5 h-3.5 text-[#7E1C2A] dark:text-[#E8DCC6]" />
-              <span>03 // 3D TECHNOLOGY MUSEUM</span>
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-display text-[#201B1C] dark:text-[#F8F8F8]">
-              {skillsData.heading}
-            </h2>
-            <p className="mt-2 text-base sm:text-lg text-[#6E6665] dark:text-[#A0A0A8] max-w-2xl font-medium">
-              {skillsData.subheading}
-            </p>
-          </div>
-
-          {/* Museum Status & Navigation Controls */}
-          <div className="flex flex-wrap items-center gap-2.5">
-            {isInsideMuseum && (
-              <>
-                <button
-                  type="button"
-                  onClick={handleBackToAtrium}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold border transition-all shadow-brand-sm ${
-                    museumMode === 'atrium' && !isProjectsDrawerOpen
-                      ? 'bg-gradient-to-r from-[#C92336] to-[#7E1C2A] dark:from-[#D72638] dark:to-[#8B1E2D] text-white border-transparent'
-                      : 'bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] border-[#DED6CE] dark:border-[#2A2A34] hover:border-[#C92336] dark:hover:border-[#D72638]'
-                  }`}
-                >
-                  <Compass className="w-3.5 h-3.5" />
-                  <span>Atrium Overview</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setIsProjectsDrawerOpen((prev) => !prev)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold border transition-all shadow-brand-sm ${
-                    isProjectsDrawerOpen
-                      ? 'bg-gradient-to-r from-[#C92336] to-[#7E1C2A] dark:from-[#D72638] dark:to-[#8B1E2D] text-white border-transparent'
-                      : 'bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] border-[#DED6CE] dark:border-[#2A2A34] hover:border-[#C92336] dark:hover:border-[#D72638]'
-                  }`}
-                >
-                  <FolderGit2 className="w-3.5 h-3.5" />
-                  <span>Projects Archive</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleReturnEntrance}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-white dark:bg-[#1E1E24] text-[#6E6665] dark:text-[#A0A0A8] hover:text-[#C92336] dark:hover:text-[#E8DCC6] border border-[#DED6CE] dark:border-[#2A2A34] transition-colors shadow-brand-sm"
-                  title="Exit to Museum Entrance"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Entrance</span>
-                </button>
-              </>
-            )}
-
-            {museumMode === 'entrance' && (
-              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-xs font-mono font-bold text-[#6E6665] dark:text-[#A0A0A8] shadow-brand-sm">
-                <span className="w-2 h-2 rounded-full bg-[#C92336] dark:bg-[#D72638] animate-pulse" />
-                <span>5 EXHIBITION ZONES READY</span>
+      {/* SIMPLE ALL-SKILLS GRID TOGGLE */}
+      {showAllSkillsGrid ? (
+        <div className="rounded-3xl border border-[#DED6CE] dark:border-[#2A2A34] bg-white dark:bg-[#1E1E24] p-5 sm:p-8 shadow-brand-md">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {skillGroupsData.map((group) => (
+              <div
+                key={group.id}
+                className="rounded-2xl bg-[#F5F2ED] dark:bg-[#16161B] border border-[#DED6CE] dark:border-[#2A2A34] p-5 space-y-3"
+              >
+                <h3 className="text-base font-extrabold font-display text-[#C92336] dark:text-[#E8CF8F]">
+                  {group.title}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3 py-1 rounded-lg text-[14px] font-mono font-semibold bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] border border-[#DED6CE] dark:border-[#2A2A34]"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
-            )}
+            ))}
           </div>
         </div>
+      ) : !showFallback ? (
+        <div className="space-y-4">
+          {/* Clear Museum Wing Directory Sign (Always clickable to jump directly to any wing) */}
+          <div
+            aria-label="Museum Wing Directory Sign"
+            className="rounded-2xl bg-[#17131A] border border-[#C9A45C]/70 px-4 py-3 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-3"
+          >
+            <div className="flex items-center gap-2.5 text-[14px] font-mono font-bold text-[#E8CF8F] shrink-0">
+              <Compass className="w-4 h-4 text-[#C9A45C] shrink-0" />
+              <span className="uppercase tracking-wider">MUSEUM DIRECTORY · SELECT A WING</span>
+            </div>
 
-        {/* ============================================================ */}
-        {/* MAIN 3D TECHNOLOGY MUSEUM STAGE                              */}
-        {/* ============================================================ */}
-        {!webglFailed ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {EXHIBITION_ZONES.map((zone) => {
+                const Icon = zone.icon;
+                const isActive = activeZoneId === zone.id && !isProjectsDrawerOpen;
+                return (
+                  <button
+                    key={zone.id}
+                    type="button"
+                    onClick={() => handleSelectZone(zone.id)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[14px] font-semibold border transition-colors cursor-pointer ${
+                      isActive
+                        ? 'bg-[#C92336] text-white border-[#E8CF8F]/60 shadow-sm'
+                        : 'bg-[#221D27] text-[#E8CF8F] border-[#C9A45C]/35 hover:border-[#E8CF8F] hover:bg-[#2C2432]'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span className="font-mono">{zone.number}</span>
+                    <span>{zone.shortLabel}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* MAIN 3D TECHNOLOGY MUSEUM STAGE */}
           <div
             onMouseEnter={() => {
               if (museumMode === 'entrance') setIsEntranceHovered(true);
             }}
             onMouseLeave={() => setIsEntranceHovered(false)}
-            className="relative w-full h-[540px] sm:h-[620px] lg:h-[690px] rounded-3xl overflow-hidden border border-[#DED6CE] dark:border-[#2A2A34] bg-[#0E0E13] shadow-brand-lg"
+            className="relative w-full h-[500px] sm:h-[580px] lg:h-[640px] rounded-3xl overflow-hidden border border-[#DED6CE] dark:border-[#2A2A34] bg-[#0E0E13] shadow-brand-lg"
           >
             {/* Three.js Architectural Scene Canvas */}
             <div ref={mountRef} className="absolute inset-0 w-full h-full" />
@@ -498,17 +587,14 @@ export default function SkillsSection({ onSelectProject }) {
             {/* Subtle Top Architectural Frame Gradient for HUD Readability */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0B0B0E]/70 to-transparent z-10"
+              className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#0B0B0E]/70 to-transparent z-10"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0B0B0E]/85 via-[#0B0B0E]/35 to-transparent z-10"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B0B0E]/80 via-[#0B0B0E]/30 to-transparent z-10"
             />
 
-            {/* -------------------------------------------------------- */}
-            {/* MYSTIC GUARDIAN — MUSEUM ENTRANCE GUARDIAN               */}
-            {/* Stands beside closed doors; fades out once inside        */}
-            {/* -------------------------------------------------------- */}
+            {/* MYSTIC GUARDIAN AT ENTRANCE (Fades smoothly as doors auto-open) */}
             <AnimatePresence>
               {(museumMode === 'entrance' || museumMode === 'opening') && (
                 <motion.div
@@ -517,7 +603,7 @@ export default function SkillsSection({ onSelectProject }) {
                   animate={{ opacity: 1, x: 0 }}
                   exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 24, scale: 0.96 }}
                   transition={{ duration: 0.55, ease: 'easeOut' }}
-                  className="pointer-events-none absolute bottom-3 right-1 sm:bottom-5 sm:right-6 lg:right-12 w-[125px] sm:w-[190px] lg:w-[235px] aspect-[3/4] z-20"
+                  className="pointer-events-none absolute bottom-3 right-1 sm:bottom-5 sm:right-6 lg:right-12 w-[125px] sm:w-[190px] lg:w-[225px] aspect-[3/4] z-20"
                 >
                   <MysticGuardian
                     mode="museum"
@@ -529,7 +615,7 @@ export default function SkillsSection({ onSelectProject }) {
               )}
             </AnimatePresence>
 
-            {/* Crimson Energy Surge Accompanying Door Opening */}
+            {/* Crimson Energy Surge Accompanying Auto-Opening Doors */}
             <AnimatePresence>
               {museumMode === 'opening' && !prefersReducedMotion && (
                 <motion.div
@@ -548,40 +634,7 @@ export default function SkillsSection({ onSelectProject }) {
               )}
             </AnimatePresence>
 
-            {/* -------------------------------------------------------- */}
-            {/* ENTRANCE INVITATION OVERLAY (DOORS CLOSED)               */}
-            {/* -------------------------------------------------------- */}
-            <AnimatePresence>
-              {museumMode === 'entrance' && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, transition: { duration: 0.45 } }}
-                  className="absolute inset-0 z-20 flex flex-col items-center justify-end pb-10 sm:pb-14 px-4 pointer-events-none"
-                >
-                  <div className="pointer-events-auto flex flex-col items-center text-center gap-3">
-                    <span className="text-xs font-mono font-bold tracking-[0.26em] text-[#E8DCC6] uppercase bg-[#111116]/95 sm:bg-[#0B0B0E]/65 sm:backdrop-blur-md px-3.5 py-1 rounded-full border border-[#D8C7AD]/30">
-                      ARCHITECTURAL GALLERY ENTRANCE
-                    </span>
-
-                    <button
-                      type="button"
-                      onMouseEnter={() => setIsEntranceHovered(true)}
-                      onMouseLeave={() => setIsEntranceHovered(false)}
-                      onClick={handleEnterMuseum}
-                      className="group inline-flex items-center gap-3 px-6 sm:px-8 py-3.5 rounded-2xl bg-gradient-to-r from-[#C92336] via-[#9E1C2B] to-[#7E1C2A] hover:from-[#D72638] hover:to-[#8B1E2D] text-white font-display font-extrabold text-xs sm:text-sm tracking-[0.16em] uppercase border border-[#E8DCC6]/40 shadow-[0_14px_38px_-6px_rgba(201,35,54,0.65)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 cursor-pointer"
-                    >
-                      <DoorOpen className="w-4 h-4 text-[#E8DCC6] group-hover:translate-x-0.5 transition-transform" />
-                      <span>ENTER THE TECHNICAL UNIVERSE</span>
-                    </button>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* -------------------------------------------------------- */}
-            {/* TRANSITION STATUS DURING DOOR OPENING                    */}
-            {/* -------------------------------------------------------- */}
+            {/* Subtle Auto-Opening Status Badge */}
             <AnimatePresence>
               {museumMode === 'opening' && (
                 <motion.div
@@ -590,9 +643,9 @@ export default function SkillsSection({ onSelectProject }) {
                   exit={{ opacity: 0 }}
                   className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 pointer-events-none"
                 >
-                  <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#111116]/95 sm:bg-[#0B0B0E]/75 sm:backdrop-blur-md border border-[#E8DCC6]/30 text-xs font-mono font-bold tracking-[0.2em] text-[#E8DCC6] uppercase whitespace-nowrap">
-                    <Sparkles className="w-3.5 h-3.5 text-[#D72638] animate-pulse" />
-                    <span>ENTERING EXHIBITION HALL...</span>
+                  <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#111116]/95 sm:bg-[#0B0B0E]/75 border border-[#E8DCC6]/30 text-sm font-mono font-bold tracking-[0.14em] text-[#E8DCC6] uppercase whitespace-nowrap">
+                    <Sparkles className="w-4 h-4 text-[#D72638] animate-pulse" />
+                    <span>OPENING EXHIBITION HALL...</span>
                   </div>
                 </motion.div>
               )}
@@ -769,7 +822,7 @@ export default function SkillsSection({ onSelectProject }) {
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 my-4">
                     {projectsData.map((proj) => (
                       <div
                         key={proj.id}
@@ -808,14 +861,14 @@ export default function SkillsSection({ onSelectProject }) {
                     ))}
                   </div>
 
-                  <div className="flex items-center justify-between text-xs font-mono text-[#A0A0A8]">
-                    <span>Synced directly with Things I've Built (#projects)</span>
+                  <div className="flex items-center justify-between text-xs text-[#A0A0A8]">
+                    <span>Synced with Workshop (#projects)</span>
                     <a
                       href="#projects"
                       onClick={() => setIsProjectsDrawerOpen(false)}
                       className="text-[#D8C7AD] hover:text-white font-bold inline-flex items-center gap-1"
                     >
-                      <span>Jump to Full Projects Section</span>
+                      <span>Jump to Workshop</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   </div>
@@ -824,55 +877,34 @@ export default function SkillsSection({ onSelectProject }) {
             </AnimatePresence>
 
             {/* -------------------------------------------------------- */}
-            {/* BOTTOM FIVE EXHIBITION ZONES DOCK (INSIDE MUSEUM)        */}
+            {/* BOTTOM FIVE EXHIBITION ZONES DOCK REMOVED — DIRECTORY SIGN IS ALWAYS ABOVE */}
             {/* -------------------------------------------------------- */}
-            {isInsideMuseum && (
-              <div className="absolute bottom-3.5 left-3 right-3 sm:left-5 sm:right-5 z-20 flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-                {EXHIBITION_ZONES.map((zone) => {
-                  const Icon = zone.icon;
-                  const isActive = activeZoneId === zone.id && !isProjectsDrawerOpen;
-                  return (
-                    <button
-                      key={zone.id}
-                      type="button"
-                      onClick={() => handleSelectZone(zone.id)}
-                      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-bold shrink-0 sm:backdrop-blur-md border transition-all cursor-pointer ${
-                        isActive
-                          ? 'bg-gradient-to-r from-[#C92336] to-[#7E1C2A] text-white border-[#E8DCC6]/50 shadow-lg'
-                          : 'bg-[#121218]/95 sm:bg-[#121218]/80 text-[#E8DCC6] border-white/15 hover:border-[#D72638]/70 hover:bg-[#1B1B24]/90'
-                      }`}
-                    >
-                      <Icon className="w-3.5 h-3.5 text-[#D8C7AD]" />
-                      <span className="opacity-70">{zone.number}</span>
-                      <span>{zone.shortLabel}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
           </div>
+        </div>
         ) : (
-          /* ============================================================ */
-          /* GRACEFUL WEBGL FALLBACK: ARCHITECTURAL ENTRANCE & 5 ZONES    */
-          /* ============================================================ */
-          <div className="rounded-3xl border border-[#DED6CE] dark:border-[#2A2A34] bg-[#14141A] p-6 sm:p-10 text-white space-y-6 shadow-brand-lg">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
+          /* FALLBACK: PHONE / REDUCED MOTION / WEBGL UNAVAILABLE */
+          <div className="rounded-3xl border border-[#DED6CE] dark:border-[#2A2A34] bg-white dark:bg-[#1E1E24] p-5 sm:p-8 space-y-6 shadow-brand-md">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#DED6CE] dark:border-[#2A2A34]">
               <div>
-                <div className="text-xs font-mono font-bold tracking-widest text-[#D8C7AD]">
-                  TECHNOLOGY MUSEUM // INTERACTIVE GALLERY
-                </div>
-                <h3 className="text-2xl font-extrabold font-display mt-1">
+                <h3 className="text-xl sm:text-2xl font-extrabold font-display text-[#201B1C] dark:text-[#F8F8F8]">
                   Five Exhibition Wings
                 </h3>
+                <p className="text-sm text-[#6E6665] dark:text-[#A0A0A8] mt-1">
+                  {webglFailed
+                    ? 'WebGL is unavailable on this device — showing interactive wing summary.'
+                    : prefersReducedMotion
+                    ? 'Reduced motion is active — showing lightweight wing cards.'
+                    : 'Lightweight mobile view of all five technical zones.'}
+                </p>
               </div>
-              {museumMode === 'entrance' && (
+              {isPhoneViewport && !webglFailed && !prefersReducedMotion && (
                 <button
                   type="button"
-                  onClick={handleEnterMuseum}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C92336] text-white text-xs font-mono font-bold uppercase tracking-wider"
+                  onClick={() => setForce3DOnPhone(true)}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#C92336] to-[#7E1C2A] dark:from-[#D72638] dark:to-[#8B1E2D] text-white text-sm font-semibold shadow-brand-sm cursor-pointer shrink-0"
                 >
                   <DoorOpen className="w-4 h-4" />
-                  <span>ENTER THE TECHNICAL UNIVERSE</span>
+                  <span>Open 3D Museum</span>
                 </button>
               )}
             </div>
@@ -883,21 +915,25 @@ export default function SkillsSection({ onSelectProject }) {
                 return (
                   <div
                     key={zone.id}
-                    className="p-5 rounded-2xl bg-[#1B1B23] border border-[#2A2A34] space-y-3"
+                    className="p-5 rounded-2xl bg-[#F5F2ED] dark:bg-[#16161B] border border-[#DED6CE] dark:border-[#2A2A34] space-y-3"
                   >
                     <div className="flex items-center gap-2.5">
-                      <Icon className="w-4 h-4 text-[#D72638]" />
-                      <span className="text-xs font-mono text-[#D8C7AD] font-bold">
-                        ZONE {zone.number}
+                      <Icon className="w-4 h-4 text-[#C92336] dark:text-[#D72638]" />
+                      <span className="text-xs font-bold text-[#C92336] dark:text-[#E8DCC6]">
+                        Zone {zone.number}
                       </span>
                     </div>
-                    <h4 className="text-base font-extrabold font-display">{zone.title}</h4>
-                    <p className="text-xs text-[#A0A0A8]">{zone.summary}</p>
+                    <h4 className="text-base font-extrabold font-display text-[#201B1C] dark:text-[#F8F8F8]">
+                      {zone.shortLabel}
+                    </h4>
+                    <p className="text-sm text-[#6E6665] dark:text-[#A0A0A8] leading-relaxed">
+                      {zone.summary}
+                    </p>
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       {zone.technologies.map((t) => (
                         <span
                           key={t.name}
-                          className="px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-[#0E0E13] text-[#E8DCC6] border border-[#2A2A34]"
+                          className="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] border border-[#DED6CE] dark:border-[#2A2A34]"
                         >
                           {t.name}
                         </span>
@@ -909,7 +945,6 @@ export default function SkillsSection({ onSelectProject }) {
             </div>
           </div>
         )}
-      </div>
-    </section>
+    </StationWrapper>
   );
 }

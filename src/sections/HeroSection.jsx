@@ -1,7 +1,7 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
-import { motion } from 'framer-motion';
-import { 
-  ArrowRight, Download, Github, Linkedin, Mail, 
+import { motion, useReducedMotion } from 'framer-motion';
+import {
+  ArrowRight, Download, Github, Linkedin, Mail,
   Code2, Brain, Eye, FileText
 } from 'lucide-react';
 import { personalProfile } from '../data/portfolioData';
@@ -11,12 +11,17 @@ import { navigateToSection } from '../utils/sectionNavigation';
 const Hero3DOrb = lazy(() => import('../components/Hero3DOrb'));
 
 export default function HeroSection({ onOpenResume, theme }) {
+  const prefersReducedMotion = useReducedMotion();
   const [titleIndex, setTitleIndex] = useState(0);
   const [displayText, setDisplayText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
 
-  // Typewriter effect for animated titles
   useEffect(() => {
+    if (prefersReducedMotion) {
+      setDisplayText(personalProfile.animatedTitles[0]);
+      return undefined;
+    }
+
     const currentTitle = personalProfile.animatedTitles[titleIndex];
     let timer;
 
@@ -36,7 +41,7 @@ export default function HeroSection({ onOpenResume, theme }) {
     }
 
     return () => clearTimeout(timer);
-  }, [displayText, isDeleting, titleIndex]);
+  }, [displayText, isDeleting, titleIndex, prefersReducedMotion]);
 
   const scrollToSection = (e, sectionId) => {
     e.preventDefault();
@@ -44,38 +49,36 @@ export default function HeroSection({ onOpenResume, theme }) {
   };
 
   return (
-    <section id="home" className="relative pt-24 pb-12 sm:pt-32 sm:pb-16 overflow-hidden scroll-mt-20">
+    <section id="home" className="relative pt-36 pb-14 sm:pt-40 xl:pt-32 sm:pb-20 overflow-hidden scroll-mt-28 xl:scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          
           {/* Left Column: Personal Introduction & CTAs */}
           <div className="lg:col-span-7 flex flex-col justify-center text-left space-y-5 sm:space-y-6">
-            
             {/* Availability Pill */}
             <motion.div
-              initial={{ opacity: 0, y: -15 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.4 }}
               className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] w-fit shadow-brand-sm"
             >
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C92336] dark:bg-[#D72638] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#C92336] dark:bg-[#D72638]" />
               </span>
-              <span className="text-xs font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8] tracking-wide">
+              <span className="text-sm font-semibold text-[#201B1C] dark:text-[#F8F8F8]">
                 {personalProfile.status}
               </span>
             </motion.div>
 
-            {/* Oversized Main Heading */}
-            <div className="space-y-1">
+            {/* Main Heading */}
+            <div>
               <motion.h1
-                initial={{ opacity: 0, y: 20 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.15 }}
-                className="text-[clamp(2.75rem,6.5vw,5.75rem)] font-display font-black tracking-tight leading-[1.02] text-[#201B1C] dark:text-[#F8F8F8]"
+                transition={{ duration: 0.45, delay: 0.1 }}
+                className="text-[clamp(2.75rem,6.5vw,5.5rem)] font-display font-black tracking-tight leading-[1.02] text-[#201B1C] dark:text-[#F8F8F8]"
               >
-                <span>HI, I'M </span>
+                <span>HI, I&apos;M </span>
                 <span className="bg-gradient-to-r from-[#C92336] via-[#7E1C2A] to-[#D8C7AD] dark:from-[#F8F8F8] dark:via-[#D72638] dark:to-[#E8DCC6] bg-clip-text text-transparent">
                   PRATHA.
                 </span>
@@ -84,54 +87,54 @@ export default function HeroSection({ onOpenResume, theme }) {
 
             {/* Sub-headline */}
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.25 }}
+              transition={{ duration: 0.45, delay: 0.15 }}
               className="space-y-2.5 max-w-2xl"
             >
               <h2 className="text-lg sm:text-xl md:text-2xl font-display font-extrabold text-[#C92336] dark:text-[#D72638] leading-snug">
                 I build computer vision tools, ML predictors, and full-stack web apps for real-world teams.
               </h2>
               <p className="text-sm sm:text-base text-[#6E6665] dark:text-[#A0A0A8] font-medium leading-relaxed">
-                An AI & Machine Learning engineering student passionate about intelligent applications, machine learning, LLMs and full-stack development.
+                {personalProfile.heroDescription}
               </p>
             </motion.div>
 
             {/* Animated Dynamic Typewriter Title */}
             <motion.div
-              initial={{ opacity: 0 }}
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.35 }}
-              className="flex items-center gap-2 text-sm sm:text-base font-mono text-[#C92336] dark:text-[#E8DCC6] font-bold min-h-[28px]"
+              transition={{ duration: 0.4, delay: 0.2 }}
+              className="flex items-center gap-2 text-sm sm:text-base text-[#C92336] dark:text-[#E8DCC6] font-bold min-h-[28px]"
             >
               <span className="text-[#7E1C2A] dark:text-[#D72638]">&gt;</span>
               <span>{displayText}</span>
-              <span className="w-2 h-4 bg-[#C92336] dark:bg-[#D72638] animate-pulse inline-block" />
+              {!prefersReducedMotion && (
+                <span className="w-2 h-4 bg-[#C92336] dark:bg-[#D72638] animate-pulse inline-block" />
+              )}
             </motion.div>
 
             {/* CTA Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.45 }}
+              transition={{ duration: 0.45, delay: 0.25 }}
               className="flex flex-wrap items-center gap-3.5 pt-1"
             >
-              {/* Primary Action: Explore My Work */}
               <a
                 href="#projects"
                 onClick={(e) => scrollToSection(e, 'projects')}
-                className="group relative inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#C92336] to-[#7E1C2A] dark:from-[#D72638] dark:to-[#8B1E2D] text-white dark:text-[#F8F8F8] font-bold text-sm shadow-brand-md dark:shadow-[#D72638]/25 hover:shadow-brand-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#C92336] to-[#7E1C2A] dark:from-[#D72638] dark:to-[#8B1E2D] text-white font-semibold text-sm shadow-brand-md hover:opacity-95 transition-opacity"
               >
                 <span>Explore My Work</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
 
-              {/* Secondary Action: Download / View Resume */}
               <div className="inline-flex rounded-xl shadow-brand-sm">
                 <a
                   href={personalProfile.resumeLink}
                   download="Pratha_Vaibhav_More_Resume.pdf"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-l-xl bg-white dark:bg-[#1E1E24] border border-r-0 border-[#DED6CE] dark:border-[#2A2A34] text-[#201B1C] dark:text-[#F8F8F8] hover:text-[#C92336] dark:hover:text-[#E8DCC6] hover:border-[#C92336] dark:hover:border-[#D72638] font-bold text-sm transition-all duration-200"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-l-xl bg-white dark:bg-[#1E1E24] border border-r-0 border-[#DED6CE] dark:border-[#2A2A34] text-[#201B1C] dark:text-[#F8F8F8] hover:text-[#C92336] dark:hover:text-[#E8DCC6] hover:border-[#C92336] dark:hover:border-[#D72638] font-semibold text-sm transition-colors"
                   title="Direct Download PDF Resume"
                 >
                   <Download className="w-4 h-4 text-[#C92336] dark:text-[#D72638]" />
@@ -140,7 +143,7 @@ export default function HeroSection({ onOpenResume, theme }) {
                 <button
                   type="button"
                   onClick={onOpenResume}
-                  className="inline-flex items-center px-3 py-3.5 rounded-r-xl bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-[#C92336] dark:text-[#D72638] hover:text-[#7E1C2A] dark:hover:text-[#E8DCC6] hover:border-[#C92336] dark:hover:border-[#D72638] transition-all duration-200"
+                  className="inline-flex items-center px-3.5 py-3.5 rounded-r-xl bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-[#C92336] dark:text-[#D72638] hover:text-[#7E1C2A] dark:hover:text-[#E8DCC6] hover:border-[#C92336] dark:hover:border-[#D72638] transition-colors cursor-pointer"
                   title="Preview & Print Resume"
                   aria-label="Preview Resume"
                 >
@@ -149,19 +152,19 @@ export default function HeroSection({ onOpenResume, theme }) {
               </div>
             </motion.div>
 
-            {/* Social Media Links & Tech Badges */}
+            {/* Social Media Links & Focus Areas */}
             <motion.div
-              initial={{ opacity: 0 }}
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-              className="pt-4 flex items-center gap-6 border-t border-[#DED6CE] dark:border-[#2A2A34]"
+              transition={{ duration: 0.45, delay: 0.3 }}
+              className="pt-4 flex flex-wrap items-center gap-5 border-t border-[#DED6CE] dark:border-[#2A2A34]"
             >
               <div className="flex items-center gap-3">
                 <a
                   href={personalProfile.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] hover:text-white hover:bg-[#C92336] dark:hover:bg-[#D72638] border border-[#DED6CE] dark:border-[#2A2A34] shadow-brand-sm transition-all"
+                  className="p-2.5 rounded-xl bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] hover:text-white hover:bg-[#C92336] dark:hover:bg-[#D72638] border border-[#DED6CE] dark:border-[#2A2A34] shadow-brand-sm transition-colors"
                   aria-label="GitHub Profile"
                 >
                   <Github className="w-4 h-4" />
@@ -170,7 +173,7 @@ export default function HeroSection({ onOpenResume, theme }) {
                   href={personalProfile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] hover:text-white hover:bg-[#C92336] dark:hover:bg-[#D72638] border border-[#DED6CE] dark:border-[#2A2A34] shadow-brand-sm transition-all"
+                  className="p-2.5 rounded-xl bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] hover:text-white hover:bg-[#C92336] dark:hover:bg-[#D72638] border border-[#DED6CE] dark:border-[#2A2A34] shadow-brand-sm transition-colors"
                   aria-label="LinkedIn Profile"
                 >
                   <Linkedin className="w-4 h-4" />
@@ -179,52 +182,46 @@ export default function HeroSection({ onOpenResume, theme }) {
                   href={`https://mail.google.com/mail/?view=cm&fs=1&to=${personalProfile.email}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] hover:text-white hover:bg-[#C92336] dark:hover:bg-[#D72638] border border-[#DED6CE] dark:border-[#2A2A34] shadow-brand-sm transition-all"
+                  className="p-2.5 rounded-xl bg-white dark:bg-[#1E1E24] text-[#201B1C] dark:text-[#F8F8F8] hover:text-white hover:bg-[#C92336] dark:hover:bg-[#D72638] border border-[#DED6CE] dark:border-[#2A2A34] shadow-brand-sm transition-colors"
                   aria-label="Send Email"
                 >
                   <Mail className="w-4 h-4" />
                 </a>
               </div>
 
-              {/* Floating tech icons badge cluster */}
-              <div className="hidden sm:flex items-center gap-3 text-xs font-mono font-bold text-[#6E6665] dark:text-[#A0A0A8]">
+              <div className="hidden sm:flex items-center gap-3 text-sm font-semibold text-[#6E6665] dark:text-[#A0A0A8]">
                 <span className="text-[#DED6CE] dark:text-[#2A2A34]">|</span>
-                <span className="flex items-center gap-1.5 hover:text-[#C92336] dark:hover:text-[#E8DCC6] transition-colors">
-                  <Brain className="w-3.5 h-3.5 text-[#C92336] dark:text-[#D72638]" /> AI/ML
+                <span className="flex items-center gap-1.5">
+                  <Brain className="w-4 h-4 text-[#C92336] dark:text-[#D72638]" /> AI/ML
                 </span>
-                <span className="flex items-center gap-1.5 hover:text-[#7E1C2A] dark:hover:text-[#E8DCC6] transition-colors">
-                  <Eye className="w-3.5 h-3.5 text-[#7E1C2A] dark:text-[#E8DCC6]" /> Vision
+                <span className="flex items-center gap-1.5">
+                  <Eye className="w-4 h-4 text-[#7E1C2A] dark:text-[#E8DCC6]" /> Vision
                 </span>
-                <span className="flex items-center gap-1.5 hover:text-[#C92336] dark:hover:text-[#E8DCC6] transition-colors">
-                  <Code2 className="w-3.5 h-3.5 text-[#C92336] dark:text-[#D72638]" /> Full Stack
+                <span className="flex items-center gap-1.5">
+                  <Code2 className="w-4 h-4 text-[#C92336] dark:text-[#D72638]" /> Full Stack
                 </span>
               </div>
             </motion.div>
-
           </div>
 
           {/* Right Column: 3D Neural Orb Backdrop + Mystic Guardian Showcase */}
           <div className="lg:col-span-5 relative flex items-center justify-center min-h-[340px] sm:min-h-[410px] lg:min-h-[460px]">
-            {/* Existing Interactive 3D Neural Sphere anchored softly as backdrop */}
             <div className="absolute inset-0 flex items-center justify-center opacity-75 lg:opacity-85 lg:-translate-x-4 pointer-events-auto">
               <Suspense fallback={null}>
                 <Hero3DOrb theme={theme} />
               </Suspense>
             </div>
 
-            {/* Mystic Guardian Full-Body Character Showcase */}
             <motion.div
-              initial={{ opacity: 0, y: 18, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.75, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.15, ease: 'easeOut' }}
               className="relative z-20 w-[235px] sm:w-[285px] lg:w-[325px] aspect-[3/4] lg:translate-x-4 pointer-events-none"
             >
               <MysticGuardian mode="hero" className="w-full h-full" />
             </motion.div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

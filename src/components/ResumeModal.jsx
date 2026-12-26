@@ -161,13 +161,13 @@ export default function ResumeModal({ isOpen, onClose }) {
                   <div>
                     <span className="font-bold text-[#201B1C]">Programming Languages:</span>{' '}
                     <span className="text-[#6E6665]">
-                      Python, JavaScript (ES6+), SQL, C, C++, HTML5, CSS3
+                      Python, C#, JavaScript (ES6+), SQL, C, HTML5, CSS3
                     </span>
                   </div>
                   <div>
                     <span className="font-bold text-[#201B1C]">Frameworks & Technologies:</span>{' '}
                     <span className="text-[#6E6665]">
-                      React.js, Tailwind CSS, Node.js, Express, Three.js, PHP
+                      .NET 8, WPF, React.js, Tailwind CSS, Node.js, Express, Three.js, PHP
                     </span>
                   </div>
                   <div>
@@ -228,7 +228,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 text-xs sm:text-sm font-bold text-[#201B1C]">
                       <span>B.Tech in Artificial Intelligence and Machine Learning</span>
                       <span className="text-[#C92336] font-mono text-xs">
-                        Currently Second Year
+                        2026 – Present
                       </span>
                     </div>
                     <div className="text-xs text-[#C92336] font-semibold">
@@ -309,6 +309,23 @@ export default function ResumeModal({ isOpen, onClose }) {
                   Projects
                 </h2>
                 <div className="space-y-3">
+                  <div>
+                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 text-xs sm:text-sm font-bold text-[#201B1C]">
+                      <span>AETHER – Voice-Enabled AI Desktop Companion</span>
+                      <span className="text-xs font-mono text-[#C92336]">
+                        C#, .NET 8, WPF, Groq API
+                      </span>
+                    </div>
+                    <ul className="list-disc list-inside text-xs text-[#6E6665] space-y-0.5 mt-1 leading-relaxed">
+                      <li>
+                        Built a .NET 8 WPF Windows assistant integrating Groq streaming chat, Alt+S screen vision analysis, and Edge-TTS / SAPI 5 voice synthesis with echo suppression.
+                      </li>
+                      <li>
+                        Implemented live Win32 CPU/RAM telemetry, Windows app/volume controls, global summon hotkeys, and an asynchronous Ghost Agent generating Workspace reports.
+                      </li>
+                    </ul>
+                  </div>
+
                   <div>
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 text-xs sm:text-sm font-bold text-[#201B1C]">
                       <span>Aurevix – Real-Time AI Gesture Recognition Interface</span>

@@ -99,22 +99,25 @@ export class GenesisSoundFX {
     if (this.ctx && this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});
     }
-    if (!this.isPlaying && this.isLoaded) {
+    if (!this.isPlaying && this.isLoaded && !this._startingSequence) {
       this.startCinematicSequence();
     }
   }
 
   // Starts the master synchronized cinematic sound design from 0.0s
   async startCinematicSequence() {
-    if (this.isPlaying) return;
-    this.initContext();
-    this.ensureContext();
-
-    if (!this.isLoaded && this.loadPromise) {
-      await this.loadPromise;
-    }
-
+    if (this.isPlaying || this._startingSequence) return;
+    this._startingSequence = true;
     try {
+      this.initContext();
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+
+      if (!this.isLoaded && this.loadPromise) {
+        await this.loadPromise;
+      }
+
       if (this.ctx && this.audioBuffer && this.compressor) {
         // Stop any prior source
         if (this.sourceNode) {
@@ -139,7 +142,9 @@ export class GenesisSoundFX {
         this.fallbackAudio.play().catch(() => {});
         this.isPlaying = true;
       }
-    } catch {}
+    } catch {} finally {
+      this._startingSequence = false;
+    }
   }
 
   // Phase-specific triggers (for compatibility with GenesisIntro timeline hooks)

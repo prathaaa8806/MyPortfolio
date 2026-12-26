@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import { personalProfile } from '../data/portfolioData';
+import StationWrapper from '../components/StationWrapper';
 
 const EMAILJS_SERVICE_ID = 'service_m95rbq4';
 const EMAILJS_TEMPLATE_ID = 'template_ye8xqo5';
@@ -316,46 +317,106 @@ export default function ContactSection({ onOpenResume }) {
   const isFormVisible = stage === 'open';
 
   return (
-    <section
+    <StationWrapper
       id="contact"
-      className="relative pt-10 pb-20 sm:pt-14 sm:pb-24 scroll-mt-20 overflow-hidden"
+      stationLabel="Last Stop · Contact"
+      title="Last Stop"
+      guardianLine="Last stop. Write to me."
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* ============================================================ */}
-        {/* TOP HEADER                                                   */}
-        {/* ============================================================ */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
-          className="flex flex-col items-center text-center mb-10 sm:mb-12"
-        >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-[#C92336] dark:text-[#E8DCC6] font-mono text-xs font-bold mb-3 shadow-brand-sm">
-            <Feather className="w-3.5 h-3.5 text-[#7E1C2A] dark:text-[#E8DCC6]" />
-            <span>07 // THE ENCHANTED LETTER</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-display text-[#201B1C] dark:text-[#F8F8F8]">
-            LET'S BUILD SOMETHING{' '}
-            <span className="bg-gradient-to-r from-[#C92336] via-[#7E1C2A] to-[#C92336] dark:from-[#D72638] dark:via-[#E8DCC6] dark:to-[#D72638] bg-clip-text text-transparent">
-              INTELLIGENT.
-            </span>
-          </h2>
-          <p className="mt-2.5 text-base sm:text-lg text-[#6E6665] dark:text-[#A0A0A8] max-w-xl font-medium">
-            Have an idea, project or opportunity? Send me a letter.
-          </p>
-        </motion.div>
+      {/* ============================================================ */}
+      {/* ALWAYS-VISIBLE DIRECT CHANNELS (EMAIL VISIBLE WITHOUT CLICK) */}
+      {/* ============================================================ */}
+      <div className="mb-10 rounded-2xl bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] shadow-brand-sm p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          {/* Primary Email + Copy */}
+          <div className="flex-1 min-w-[260px] flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3 bg-[#F5F2ED] dark:bg-[#16161B] border border-[#DED6CE] dark:border-[#2A2A34]">
+            <a
+              href={`mailto:${personalProfile.email}`}
+              className="flex items-center gap-3 min-w-0"
+            >
+              <span className="w-9 h-9 rounded-lg bg-[#C92336]/15 dark:bg-[#D72638]/20 flex items-center justify-center text-[#C92336] dark:text-[#D72638] shrink-0">
+                <Mail className="w-4 h-4" />
+              </span>
+              <div className="min-w-0">
+                <span className="block text-xs font-semibold text-[#6E6665] dark:text-[#A0A0A8]">
+                  Direct Email
+                </span>
+                <span className="block text-sm font-bold text-[#201B1C] dark:text-[#F8F8F8] hover:text-[#C92336] dark:hover:text-[#E8DCC6] break-all transition-colors">
+                  {personalProfile.email}
+                </span>
+              </div>
+            </a>
 
-        {/* ============================================================ */}
-        {/* CENTRE STAGE — LARGE PHYSICAL 3D CRIMSON ENVELOPE & LETTER   */}
-        {/* ============================================================ */}
-        <div
-          ref={stageRef}
-          onMouseMove={handleStageMouseMove}
-          onMouseLeave={handleStageMouseLeave}
-          style={{ perspective: 1500 }}
-          className="relative flex flex-col items-center justify-center min-h-[430px] sm:min-h-[490px] mb-12"
-        >
+            <button
+              type="button"
+              onClick={copyEmailToClipboard}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#1E1E24] hover:bg-[#C92336] dark:hover:bg-[#D72638] text-[#201B1C] dark:text-[#E8DCC6] hover:text-white text-xs sm:text-sm font-semibold border border-[#DED6CE] dark:border-[#2A2A34] transition-colors shrink-0 cursor-pointer"
+              title="Copy email address"
+            >
+              {copiedEmail ? (
+                <CheckCircle className="w-4 h-4 text-[#C92336] dark:text-[#E8DCC6]" />
+              ) : (
+                <Copy className="w-4 h-4" />
+              )}
+              <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
+            </button>
+          </div>
+
+          {/* GitHub, LinkedIn & Resume */}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href={personalProfile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F5F2ED] dark:bg-[#16161B] border border-[#DED6CE] dark:border-[#2A2A34] hover:border-[#C92336] dark:hover:border-[#D72638] text-sm font-semibold text-[#201B1C] dark:text-[#F8F8F8] transition-colors"
+            >
+              <Github className="w-4 h-4 text-[#C92336] dark:text-[#D72638]" />
+              <span>GitHub</span>
+              <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+            </a>
+
+            <a
+              href={personalProfile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F5F2ED] dark:bg-[#16161B] border border-[#DED6CE] dark:border-[#2A2A34] hover:border-[#C92336] dark:hover:border-[#D72638] text-sm font-semibold text-[#201B1C] dark:text-[#F8F8F8] transition-colors"
+            >
+              <Linkedin className="w-4 h-4 text-[#C92336] dark:text-[#D72638]" />
+              <span>LinkedIn</span>
+              <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+            </a>
+
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F5F2ED] dark:bg-[#16161B] border border-[#DED6CE] dark:border-[#2A2A34] hover:border-[#C92336] dark:hover:border-[#D72638] text-sm font-semibold text-[#201B1C] dark:text-[#F8F8F8] transition-colors cursor-pointer"
+            >
+              <FileText className="w-4 h-4 text-[#C92336] dark:text-[#D72638]" />
+              <span>Resume</span>
+            </button>
+
+            <a
+              href={personalProfile.resumeLink}
+              download="Pratha_Vaibhav_More_Resume.pdf"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#C92336] to-[#7E1C2A] dark:from-[#D72638] dark:to-[#8B1E2D] text-white text-sm font-semibold shadow-brand-sm hover:opacity-95 transition-opacity"
+            >
+              <Download className="w-4 h-4" />
+              <span>PDF</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* ============================================================ */}
+      {/* CENTRE STAGE — PHYSICAL 3D CRIMSON ENVELOPE & LETTER         */}
+      {/* ============================================================ */}
+      <div
+        ref={stageRef}
+        onMouseMove={handleStageMouseMove}
+        onMouseLeave={handleStageMouseLeave}
+        style={{ perspective: 1500 }}
+        className="relative flex flex-col items-center justify-center min-h-[400px] sm:min-h-[460px]"
+      >
           {/* Soft Atmospheric Radial Backglow Behind Envelope */}
           <div
             aria-hidden="true"
@@ -1044,13 +1105,13 @@ export default function ContactSection({ onOpenResume }) {
                 animate={{ opacity: 1, y: 0 }}
                 className="max-w-md mx-auto rounded-2xl p-4 bg-white dark:bg-[#1E1E24] border border-[#C92336]/50 dark:border-[#D72638]/55 shadow-brand-md space-y-2"
               >
-                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#C92336] dark:text-[#E8DCC6]">
+                <div className="inline-flex items-center gap-2 text-sm font-bold text-[#C92336] dark:text-[#E8DCC6]">
                   <CheckCircle className="w-4 h-4 text-[#C92336] dark:text-[#D72638]" />
                   <span>Your message has been transmitted successfully!</span>
                 </div>
-                <p className="text-xs text-[#6E6665] dark:text-[#A0A0A8]">
+                <p className="text-sm text-[#6E6665] dark:text-[#A0A0A8]">
                   Your letter has been sent directly to{' '}
-                  <span className="font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8]">
+                  <span className="font-bold text-[#201B1C] dark:text-[#F8F8F8]">
                     {personalProfile.email}
                   </span>
                   .
@@ -1058,7 +1119,7 @@ export default function ContactSection({ onOpenResume }) {
                 <button
                   type="button"
                   onClick={handleReturnToSealed}
-                  className="text-xs font-mono font-bold text-[#C92336] dark:text-[#D8C7AD] hover:underline cursor-pointer pt-1"
+                  className="text-sm font-bold text-[#C92336] dark:text-[#D8C7AD] hover:underline cursor-pointer pt-1"
                 >
                   Compose Another Letter →
                 </button>
@@ -1066,157 +1127,6 @@ export default function ContactSection({ onOpenResume }) {
             )}
           </div>
         </div>
-
-        {/* ============================================================ */}
-        {/* SUPPORTING CONNECTION HUB — DISTINCTIVE GEOMETRIC SHAPES     */}
-        {/* ============================================================ */}
-        <div className="pt-5 border-t border-[#DED6CE] dark:border-[#2A2A34]">
-          <div className="flex items-center justify-between gap-2 mb-4">
-            <span className="text-xs font-mono font-bold tracking-[0.2em] text-[#6E6665] dark:text-[#D8C7AD] uppercase">
-              DIRECT CHANNELS // SUPPORTING LINKS
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4">
-            {/* 1. Long Capsule — Primary Email + Copy */}
-            <div className="flex-1 min-w-[270px] rounded-full p-1.5 pl-4 pr-2 bg-white/90 dark:bg-[#16161B]/90 backdrop-blur-md border border-[#DED6CE] dark:border-[#D8C7AD]/25 hover:border-[#C92336] dark:hover:border-[#D72638] transition-all shadow-brand-sm flex items-center justify-between gap-3 group">
-              <a
-                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${personalProfile.email}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 min-w-0 flex-1"
-              >
-                <span className="w-9 h-9 rounded-full bg-gradient-to-br from-[#C92336]/15 to-[#7E1C2A]/15 border border-[#C92336]/30 flex items-center justify-center text-[#C92336] dark:text-[#D72638] shrink-0">
-                  <Mail className="w-4 h-4" />
-                </span>
-                <div className="min-w-0">
-                  <span className="block text-xs font-mono font-bold tracking-widest text-[#6E6665] dark:text-[#A0A0A8] uppercase">
-                    Primary Email
-                  </span>
-                  <span className="block text-xs sm:text-sm font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8] group-hover:text-[#C92336] dark:group-hover:text-[#E8DCC6] truncate transition-colors">
-                    {personalProfile.email}
-                  </span>
-                </div>
-              </a>
-
-              <button
-                type="button"
-                onClick={copyEmailToClipboard}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#ECE7E0] dark:bg-[#1E1E24] hover:bg-[#C92336] dark:hover:bg-[#D72638] text-[#201B1C] dark:text-[#E8DCC6] hover:text-white text-xs font-mono font-bold border border-[#DED6CE] dark:border-[#2A2A34] transition-colors shrink-0 cursor-pointer"
-                title="Copy email address"
-              >
-                {copiedEmail ? (
-                  <CheckCircle className="w-3.5 h-3.5 text-[#C92336] dark:text-[#E8DCC6]" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5" />
-                )}
-                <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
-              </button>
-            </div>
-
-            {/* 2. Hexagonal-Inspired Tiles — GitHub & LinkedIn */}
-            <div className="flex items-center gap-3">
-              <a
-                href={personalProfile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  clipPath:
-                    'polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%)'
-                }}
-                className="group relative p-[1.5px] bg-gradient-to-r from-[#D8C7AD]/70 via-[#C92336]/55 to-[#D8C7AD]/70 hover:from-[#C92336] hover:via-[#D8C7AD] hover:to-[#C92336] transition-all shadow-brand-sm"
-                title="Visit GitHub Profile"
-              >
-                <div
-                  style={{
-                    clipPath:
-                      'polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%)'
-                  }}
-                  className="px-6 py-2.5 bg-white dark:bg-[#16161B] group-hover:bg-[#ECE7E0] dark:group-hover:bg-[#1E1E24] transition-colors flex items-center gap-2.5"
-                >
-                  <Github className="w-4 h-4 text-[#C92336] dark:text-[#E8DCC6] group-hover:scale-110 transition-transform" />
-                  <span className="text-xs font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8]">
-                    GitHub
-                  </span>
-                  <ArrowUpRight className="w-3 h-3 text-[#6E6665] dark:text-[#A0A0A8] group-hover:text-[#C92336]" />
-                </div>
-              </a>
-
-              <a
-                href={personalProfile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  clipPath:
-                    'polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%)'
-                }}
-                className="group relative p-[1.5px] bg-gradient-to-r from-[#D8C7AD]/70 via-[#C92336]/55 to-[#D8C7AD]/70 hover:from-[#C92336] hover:via-[#D8C7AD] hover:to-[#C92336] transition-all shadow-brand-sm"
-                title="Visit LinkedIn Profile"
-              >
-                <div
-                  style={{
-                    clipPath:
-                      'polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%)'
-                  }}
-                  className="px-6 py-2.5 bg-white dark:bg-[#16161B] group-hover:bg-[#ECE7E0] dark:group-hover:bg-[#1E1E24] transition-colors flex items-center gap-2.5"
-                >
-                  <Linkedin className="w-4 h-4 text-[#C92336] dark:text-[#E8DCC6] group-hover:scale-110 transition-transform" />
-                  <span className="text-xs font-mono font-bold text-[#201B1C] dark:text-[#F8F8F8]">
-                    LinkedIn
-                  </span>
-                  <ArrowUpRight className="w-3 h-3 text-[#6E6665] dark:text-[#A0A0A8] group-hover:text-[#C92336]" />
-                </div>
-              </a>
-            </div>
-
-            {/* 3. Angled Document-Style Strip — Curriculum Vitae & Download PDF */}
-            <div
-              style={{
-                clipPath:
-                  'polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px))'
-              }}
-              className="p-[1.5px] bg-gradient-to-r from-[#D8C7AD]/80 via-[#C92336]/50 to-[#D8C7AD]/80 shadow-brand-sm"
-            >
-              <div
-                style={{
-                  clipPath:
-                    'polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px))'
-                }}
-                className="flex items-center gap-2.5 pl-5 pr-3 py-2 bg-gradient-to-r from-[#ECE7E0] via-white to-[#ECE7E0] dark:from-[#16161B] dark:via-[#1E1E24] dark:to-[#16161B]"
-              >
-                <div className="pr-2">
-                  <span className="block text-xs font-mono font-bold tracking-widest text-[#7E1C2A] dark:text-[#D8C7AD] uppercase">
-                    Dossier
-                  </span>
-                  <span className="block text-xs font-extrabold text-[#201B1C] dark:text-[#F8F8F8]">
-                    Resume
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={onOpenResume}
-                  className="p-2 rounded-lg bg-white dark:bg-[#16161B] border border-[#DED6CE] dark:border-[#2A2A34] text-[#C92336] dark:text-[#E8DCC6] hover:border-[#C92336] transition-colors cursor-pointer"
-                  title="Preview Resume"
-                  aria-label="Preview Resume"
-                >
-                  <FileText className="w-3.5 h-3.5" />
-                </button>
-
-                <a
-                  href={personalProfile.resumeLink}
-                  download="Pratha_Vaibhav_More_Resume.pdf"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gradient-to-r from-[#C92336] to-[#7E1C2A] text-white text-xs font-mono font-bold hover:brightness-110 transition-all"
-                  title="Download Resume PDF"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download PDF</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    </StationWrapper>
   );
 }

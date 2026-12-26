@@ -4,10 +4,9 @@ import {
   Sparkles,
   Compass,
   Cpu,
-  Fingerprint,
-  Radio,
   Quote
 } from 'lucide-react';
+import StationWrapper from '../components/StationWrapper';
 
 const mindsetStages = [
   {
@@ -87,32 +86,13 @@ export default function AboutSection() {
     : mindsetStages.find((s) => s.id === activeMindset);
 
   return (
-    <section
+    <StationWrapper
       id="about"
-      className="relative pt-8 pb-14 sm:pt-10 sm:pb-16 scroll-mt-20 overflow-hidden"
+      stationLabel="Station 01 · Origin"
+      title="Origin"
+      guardianLine="Meet the mind behind the machine."
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.4 }}
-          className="flex flex-col items-start mb-8 sm:mb-10"
-        >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] text-[#C92336] dark:text-[#E8DCC6] font-mono text-xs font-bold mb-2.5 shadow-brand-sm">
-            <Compass className="w-3.5 h-3.5 text-[#7E1C2A] dark:text-[#E8DCC6]" />
-            <span>01 // PERSONAL IDENTITY</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-display text-[#201B1C] dark:text-[#F8F8F8]">
-            BEYOND THE CODE.
-          </h2>
-          <p className="mt-1.5 text-xs sm:text-sm font-mono font-bold tracking-widest text-[#C92336] dark:text-[#E8DCC6] uppercase">
-            THE MIND BEHIND THE MACHINE.
-          </p>
-        </motion.div>
-
-        {/* Balanced Two-Column Composition: ~40% Chamber / ~60% Cognitive Harmony */}
+        {/* Balanced Two-Column Composition: ~40% Chamber / ~60% Mindset */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* ==================================================== */}
           {/* LEFT (~40%): OUTER HOLOGRAPHIC CHAMBER + INNER CAPSULE */}
@@ -621,30 +601,24 @@ export default function AboutSection() {
           >
             {/* Identity Header & Short Introduction */}
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-[#C92336] dark:text-[#E8DCC6] uppercase">
-                <Fingerprint className="w-3.5 h-3.5 text-[#C92336] dark:text-[#D72638]" />
-                <span>COGNITIVE HARMONY</span>
-              </div>
-
               <div>
-                <h3 className="text-2xl sm:text-4xl font-extrabold text-[#201B1C] dark:text-[#F8F8F8] tracking-tight">
-                  PRATHA MORE
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#201B1C] dark:text-[#F8F8F8] tracking-tight font-display">
+                  PRATHA VAIBHAV MORE
                 </h3>
-                <div className="text-xs sm:text-sm font-bold text-[#C92336] dark:text-[#D72638] font-mono tracking-wider mt-0.5">
-                  AI / ML DEVELOPER
+                <div className="text-sm font-bold text-[#C92336] dark:text-[#D72638] mt-0.5">
+                  AI / ML Developer &amp; Full-Stack Engineer
                 </div>
               </div>
 
               <p className="text-sm sm:text-base text-[#201B1C] dark:text-[#F8F8F8] font-medium leading-relaxed max-w-xl pt-1">
-                "Driven by curiosity, creativity and the desire to turn ambitious ideas into meaningful experiences."
+                &ldquo;Driven by curiosity, creativity and the desire to turn ambitious ideas into meaningful experiences.&rdquo;
               </p>
             </div>
 
-            {/* HOW I THINK: Connected Futuristic Visual Pipeline */}
+            {/* HOW I THINK: Connected Visual Pipeline */}
             <div className="space-y-3">
-              <div className="text-xs font-mono font-bold text-[#6E6665] dark:text-[#A0A0A8] uppercase tracking-wider flex items-center gap-1.5">
-                <Radio className="w-3.5 h-3.5 text-[#C92336] dark:text-[#D72638]" />
-                <span>HOW I THINK // COGNITIVE BLUEPRINT</span>
+              <div className="text-sm font-bold text-[#6E6665] dark:text-[#A0A0A8] uppercase tracking-wider">
+                How I Think
               </div>
 
               <div className="relative rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#1E1E24] border border-[#DED6CE] dark:border-[#2A2A34] shadow-brand-sm overflow-hidden">
@@ -699,7 +673,7 @@ export default function AboutSection() {
                           >
                             {stage.title}
                           </div>
-                          <div className="text-xs font-mono text-[#6E6665] dark:text-[#A0A0A8] mt-0.5 leading-snug">
+                          <div className="text-sm text-[#6E6665] dark:text-[#A0A0A8] mt-1 leading-snug">
                             {stage.tagline}
                           </div>
                         </div>
@@ -708,17 +682,17 @@ export default function AboutSection() {
                   })}
                 </div>
 
-                {/* Dynamic Contextual Holographic Feedback Readout */}
+                {/* Dynamic Contextual Feedback Readout */}
                 {activeStage && (
                   <motion.div
                     key={activeStage.id}
                     initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.2 }}
-                    className="mt-3 pt-3 border-t border-[#DED6CE] dark:border-[#2A2A34] flex items-center gap-2 text-xs font-mono text-[#6E6665] dark:text-[#A0A0A8]"
+                    className="mt-3 pt-3 border-t border-[#DED6CE] dark:border-[#2A2A34] flex items-center gap-2 text-sm text-[#6E6665] dark:text-[#A0A0A8]"
                   >
                     <span className="font-bold text-[#C92336] dark:text-[#D72638] uppercase tracking-wider shrink-0">
-                      [{activeStage.title}]:
+                      {activeStage.title}:
                     </span>
                     <span className="truncate">{activeStage.detail}</span>
                   </motion.div>
@@ -730,14 +704,13 @@ export default function AboutSection() {
             <div className="relative rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#ECE7E0]/60 via-white to-white dark:from-[#16161B] dark:via-[#1E1E24] dark:to-[#16161B] border-l-4 border-l-[#C92336] dark:border-l-[#D72638] border-y border-r border-[#DED6CE] dark:border-[#2A2A34] shadow-sm">
               <div className="flex items-start gap-3">
                 <Quote className="w-4 h-4 text-[#C92336] dark:text-[#E8DCC6] shrink-0 mt-0.5 rotate-180" />
-                <p className="text-sm sm:text-base font-serif italic text-[#201B1C] dark:text-[#E8DCC6] leading-relaxed">
-                  "Not just interested in how things work, but in what they can become."
+                <p className="text-sm sm:text-base italic text-[#201B1C] dark:text-[#E8DCC6] leading-relaxed">
+                  &ldquo;Not just interested in how things work, but in what they can become.&rdquo;
                 </p>
               </div>
             </div>
           </motion.div>
         </div>
-      </div>
-    </section>
+    </StationWrapper>
   );
 }

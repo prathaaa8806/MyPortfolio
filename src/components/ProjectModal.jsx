@@ -93,12 +93,37 @@ export default function ProjectModal({ project, isOpen, onClose }) {
               </div>
 
               {/* Dynamic Project Specific Graphic Mockups */}
+              {project.id === 'aether' && (
+                <div className="bg-[#E8EDE7] dark:bg-[#1E1E24] rounded-xl p-5 border border-[#DCE5DE] dark:border-[#2A2A34] relative overflow-hidden shadow-inner">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-center">
+                    <div className="p-3 bg-white dark:bg-[#16161B] rounded-lg border border-[#DCE5DE] dark:border-[#2A2A34]">
+                      <div className="text-xs font-mono text-[#286B53] dark:text-[#D72638] font-bold">NEURAL VOICE &amp; AI</div>
+                      <div className="text-base font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-1">Speech &amp; Groq LLM</div>
+                      <div className="text-xs text-[#6E6665] dark:text-[#A0A0A8] mt-1 font-mono">Edge-TTS · SAPI 5 · STT</div>
+                    </div>
+                    <div className="p-3 bg-white dark:bg-[#16161B] rounded-lg border border-[#286B53]/40 dark:border-[#D72638]/40">
+                      <div className="text-xs font-mono text-[#286B53] dark:text-[#D72638] font-bold">VISION &amp; GHOST AGENT</div>
+                      <div className="text-base font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-1">Screen &amp; Missions</div>
+                      <div className="text-xs text-[#6E6665] dark:text-[#A0A0A8] mt-1 font-mono">Alt+S Screen · Dossiers</div>
+                    </div>
+                    <div className="p-3 bg-white dark:bg-[#16161B] rounded-lg border border-[#D6B875]/40 dark:border-[#E8DCC6]/40">
+                      <div className="text-xs font-mono text-[#D6B875] dark:text-[#E8DCC6] font-bold">WINDOWS SHELL</div>
+                      <div className="text-base font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-1">.NET 8 WPF HUD</div>
+                      <div className="text-xs text-[#6E6665] dark:text-[#A0A0A8] mt-1 font-mono">Win32 Telemetry · Tray</div>
+                    </div>
+                  </div>
+                  <div className="mt-3.5 text-center font-mono text-xs font-bold text-[#286B53] dark:text-[#D72638]">
+                    C# / .NET 8 Solution · JarvisCoreEngine + Desktop WPF + ASP.NET Core API
+                  </div>
+                </div>
+              )}
+
               {project.id === 'aurevix' && (
                 <div className="bg-[#E8EDE7] dark:bg-[#1E1E24] rounded-xl p-5 border border-[#DCE5DE] dark:border-[#2A2A34] relative overflow-hidden shadow-inner">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-center">
                     <div className="p-3 bg-white dark:bg-[#16161B] rounded-lg border border-[#DCE5DE] dark:border-[#2A2A34]">
                       <div className="text-xs font-mono text-[#286B53] dark:text-[#D72638] font-bold">OPTICAL STREAM</div>
-                      <div className="text-base font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-1">60 FPS Video Feed</div>
+                      <div className="text-base font-bold text-[#201B1C] dark:text-[#F8F8F8] mt-1">Live Video Feed</div>
                       <div className="text-xs text-[#6E6665] dark:text-[#A0A0A8] mt-1 font-mono">OpenCV Buffer</div>
                     </div>
                     <div className="p-3 bg-white dark:bg-[#16161B] rounded-lg border border-[#286B53]/40 dark:border-[#D72638]/40">
@@ -113,7 +138,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                     </div>
                   </div>
                   <div className="mt-3.5 text-center font-mono text-xs font-bold text-[#286B53] dark:text-[#D72638]">
-                    Latency: &lt; 28ms · Parallel Speech Command Engine: ACTIVE
+                    Real-Time Hand Tracking · Parallel Speech Command Engine: ACTIVE
                   </div>
                 </div>
               )}
